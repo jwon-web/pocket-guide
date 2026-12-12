@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0F1A33"><meta name="description" content="Pocket Guide by PREMIUM KOREA — your guide in Seoul."><link rel="icon" href="media/pk-mark.png">
+<title>Pocket Guide Seoul</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: single mobile column app — sticky top bar, bottom tab bar (Explore · Match · Library), photo-led cards; brand from the PREMIUM KOREA lantern logo */
+:root{
+  --bg:#F4F5F8; --surface:#FFFFFF; --fg:#121A2E; --muted:#5B6478; --line:#E1E4EC; --chip:#EAEDF3;
+  --navy:#0F1A33;   /* logo ground */
+  --gold:#C9A66B;   /* lantern gold */
+  --gold-soft:#F3EAD9;
+  --blue:#3E5A97;   /* lantern blue */
+  --jade:#2E7D6A; --red:#B8322A;
+  --on-navy:#F5F1E8;
+  --shadow:0 1px 2px rgba(15,26,51,.06),0 6px 18px rgba(15,26,51,.07);
+  --f-head:"Jost","Noto Sans KR","PingFang SC","Hiragino Sans",system-ui,sans-serif;
+  --f-body:"Inter","Noto Sans KR","PingFang SC","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif;
+  --f-script:"Cormorant Garamond",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1222; --surface:#141D33; --fg:#EAEDF4; --muted:#9AA3B8; --line:#26304A; --chip:#1D2741;
+  --gold:#D9BC84; --gold-soft:#2A2A2E; --blue:#8CA6E0; --jade:#5DB89F; --red:#E2675D;
+  --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1222; --surface:#141D33; --fg:#EAEDF4; --muted:#9AA3B8; --line:#26304A; --chip:#1D2741;
+  --gold:#D9BC84; --gold-soft:#2A2A2E; --blue:#8CA6E0; --jade:#5DB89F; --red:#E2675D;
+  --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.2;font-weight:600}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--navy);color:var(--on-navy)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.top img{width:30px;height:30px;border-radius:7px}
+.brand{display:flex;flex-direction:column;line-height:1.05;flex:1;min-width:0}
+.brand b{font-family:var(--f-head);font-size:18px;font-weight:600;letter-spacing:.01em}
+.brand small{font-size:9.5px;letter-spacing:.32em;color:var(--gold);font-weight:600;margin-top:3px}
+.icon-btn{border:0;background:rgba(255,255,255,.1);color:var(--on-navy);width:36px;height:36px;border-radius:10px;font-size:17px;display:grid;place-items:center}
+.langsel{border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--on-navy);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+
+/* bottom tabs */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar .wrap{display:grid;grid-template-columns:repeat(3,1fr);height:64px}
+.tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.tabbar button span{font-size:20px;line-height:1}
+.tabbar button[aria-current="page"]{color:var(--fg)}
+.tabbar button[aria-current="page"] span{filter:none;transform:translateY(-1px)}
+.tabbar button[aria-current="page"]::after{content:"";width:18px;height:3px;border-radius:3px;background:var(--gold);margin-top:2px}
+
+/* language screen */
+.lang-screen{min-height:100vh;background:var(--navy);color:var(--on-navy);display:flex;flex-direction:column;justify-content:center;gap:26px;padding-block:48px}
+.lang-screen .logo{width:120px;height:120px;border-radius:28px;margin:0 auto}
+.lang-screen h1{font-size:30px;letter-spacing:.24em;text-align:center;font-weight:500}
+.lang-screen .tag{font-family:var(--f-script);font-style:italic;color:var(--gold);font-size:21px;text-align:center;margin:6px 0 0}
+.lang-list{display:grid;gap:10px}
+.lang-btn{display:flex;align-items:center;gap:14px;padding:15px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;text-align:left;font-size:17px;font-weight:600;color:var(--on-navy)}
+.sheet .lang-btn{background:var(--surface);border-color:var(--line);color:var(--fg)}
+.lang-btn .code{font-family:var(--f-head);font-size:12px;opacity:.75;border:1px solid currentColor;border-radius:6px;padding:2px 6px;min-width:34px;text-align:center}
+.foot{font-size:12px;color:var(--muted);text-align:center;padding-block:24px}
+.lang-screen .foot{color:rgba(245,241,232,.6)}
+
+/* hero */
+.hero{margin-top:16px;border-radius:20px;overflow:hidden;position:relative;background:var(--navy);color:var(--on-navy);box-shadow:var(--shadow)}
+.hero video,.hero img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;max-width:100%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,26,51,0) 35%,rgba(15,26,51,.92));display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.hero .eyebrow{font-size:10.5px;letter-spacing:.24em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.hero h2{font-size:24px;margin-top:4px;color:#fff}
+.hero p{margin:4px 0 0;font-size:13.5px;opacity:.9}
+
+/* match CTA */
+.cta{margin-top:14px;display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);text-align:left;width:100%}
+.cta .big{font-size:30px}
+.cta b{font-family:var(--f-head);font-size:16.5px;display:block}
+.cta small{color:var(--muted);font-size:13px}
+.cta .go{margin-left:auto;background:var(--navy);color:var(--on-navy);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+
+.banner{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--chip);margin-top:14px;font-size:13.5px}
+.banner .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);margin-top:5px;flex:none}
+.banner.on .dot{background:var(--jade);box-shadow:0 0 0 4px color-mix(in srgb,var(--jade) 25%,transparent)}
+.banner .txt{flex:1;min-width:0}
+.banner button{border:0;background:var(--navy);color:var(--on-navy);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;flex:none}
+
+.section-h{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px;gap:12px}
+.section-h h2{font-size:20px}
+.section-h span{font-size:12px;color:var(--muted)}
+
+/* spot cards */
+.spots{display:grid;gap:14px}
+.spot{display:block;width:100%;border:0;padding:0;text-align:left;background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.art{position:relative;aspect-ratio:16/8;max-width:100%;overflow:hidden;background:var(--navy)}
+.art svg,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:12px;top:12px;background:rgba(15,26,51,.62);color:#fff;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.spot .body{padding:14px 16px 16px;display:grid;gap:4px}
+.spot h3{font-size:19px}
+.ko{font-size:13px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;background:var(--chip);border-radius:999px;padding:3px 9px;color:var(--fg);font-variant-numeric:tabular-nums}
+.chip.near{background:color-mix(in srgb,var(--jade) 18%,transparent);color:var(--jade);font-weight:600}
+
+/* more places rail */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.place{scroll-snap-align:start;background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.place .ph{aspect-ratio:4/3;max-width:100%;position:relative;background:var(--navy)}
+.place .ph img,.place .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.place .tx{padding:12px 14px 14px;display:grid;gap:3px;flex:1}
+.place h3{font-size:16px}
+.place p{margin:2px 0 6px;font-size:13px;color:var(--muted)}
+.place a{font-size:13px;font-weight:600;text-decoration:none;margin-top:auto}
+
+/* detail */
+.video{margin-top:16px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:100%;position:relative}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.video-link{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;position:absolute;inset:0;padding:16px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.7))}
+.video-link .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.play{width:56px;height:56px;border-radius:50%;background:var(--red);display:grid;place-items:center;position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.video-link b{font-family:var(--f-head);font-size:16px}
+.video-link small{opacity:.88;font-size:12px}
+.clip-note{font-size:12px;color:var(--muted);margin-top:6px}
+.title-block{margin-top:16px;display:grid;gap:2px}
+.title-block h1{font-size:26px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--fg)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1407}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--chip);border-radius:12px;padding:4px;margin-top:20px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:4}
+.seg button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+.panel{padding-block:16px 24px;display:grid;gap:12px}
+.prose p{margin:0 0 12px;max-width:65ch}
+.tip{border-left:3px solid var(--gold);background:var(--surface);padding:10px 14px;border-radius:0 10px 10px 0;font-size:14px}
+.tip b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.item{background:var(--surface);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:4px}
+.item h3{font-size:16.5px}
+.item p{margin:4px 0 0;font-size:14px}
+.item img{border-radius:10px;margin-top:6px;max-height:320px;width:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;background:var(--surface);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+
+/* sheets */
+.scrim{position:fixed;inset:0;background:rgba(8,12,22,.5);z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--surface);border-radius:20px 20px 0 0;padding:10px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));max-width:560px;margin:0 auto;animation:up .28s ease-out;max-height:88vh;overflow:auto}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
+.sheet h2{font-size:22px;margin-top:4px}
+.sheet .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--jade);font-weight:700}
+.sheet p{color:var(--muted);margin:6px 0 16px}
+.stack{display:grid;gap:8px}
+.stack .btn{padding:13px}
+.ghost{border:0!important;background:transparent!important;color:var(--muted)!important}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+
+/* staff card */
+.staff{position:fixed;inset:0;z-index:30;background:var(--surface);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));overflow:auto}
+.staff .close{align-self:flex-end}
+.staff .big{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:560px;margin:0 auto;width:100%}
+.staff .label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
+.staff .place-ko{font-size:38px;font-weight:700;line-height:1.2;font-family:"Noto Sans KR",system-ui,sans-serif}
+.staff .phrase{font-size:23px;line-height:1.45;font-family:"Noto Sans KR",system-ui,sans-serif}
+.staff .trans{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:19px}
+.kv dt{color:var(--muted);font-size:15px;padding-top:3px}
+.kv dd{margin:0;font-weight:600}
+
+/* ===== Match (balance game) ===== */
+.game{padding-top:18px;display:flex;flex-direction:column;gap:16px;min-height:calc(100vh - 160px)}
+.prog{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:6px;transition:width .3s}
+.qno{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.q{font-size:25px;line-height:1.25}
+.vs{display:grid;grid-template-columns:1fr;gap:12px;position:relative}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:20px 18px;text-align:left;display:flex;gap:16px;align-items:center;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
+.opt:active{transform:scale(.98)}
+.opt .em{font-size:40px;line-height:1;flex:none}
+.opt b{font-family:var(--f-head);font-size:18px;display:block;line-height:1.25}
+.opt small{color:var(--muted);font-size:13px}
+.opt.sel{border-color:var(--gold);background:var(--gold-soft)}
+.vs .or{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:13px;letter-spacing:.06em;z-index:2;box-shadow:0 0 0 4px var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.pick{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 14px;font-size:14.5px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.pick.sel{border-color:var(--gold);background:var(--gold-soft)}
+.spice{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.spice button{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.2}
+.spice button .pep{font-size:16px;letter-spacing:-3px;min-height:20px}
+.spice button.sel{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--surface))}
+.spice-note{font-size:13.5px;color:var(--muted);background:var(--chip);border-radius:12px;padding:10px 12px}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;font-weight:600}
+.field input[type=text],.field input[type=email]{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;font-size:16px;width:100%}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);background:var(--chip);border-radius:12px;padding:12px}
+.consent input{margin-top:3px;width:18px;height:18px;flex:none}
+.nav{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.nav .btn{flex:1;padding:13px}
+.intro{padding-top:18px;display:grid;gap:16px}
+.intro .card{background:var(--navy);color:var(--on-navy);border-radius:20px;padding:26px 22px;display:grid;gap:10px;position:relative;overflow:hidden}
+.intro .card h1{font-size:28px;color:#fff}
+.intro .card p{margin:0;opacity:.88}
+.intro .card .script{font-family:var(--f-script);font-style:italic;color:var(--gold);font-size:20px}
+.intro ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}
+
+.result{padding-top:18px;display:grid;gap:14px}
+.persona{background:var(--navy);color:var(--on-navy);border-radius:22px;padding:26px 22px;text-align:center;display:grid;gap:8px}
+.persona .em{font-size:64px;line-height:1}
+.persona .script{font-family:var(--f-script);font-style:italic;color:var(--gold);font-size:19px}
+.persona h1{font-size:28px;color:#fff}
+.persona p{margin:0;opacity:.88;font-size:14.5px}
+.traits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.traits span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font-size:12.5px}
+.saved{font-size:13px;color:var(--muted);text-align:center}
+
+/* ===== Library ===== */
+.lib-hero{margin-top:16px;background:var(--navy);color:var(--on-navy);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center}
+.lib-hero img{width:64px;height:64px;border-radius:14px;flex:none}
+.lib-hero h1{font-size:21px;color:#fff}
+.lib-hero p{margin:4px 0 0;font-size:13px;opacity:.85}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.filters button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gallery figure{margin:0;position:relative;aspect-ratio:1;max-width:100%;border-radius:10px;overflow:hidden;background:var(--navy)}
+.gallery img,.gallery video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:10.5px;font-weight:600;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7))}
+.docs{display:grid;gap:8px}
+.doc{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);text-decoration:none;color:var(--fg)}
+.doc .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none;background:var(--chip)}
+.doc .tx{flex:1;min-width:0}
+.doc b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.doc small{color:var(--muted);font-size:12px}
+.doc .src{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px;flex:none}
+.note{font-size:12.5px;color:var(--muted);background:var(--chip);border-radius:12px;padding:10px 12px;margin-top:10px}
+.resp{display:grid;gap:8px}
+.resp .item small{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}.bar i{transition:none}}
+</style>
+</head><body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   POCKET GUIDE — PREMIUM KOREA · © JWON COMPANY
+   ▶ youtubeId: 유튜브 영상 ID를 넣으면 앱 안에서 재생됩니다.
+   ▶ SHEET_ENDPOINT: 구글 시트(Apps Script) 주소를 넣으면 설문 응답이 시트로 저장됩니다.
+   ========================================================= */
+const BRAND="PREMIUM KOREA", COMPANY="JWON COMPANY", RADIUS_M=200;
+const SHEET_ENDPOINT="";
+const M = p => "media/"+p;
+
+const LANGS=[{id:"en",label:"English",code:"EN"},{id:"zh",label:"中文（简体）",code:"中"},{id:"ja",label:"日本語",code:"日"}];
+const UI={
+ en:{tag:"Unforgettable days, crafted for you.",tabs:["Explore","Match","Library"],heroEy:"Live from Seoul",heroT:"Royal Guard Changing Ceremony",heroP:"Filmed by PREMIUM KOREA at Gyeongbokgung Palace",
+  ctaT:"Play the Travel Match",ctaP:"12 quick picks so your driver knows your style",ctaGo:"Start",spots:"Guided spots",spotsSub:"Video · history · food · photo",more:"More of Seoul",moreSub:"Photos by PREMIUM KOREA",
+  locOff:"Turn on location and we'll show each guide video when you arrive.",locBtn:"Turn on",locOn:"Location on. We'll alert you within 200 m of a spot.",locNA:"Location isn't available on this page. Try the demo to see the arrival alert.",demo:"Demo",
+  away:"away",here:"You're here",video:"Guide video",watch:"Watch on YouTube",soon:"Full guide video coming soon",clip:"PREMIUM KOREA clip",
+  seg:["History","Food","Photo"],map:"Map",show:"Show in Korean",arrivedEy:"You've arrived",arrivedP:"Start the guide video for this spot.",watchNow:"Watch guide video",later:"Later",
+  demoTitle:"Demo: simulate arrival",demoP:"Pick a spot to see what travelers see when they arrive.",cancel:"Cancel",walk:"min walk",best:"Best time",
+  staffLabel:"Please help me",staffNote:"Show this screen to your driver or staff.",close:"Close",wantGo:"I want to go here. Could you help me?",wantPhoto:"Where can I take a photo here?",
+  m_intro:"Travel Match",m_introS:"A balance game for your trip",m_introP:"Pick one of two, again and again. In about 2 minutes your PREMIUM KOREA driver will know how to make your day yours.",m_li:["Chatty or quiet ride?","Music, scent and snacks in the car","How spicy you can go"],m_start:"Let's play",
+  q:"Question",next:"Next",back:"Back",skip:"Skip",finish:"See my result",pickMany:"Pick as many as you like",or:"VS",
+  c_name:"Your name",c_email:"Email",c_msg:"Messengers you use",c_id:"Messenger ID or phone (optional)",c_consent:"I agree that PREMIUM KOREA (JWON COMPANY) may use my answers and contact details to plan my tour and contact me. You can ask us to delete them at any time.",
+  r_ey:"Your travel type",r_driver:"Show my driver",r_again:"Play again",r_saved:"Saved. Your driver will see this before you meet.",r_local:"Saved on this phone. Show the Korean card to your driver.",r_explore:"Back to Explore",
+  lib_t:"PREMIUM KOREA Library",lib_p:"Guides, routes, food and media we've made",all:"All",team:"Team links open for PREMIUM KOREA staff only.",resp:"Survey responses",respNone:"No responses yet.",respLoad:"Show responses"},
+ zh:{tag:"为您精心打造难忘的一天。",tabs:["探索","旅行配对","资料库"],heroEy:"首尔现场",heroT:"守门将交接仪式",heroP:"PREMIUM KOREA 摄于景福宫",
+  ctaT:"玩旅行配对游戏",ctaP:"12道快速选择题，让司机了解您的风格",ctaGo:"开始",spots:"讲解景点",spotsSub:"视频 · 历史 · 美食 · 拍照",more:"更多首尔",moreSub:"PREMIUM KOREA 拍摄",
+  locOff:"开启定位后，到达景点时会自动显示讲解视频。",locBtn:"开启",locOn:"定位已开启。距离景点200米内将提醒您。",locNA:"此页面无法使用定位。请试用演示模式查看到达提醒。",demo:"演示",
+  away:"",here:"您已到达",video:"讲解视频",watch:"在YouTube观看",soon:"完整讲解视频即将上线",clip:"PREMIUM KOREA 短片",
+  seg:["历史","美食","拍照"],map:"地图",show:"用韩语展示",arrivedEy:"您已到达",arrivedP:"开始观看本景点的讲解视频吧。",watchNow:"观看讲解视频",later:"稍后",
+  demoTitle:"演示：模拟到达",demoP:"选择一个景点，查看游客到达时看到的画面。",cancel:"取消",walk:"分钟步行",best:"最佳时间",
+  staffLabel:"请帮帮我",staffNote:"请将此画面出示给司机或工作人员。",close:"关闭",wantGo:"我想去这里，可以帮帮我吗？",wantPhoto:"这里哪里可以拍照？",
+  m_intro:"旅行配对",m_introS:"属于您旅程的二选一游戏",m_introP:"一次次二选一。大约2分钟，您的 PREMIUM KOREA 司机就能知道如何为您打造专属的一天。",m_li:["车上想聊天还是安静？","车内音乐、香氛和零食","能吃多辣"],m_start:"开始游戏",
+  q:"问题",next:"下一题",back:"上一题",skip:"跳过",finish:"查看结果",pickMany:"可多选",or:"VS",
+  c_name:"您的名字",c_email:"电子邮箱",c_msg:"您使用的通讯软件",c_id:"通讯软件ID或电话（选填）",c_consent:"我同意 PREMIUM KOREA（JWON COMPANY）使用我的回答和联系方式来安排行程并与我联系。您可随时要求删除。",
+  r_ey:"您的旅行类型",r_driver:"出示给司机",r_again:"再玩一次",r_saved:"已保存。见面前司机会先查看。",r_local:"已保存在本手机。请把韩语卡片出示给司机。",r_explore:"返回探索",
+  lib_t:"PREMIUM KOREA 资料库",lib_p:"我们制作的指南、路线、美食和影像",all:"全部",team:"团队链接仅限 PREMIUM KOREA 员工打开。",resp:"问卷回复",respNone:"暂无回复。",respLoad:"查看回复"},
+ ja:{tag:"忘れられない一日を、あなたのために。",tabs:["探す","トラベル診断","ライブラリ"],heroEy:"ソウルから",heroT:"守門将交代式",heroP:"PREMIUM KOREA が景福宮で撮影",
+  ctaT:"トラベル診断で遊ぶ",ctaP:"12問の二択でドライバーにあなたのスタイルを",ctaGo:"スタート",spots:"ガイド付きスポット",spotsSub:"動画 · 歴史 · グルメ · 写真",more:"ソウルをもっと",moreSub:"PREMIUM KOREA 撮影",
+  locOff:"位置情報をオンにすると、到着時にガイド動画をお知らせします。",locBtn:"オンにする",locOn:"位置情報オン。スポットの200m以内でお知らせします。",locNA:"このページでは位置情報を使えません。デモで到着通知をお試しください。",demo:"デモ",
+  away:"",here:"到着しました",video:"ガイド動画",watch:"YouTubeで見る",soon:"フルガイド動画は近日公開",clip:"PREMIUM KOREA クリップ",
+  seg:["歴史","グルメ","写真"],map:"地図",show:"韓国語で見せる",arrivedEy:"到着しました",arrivedP:"このスポットのガイド動画を見てみましょう。",watchNow:"ガイド動画を見る",later:"あとで",
+  demoTitle:"デモ：到着をシミュレーション",demoP:"スポットを選ぶと、到着時の画面を確認できます。",cancel:"キャンセル",walk:"分（徒歩）",best:"おすすめ時間",
+  staffLabel:"手伝ってください",staffNote:"この画面をドライバーやスタッフに見せてください。",close:"閉じる",wantGo:"ここに行きたいです。手伝っていただけますか？",wantPhoto:"ここで写真を撮れる場所はどこですか？",
+  m_intro:"トラベル診断",m_introS:"旅のバランスゲーム",m_introP:"二択をどんどん選ぶだけ。約2分で、PREMIUM KOREA のドライバーがあなたらしい一日の作り方を理解します。",m_li:["車内はおしゃべり？静か？","車内の音楽・香り・おやつ","辛さはどこまでOK？"],m_start:"はじめる",
+  q:"質問",next:"次へ",back:"戻る",skip:"スキップ",finish:"結果を見る",pickMany:"いくつでも選べます",or:"VS",
+  c_name:"お名前",c_email:"メールアドレス",c_msg:"使っているメッセンジャー",c_id:"メッセンジャーIDまたは電話（任意）",c_consent:"PREMIUM KOREA（JWON COMPANY）がツアーの準備と連絡のために回答と連絡先を使用することに同意します。いつでも削除を依頼できます。",
+  r_ey:"あなたの旅タイプ",r_driver:"ドライバーに見せる",r_again:"もう一度",r_saved:"保存しました。お会いする前にドライバーが確認します。",r_local:"この端末に保存しました。韓国語カードをドライバーに見せてください。",r_explore:"探すに戻る",
+  lib_t:"PREMIUM KOREA ライブラリ",lib_p:"私たちが作ったガイド・ルート・グルメ・映像",all:"すべて",team:"チーム用リンクは PREMIUM KOREA スタッフのみ開けます。",resp:"アンケート回答",respNone:"まだ回答はありません。",respLoad:"回答を表示"}
+};
+const KO_PHRASE={go:"여기로 가고 싶어요. 도와주실 수 있나요?",photo:"이곳에서 사진 찍기 좋은 곳이 어디인가요?"};
+
+/* ---------- spots ---------- */
+const SPOTS=[
+ {id:"gyeongbokgung",ko:"경복궁",lat:37.5796,lng:126.9770,youtubeId:"",img:"gyeongbokgung.jpg",clip:"gyeongbokgung.mp4",
+  name:{en:"Gyeongbokgung Palace",zh:"景福宫",ja:"景福宮（キョンボックン）"},short:{en:"The grand main palace of the Joseon Dynasty",zh:"朝鲜王朝的正宫",ja:"朝鮮王朝の正宮"},
+  facts:{en:[["Open hours","09:00–18:00 (varies by season)"],["Closed","Tuesdays"],["Admission","₩3,000 · free in hanbok"]],zh:[["开放时间","09:00–18:00（随季节变动）"],["休息日","每周二"],["门票","₩3,000 · 穿韩服免费"]],ja:[["開館時間","09:00–18:00（季節により変動）"],["休館日","毎週火曜日"],["入場料","₩3,000 · 韓服着用で無料"]]},
+  history:{en:["Built in 1395, three years after the Joseon Dynasty was founded, Gyeongbokgung was the dynasty's main royal palace. Its name means \"Palace Greatly Blessed by Heaven.\"","The palace burned during the Japanese invasions of 1592 and lay in ruins for about 270 years until it was rebuilt in 1867. Much of it was torn down again in the early 20th century, and restoration has continued since 1990.","Look for Geunjeongjeon, the throne hall where kings held state ceremonies, and Gyeonghoeru, the pavilion on a pond where royal banquets were held."],
+   zh:["景福宫建于1395年，即朝鲜王朝建立三年后，是朝鲜王朝的正宫。“景福”意为“承蒙上天洪福”。","1592年壬辰倭乱时宫殿被烧毁，荒废约270年后于1867年重建。20世纪初大部分建筑再度被拆除，自1990年起持续修复至今。","不要错过国王举行重大典礼的勤政殿，以及建在池塘上、用于宫廷宴会的庆会楼。"],
+   ja:["景福宮は朝鮮王朝建国から3年後の1395年に建てられた正宮です。「景福」とは「天の大きな福を受ける」という意味です。","1592年の文禄の役で焼失し、約270年間廃墟のままでしたが、1867年に再建されました。20世紀初頭に多くの建物が再び取り壊され、1990年から復元が続いています。","国王が儀式を行った正殿「勤政殿」と、池に浮かぶ宴会場「慶会楼」はぜひご覧ください。"]},
+  tip:{en:"The Royal Guard Changing Ceremony takes place at Gwanghwamun Gate at 10:00 and 14:00 (except Tuesdays).",zh:"光化门守门将交接仪式于每天10:00和14:00举行（周二除外）。",ja:"光化門の守門将交代式は10:00と14:00に行われます（火曜日を除く）。"},
+  food:[{ko:"토속촌 삼계탕",en:"Tosokchon Samgyetang",zh:"土俗村参鸡汤",ja:"土俗村（トソクチョン）参鶏湯",walk:10,price:"₩₩",d:{en:"Famous for ginseng chicken soup, a whole young chicken stuffed with rice and ginseng. Expect a line at lunch.",zh:"以人参鸡汤闻名，整只童子鸡填入糯米和人参炖煮。午餐时间需排队。",ja:"もち米と高麗人参を詰めた丸鶏のスープ、参鶏湯の名店。昼は行列ができます。"}},
+   {ko:"통인시장 엽전도시락",en:"Tongin Market Coin Lunchbox",zh:"通仁市场铜钱便当",ja:"通仁市場 コイン弁当",walk:12,price:"₩",d:{en:"Buy old-style brass coins, then fill a lunchbox with dishes from the market stalls. Try the oil tteokbokki.",zh:"购买仿古铜钱，到各摊位挑选小菜装满便当盒。推荐油炒年糕。",ja:"昔風の真鍮コインを買い、市場の屋台でおかずを選んでお弁当に。油トッポッキがおすすめ。"}},
+   {ko:"체부동 잔치집",en:"Chebudong Janchijip",zh:"体府洞宴会家",ja:"チェブドン チャンチチッ",walk:8,price:"₩",d:{en:"A busy local noodle house in Seochon. Order janchi-guksu (warm noodle soup) and pajeon (savory pancake).",zh:"西村的人气面馆。推荐喜面（热汤面）和葱饼。",ja:"西村の人気麺料理店。チャンチククス（温かい麺）とチヂミがおすすめ。"}}],
+  photo:[{ko:"근정전 앞마당",en:"Geunjeongjeon Throne Hall courtyard",zh:"勤政殿前庭",ja:"勤政殿の前庭",best:{en:"Morning, 09:00–10:00",zh:"上午 09:00–10:00",ja:"朝 09:00–10:00"},d:{en:"Stand at the center of the stone courtyard for a symmetrical shot with Bugaksan Mountain behind the hall.",zh:"站在石板前庭中央，可拍到以北岳山为背景的对称画面。",ja:"石畳の中央に立つと、北岳山を背にした左右対称の写真が撮れます。"}},
+   {ko:"경회루",en:"Gyeonghoeru Pavilion",zh:"庆会楼",ja:"慶会楼",best:{en:"Late afternoon",zh:"傍晚",ja:"夕方"},d:{en:"Shoot from the pond's southeast corner to capture the pavilion's reflection on the water.",zh:"从池塘东南角拍摄，可拍到楼阁的水中倒影。",ja:"池の南東の角から撮ると、水面に映る楼閣が収まります。"}}]},
+ {id:"bukchon",ko:"북촌한옥마을",lat:37.5826,lng:126.9831,youtubeId:"",art:"hanok",
+  name:{en:"Bukchon Hanok Village",zh:"北村韩屋村",ja:"北村韓屋村（プクチョン）"},short:{en:"Living neighborhood of traditional Korean houses",zh:"仍有居民生活的传统韩屋村",ja:"人々が暮らす伝統家屋の町"},
+  facts:{en:[["Visiting hours","10:00–17:00 (residential area)"],["Admission","Free"],["Note","Please keep voices low"]],zh:[["参观时间","10:00–17:00（居民区）"],["门票","免费"],["提示","请保持安静"]],ja:[["見学時間","10:00–17:00（住宅地）"],["入場料","無料"],["お願い","静かにお楽しみください"]]},
+  history:{en:["Bukchon means \"northern village.\" Set between Gyeongbokgung and Changdeokgung palaces, it was home to high-ranking officials and royal relatives during the Joseon Dynasty.","Most of the hanok you see today were built in the 1920s and 1930s, when the large estates were divided into smaller urban homes. About 900 hanok still stand here.","People live in these houses. Since 2024, tourist visits in the core area are limited to 10:00–17:00."],
+   zh:["“北村”意为“北边的村子”。它位于景福宫与昌德宫之间，朝鲜时代是高级官员和王族居住的地方。","如今所见的韩屋大多建于1920至30年代，当时大宅被分割成较小的城市住宅。目前仍保留约900栋韩屋。","这里有居民生活。自2024年起，核心区域的游客参观时间限定为10:00–17:00。"],
+   ja:["「北村」は「北の村」という意味です。景福宮と昌徳宮の間にあり、朝鮮時代には高官や王族が暮らしていました。","現在の韓屋の多くは1920〜30年代、大きな屋敷が小さな都市住宅に分割された時期に建てられたもので、約900棟が残っています。","ここは住民が暮らす住宅地です。2024年から中心エリアの観光は10:00〜17:00に限られています。"]},
+  tip:{en:"Rent a hanbok nearby and visit Gyeongbokgung for free on the same day.",zh:"在附近租借韩服，当天即可免费参观景福宫。",ja:"近くで韓服をレンタルすれば、同じ日に景福宮へ無料で入場できます。"},
+  food:[{ko:"북촌 길거리 분식",en:"Bukchon street snack stand",zh:"北村街头小吃摊",ja:"北村の屋台おやつ",walk:3,price:"₩",img:"bukchon-snack-menu.jpg",d:{en:"Menu photographed by our team: spicy rice cakes ₩5,000, fish cake skewer ₩1,000, sweet rice drink sikhye ₩3,000. The menu has English names.",zh:"我们团队实拍的菜单：辣炒年糕₩5,000、鱼糕串₩1,000、甜米露₩3,000。菜单附有英文名。",ja:"チームが撮影したメニュー：トッポッキ₩5,000、おでん串₩1,000、甘酒シッケ₩3,000。英語表記つき。"}},
+   {ko:"삼청동 수제비",en:"Samcheongdong Sujebi",zh:"三清洞面疙瘩",ja:"三清洞スジェビ",walk:10,price:"₩",d:{en:"Hand-torn dough soup in a clear anchovy broth, served since the 1980s. Pair it with a potato pancake.",zh:"自1980年代营业，清淡鳀鱼汤底的手撕面疙瘩。推荐搭配土豆饼。",ja:"1980年代から続く、煮干しだしの手ちぎりすいとん。じゃがいもチヂミと一緒にどうぞ。"}},
+   {ko:"황생가 칼국수",en:"Hwangsaengga Kalguksu",zh:"黄生家刀切面",ja:"ファンセンガ カルグクス",walk:7,price:"₩₩",d:{en:"Knife-cut noodles in a rich beef bone broth, plus handmade dumplings. Listed in the Michelin Guide Bib Gourmand.",zh:"浓郁牛骨汤刀切面和手工饺子。入选米其林必比登推荐。",ja:"濃厚な牛骨スープのカルグクスと手作り餃子。ミシュラン・ビブグルマン掲載店。"}}],
+  photo:[{ko:"가회동 31번지 언덕길",en:"Gahoe-dong Hill Lane",zh:"嘉会洞31号坡道",ja:"嘉会洞31番地の坂道",best:{en:"10:00–11:00",zh:"10:00–11:00",ja:"10:00–11:00"},d:{en:"The classic Bukchon view: rows of tiled roofs sloping downhill with downtown Seoul behind them.",zh:"北村经典视角：层层瓦顶顺坡而下，远处是首尔市中心。",ja:"北村の定番の眺め。坂に連なる瓦屋根の向こうにソウル都心が見えます。"}},
+   {ko:"북촌 전망 포인트",en:"Bukchon rooftop viewpoint",zh:"北村观景点",ja:"北村ビューポイント",best:{en:"Afternoon",zh:"下午",ja:"午後"},d:{en:"A higher spot looking over the hanok rooftops toward Namsan Tower. Good for wide shots.",zh:"从高处俯瞰韩屋屋顶，远眺南山塔。适合拍广角。",ja:"高台から韓屋の屋根越しに南山タワーを望めます。広角写真に最適。"}}]},
+ {id:"namsan",ko:"N서울타워",lat:37.5512,lng:126.9882,youtubeId:"",img:"namsan.jpg",
+  name:{en:"N Seoul Tower",zh:"N首尔塔（南山塔）",ja:"Nソウルタワー（南山タワー）"},short:{en:"360° views of Seoul from Namsan Mountain",zh:"在南山上360°俯瞰首尔",ja:"南山から360°ソウルを一望"},
+  facts:{en:[["Height","236 m tower on a 243 m mountain"],["Observatory","Paid · tickets on site"],["Getting up","Cable car or Namsan bus"]],zh:[["高度","塔高236米，南山海拔243米"],["观景台","收费 · 现场购票"],["上山方式","缆车或南山循环巴士"]],ja:[["高さ","標高243mの南山に立つ236mのタワー"],["展望台","有料 · 現地で購入"],["アクセス","ケーブルカーまたは南山循環バス"]]},
+  history:{en:["N Seoul Tower opened in 1969 as a broadcasting tower and opened to the public in 1980. It sits on Namsan, the mountain at the center of Seoul.","During the Joseon Dynasty, Namsan was part of the capital's defenses. Signal fires on its peak sent messages across the country, and the restored beacon mounds still stand near the tower.","Today it is known for its night view and for the thousands of love locks couples leave on the terrace fences."],
+   zh:["N首尔塔于1969年作为电视广播塔建成，1980年向公众开放。它位于首尔市中心的南山上。","朝鲜时代，南山是都城防御的一部分，山顶的烽火台向全国传递信息。修复后的烽燧台至今仍在塔附近。","如今这里以夜景和露台围栏上成千上万的爱情锁而闻名。"],
+   ja:["Nソウルタワーは1969年に放送塔として建てられ、1980年に一般公開されました。ソウルの中心にある南山の上にあります。","朝鮮時代、南山は都の防衛の一部で、山頂の烽火台から全国へ信号を送っていました。復元された烽燧台が今もタワーの近くにあります。","現在は夜景と、テラスの柵に恋人たちが掛けた無数の「愛の南京錠」で知られています。"]},
+  tip:{en:"Visit around sunset to see the city in daylight and at night in one trip.",zh:"建议日落前后前往，一次欣赏白天和夜晚的城市景色。",ja:"日没前後に訪れると、昼と夜の両方の景色を楽しめます。"},
+  food:[{ko:"명동교자 본점",en:"Myeongdong Kyoja (Main)",zh:"明洞饺子 总店",ja:"明洞餃子 本店",walk:15,price:"₩₩",d:{en:"A Seoul institution since 1966 for kalguksu noodle soup and steamed dumplings. Michelin Bib Gourmand.",zh:"1966年开业的首尔老字号，招牌是刀切面和蒸饺。米其林必比登推荐。",ja:"1966年創業のソウルの老舗。カルグクスと蒸し餃子が名物。ミシュラン・ビブグルマン。"}},
+   {ko:"남산 돈가스 거리",en:"Namsan Donkatsu Street",zh:"南山炸猪排街",ja:"南山トンカツ通り",walk:12,price:"₩₩",d:{en:"A row of restaurants on the road up Namsan serving giant, thin pork cutlets in the Korean style.",zh:"上南山路边的一排餐厅，供应韩式超大薄炸猪排。",ja:"南山へ向かう道沿いに並ぶ店で、韓国式の大きく薄いトンカツが味わえます。"}},
+   {ko:"남대문시장 갈치조림 골목",en:"Namdaemun Braised Cutlassfish Alley",zh:"南大门市场炖带鱼胡同",ja:"南大門市場 太刀魚煮込み横丁",walk:20,price:"₩₩",d:{en:"Small family-run spots serving spicy braised cutlassfish in a clay pot, with rice and side dishes.",zh:"家庭式小店，供应砂锅辣炖带鱼，配米饭和小菜。",ja:"家族経営の小さな店で、土鍋で煮込んだ辛い太刀魚とご飯・おかずが楽しめます。"}}],
+  photo:[{ko:"사랑의 자물쇠 테라스",en:"Love Lock Terrace",zh:"爱情锁露台",ja:"愛の南京錠テラス",best:{en:"Sunset",zh:"日落",ja:"夕暮れ"},d:{en:"Frame the tower above the colorful locks on the fences. Bring a lock if you want to add your own.",zh:"以围栏上五彩的锁为前景拍摄塔身。可自带一把锁挂上。",ja:"カラフルな南京錠越しにタワーを撮影。自分の鍵を持って行くのもおすすめ。"}},
+   {ko:"팔각정 전망대",en:"Palgakjeong Pavilion viewpoint",zh:"八角亭观景台",ja:"八角亭展望台",best:{en:"After dark",zh:"天黑后",ja:"日没後"},d:{en:"A traditional pavilion near the summit with an open view of the city lights below.",zh:"山顶附近的传统亭子，可俯瞰城市夜景。",ja:"山頂近くの伝統的なあずまやで、街の夜景を一望できます。"}}]}
+];
+
+const PLACES=[
+ {ko:"인사동",clip:"insadong.mp4",img:"insadong.jpg",name:{en:"Insadong",zh:"仁寺洞",ja:"仁寺洞（インサドン）"},d:{en:"Craft shops, hanji paper, pouches and tea houses. Best street for souvenirs.",zh:"传统工艺品、韩纸、福袋和茶馆。买纪念品的首选街道。",ja:"工芸品、韓紙、巾着、伝統茶房。お土産探しに最適な通り。"}},
+ {ko:"롯데월드타워",img:"lotte.jpg",name:{en:"Lotte World Tower",zh:"乐天世界塔",ja:"ロッテワールドタワー"},d:{en:"Korea's tallest building at 555 m. Seoul Sky observatory is on floors 117–123.",zh:"韩国最高建筑，高555米。首尔天空观景台位于117–123层。",ja:"高さ555mの韓国一の超高層ビル。展望台ソウルスカイは117〜123階。"}},
+ {ko:"코엑스 별마당도서관",img:"coex.jpg",name:{en:"Starfield Library, COEX",zh:"COEX 星空图书馆",ja:"COEX ピョルマダン図書館"},d:{en:"Two-story walls of books inside COEX Mall. Free to enter and a favorite photo stop.",zh:"COEX商场内的双层书墙。免费入场，热门拍照地。",ja:"COEXモール内の2層吹き抜けの本棚。入場無料の人気フォトスポット。"}},
+ {ko:"성수동",img:"seongsu.jpg",name:{en:"Seongsu-dong",zh:"圣水洞",ja:"聖水洞（ソンスドン）"},d:{en:"Old factories turned into cafés and pop-up stores. New pop-ups open almost every week.",zh:"旧工厂改造的咖啡馆和快闪店。几乎每周都有新的快闪店。",ja:"古い工場を改装したカフェとポップアップストア。毎週のように新しい店が登場。"}},
+ {ko:"더현대 서울",img:"thehyundai.jpg",name:{en:"The Hyundai Seoul",zh:"现代百货 首尔汝矣岛店",ja:"ザ・現代ソウル"},d:{en:"Yeouido department store with an indoor garden. Its Christmas village draws big crowds every winter.",zh:"汝矣岛的百货公司，内有室内花园。每年冬季的圣诞小镇人气爆棚。",ja:"汝矣島の百貨店で屋内庭園が魅力。冬のクリスマスタウンは毎年大人気。"}}
+];
+
+/* ---------- Travel Match questions ---------- */
+const QS=[
+ {id:"talk",t:"ab",q:{en:"In the car, you'd rather…",zh:"在车上，您更喜欢……",ja:"車の中では…"},a:{e:"🗣️",l:{en:"Chat like old friends",zh:"像老朋友一样聊天",ja:"友達みたいにおしゃべり"}},b:{e:"🤫",l:{en:"Enjoy quiet time",zh:"享受安静时光",ja:"静かに過ごしたい"}}},
+ {id:"energy",t:"ab",q:{en:"You get your energy from…",zh:"您的能量来自……",ja:"元気が出るのは…"},a:{e:"🎉",l:{en:"Meeting new people",zh:"认识新朋友",ja:"新しい人との出会い"},s:{en:"Extrovert",zh:"外向",ja:"外向的"}},b:{e:"🔋",l:{en:"Time on my own",zh:"独处时间",ja:"ひとりの時間"},s:{en:"Introvert",zh:"内向",ja:"内向的"}}},
+ {id:"info",t:"ab",q:{en:"Your guide should…",zh:"您希望讲解……",ja:"ガイドには…"},a:{e:"📚",l:{en:"Tell me every story",zh:"讲所有故事",ja:"全部のストーリーを聞きたい"}},b:{e:"🙋",l:{en:"Answer when I ask",zh:"我问了再说",ja:"聞いたときだけ答えて"}}},
+ {id:"move",t:"ab",q:{en:"Getting around:",zh:"出行方式：",ja:"移動は…"},a:{e:"🚶",l:{en:"Walk and explore",zh:"边走边逛",ja:"歩いて探検"}},b:{e:"🚗",l:{en:"Door to door by car",zh:"车接车送到门口",ja:"できるだけ車で"}}},
+ {id:"music",t:"ab",q:{en:"Car soundtrack:",zh:"车内背景音：",ja:"車内のBGMは…"},a:{e:"🎵",l:{en:"Music on!",zh:"放音乐！",ja:"音楽をかけて！"}},b:{e:"🔇",l:{en:"Quiet ride",zh:"安静就好",ja:"静かがいい"}}},
+ {id:"genre",t:"multi",show:A=>A.music==="a",q:{en:"What should we play?",zh:"放什么音乐？",ja:"何をかけましょう？"},o:[["newpop","🎤",{en:"Latest pop",zh:"最新流行",ja:"最新ポップ"}],["kpop","💜",{en:"K-pop",zh:"K-pop",ja:"K-POP"}],["oldpop","📻",{en:"Old pop classics",zh:"经典老歌",ja:"懐かしの洋楽"}],["hiphop","🎧",{en:"Hip-hop / R&B",zh:"嘻哈 / R&B",ja:"ヒップホップ / R&B"}],["jazz","🎷",{en:"Jazz / classical",zh:"爵士 / 古典",ja:"ジャズ / クラシック"}],["ballad","🌙",{en:"Korean ballads",zh:"韩国抒情歌",ja:"韓国バラード"}]]},
+ {id:"kpop",t:"one",show:A=>(A.genre||[]).includes("kpop"),q:{en:"How deep is your K-pop love?",zh:"您有多爱K-pop？",ja:"K-POP愛はどれくらい？"},o:[["bts","💜",{en:"BTS ARMY, all the way",zh:"铁杆BTS ARMY",ja:"BTSのARMYです"}],["other","✨",{en:"Fan of other groups",zh:"喜欢其他团体",ja:"他のグループのファン"}],["casual","🎶",{en:"Casual listener",zh:"随便听听",ja:"なんとなく好き"}]]},
+ {id:"scent",t:"ab",q:{en:"A scent in the car?",zh:"车内要香氛吗？",ja:"車内の香りは？"},a:{e:"🌿",l:{en:"Yes, something fresh",zh:"要，清新一点",ja:"爽やかな香りを"}},b:{e:"🚫",l:{en:"Fragrance-free, please",zh:"请不要香味",ja:"無香料がいい"}}},
+ {id:"style",t:"ab",q:{en:"This trip is about…",zh:"这次旅行重在……",ja:"今回の旅は…"},a:{e:"⚡",l:{en:"Packing in experiences",zh:"体验越多越好",ja:"いろんな体験をたくさん"}},b:{e:"🛋️",l:{en:"Rest and comfort",zh:"放松舒适",ja:"ゆったり休息"}}},
+ {id:"spice",t:"spice",q:{en:"How spicy can you go?",zh:"您能吃多辣？",ja:"辛さはどこまでOK？"}},
+ {id:"food",t:"multi",q:{en:"Foods you'd love to try",zh:"想尝试的美食",ja:"食べてみたいもの"},o:[["bbq","🥩",{en:"Korean BBQ",zh:"韩式烤肉",ja:"韓国焼肉"}],["street","🍢",{en:"Street food",zh:"街头小吃",ja:"屋台グルメ"}],["seafood","🦀",{en:"Seafood",zh:"海鲜",ja:"海鮮"}],["noodle","🍜",{en:"Noodles",zh:"面食",ja:"麺料理"}],["chimaek","🍗",{en:"Fried chicken & beer",zh:"炸鸡啤酒",ja:"チキン＆ビール"}],["temple","🥗",{en:"Vegetarian / vegan",zh:"素食",ja:"ベジタリアン"}],["halal","🌙",{en:"Halal only",zh:"仅清真",ja:"ハラールのみ"}],["cafe","🍰",{en:"Cafés & desserts",zh:"咖啡和甜点",ja:"カフェ＆スイーツ"}]]},
+ {id:"snack",t:"ab",q:{en:"Korean snacks in the car:",zh:"车上的韩国零食：",ja:"車内の韓国おやつは…"},a:{e:"🍬",l:{en:"Surprise me with new ones",zh:"给我惊喜，试新品",ja:"新しいのでサプライズして"}},b:{e:"🍪",l:{en:"Something familiar",zh:"熟悉的就好",ja:"知っている味がいい"}}},
+ {id:"why",t:"multi",q:{en:"What brings you to Korea?",zh:"您来韩国的原因？",ja:"韓国に来た理由は？"},o:[["kculture","🎬",{en:"K-pop & K-drama",zh:"K-pop和韩剧",ja:"K-POP・韓国ドラマ"}],["eat","🍚",{en:"Food",zh:"美食",ja:"グルメ"}],["history","🏯",{en:"History & culture",zh:"历史文化",ja:"歴史・文化"}],["shop","🛍️",{en:"Shopping & beauty",zh:"购物和美妆",ja:"ショッピング・美容"}],["nature","⛰️",{en:"Nature",zh:"自然风光",ja:"自然"}],["clinic","💆",{en:"Skin or medical care",zh:"皮肤或医疗",ja:"美容・医療"}],["work","💼",{en:"Business",zh:"商务",ja:"ビジネス"}],["family","👨‍👩‍👧",{en:"Family & friends",zh:"探亲访友",ja:"家族・友人"}]]},
+ {id:"contact",t:"contact",q:{en:"Last one: how do we reach you?",zh:"最后：如何联系您？",ja:"最後に：ご連絡先は？"}}
+];
+const SPICE=[{p:"",l:{en:"None",zh:"不辣",ja:"辛くない"},n:{en:"We'll pick mild dishes like bulgogi and japchae.",zh:"我们会推荐烤牛肉、杂菜等不辣的菜。",ja:"プルコギやチャプチェなど辛くない料理を選びます。"}},
+ {p:"🌶️",l:{en:"Mild",zh:"微辣",ja:"ピリ辛"},n:{en:"Kimchi is fine. Think mild tteokbokki.",zh:"泡菜没问题，微辣炒年糕程度。",ja:"キムチはOK。マイルドなトッポッキくらい。"}},
+ {p:"🌶️🌶️",l:{en:"Medium",zh:"中辣",ja:"中辛"},n:{en:"Shin Ramyun level. Most Korean food is open to you.",zh:"辛拉面程度，大部分韩餐都可以。",ja:"辛ラーメンくらい。韓国料理のほとんどがOK。"}},
+ {p:"🌶️🌶️🌶️",l:{en:"Hot",zh:"很辣",ja:"激辛"},n:{en:"Spicy jjamppong and dakgalbi, bring it on.",zh:"辣海鲜面、辣炒鸡排，来吧！",ja:"チャンポンやタッカルビもどんと来い。"}},
+ {p:"🔥",l:{en:"Fire",zh:"变态辣",ja:"限界突破"},n:{en:"Buldak challenge accepted.",zh:"火鸡面挑战，接受！",ja:"プルダック挑戦、受けて立つ！"}}];
+const MSGS=[["whatsapp","WhatsApp"],["kakao","KakaoTalk"],["line","LINE"],["wechat","WeChat"],["telegram","Telegram"],["imessage","iMessage"]];
+const PERSONAS={
+ aa:{e:"🦊",n:{en:"The Story Hunter",zh:"故事猎人",ja:"ストーリーハンター"},d:{en:"You want the stories, the people and every experience Seoul can fit into a day.",zh:"您想听故事、认识人，把首尔一天能装下的体验全部装满。",ja:"物語も人との出会いも、ソウルの一日に詰め込めるだけ詰め込みたいタイプ。"}},
+ ab:{e:"🐼",n:{en:"The Easygoing Friend",zh:"随和的朋友",ja:"のんびりフレンド"},d:{en:"Good conversation, good food, no rush. Your day should feel like hanging out with a local friend.",zh:"愉快的聊天、美味的食物、不赶时间。像和当地朋友一起闲逛。",ja:"楽しい会話とおいしいご飯、急がない一日。地元の友達と遊ぶような旅を。"}},
+ ba:{e:"🦅",n:{en:"The Independent Explorer",zh:"独立探险家",ja:"ひとり探検家"},d:{en:"You like to see a lot and think for yourself. We'll handle the driving and stay out of your way.",zh:"您喜欢多看多想。开车交给我们，其余时间不打扰您。",ja:"たくさん見て、自分で感じたいタイプ。運転は任せて、あとはそっと見守ります。"}},
+ bb:{e:"🐢",n:{en:"The Calm Wanderer",zh:"悠然漫游者",ja:"ゆったり旅人"},d:{en:"Quiet, comfortable and unhurried. We'll keep the car peaceful and the pace gentle.",zh:"安静、舒适、从容。车内保持安静，节奏放慢。",ja:"静かで快適、ゆっくりペース。車内は穏やかに、のんびり進みます。"}}
+};
+/* Korean labels for the driver card */
+const KO={talk:{a:"말 걸어주면 좋아함",b:"조용히 있고 싶어함"},energy:{a:"외향적",b:"내향적"},info:{a:"설명 많이 원함",b:"물어볼 때만 설명"},move:{a:"걷는 것 좋아함",b:"차량 이동 선호"},
+ music:{a:"음악 ON",b:"조용히"},scent:{a:"상쾌한 향 OK",b:"무향 원함"},style:{a:"다양한 경험",b:"편안한 휴식"},snack:{a:"새로운 스낵 도전",b:"익숙한 스낵"},
+ genre:{newpop:"최신 팝",kpop:"케이팝",oldpop:"올드팝",hiphop:"힙합/R&B",jazz:"재즈/클래식",ballad:"한국 발라드"},kpop:{bts:"BTS 아미",other:"다른 그룹 팬",casual:"가볍게 좋아함"},
+ food:{bbq:"고기구이",street:"길거리음식",seafood:"해산물",noodle:"면요리",chimaek:"치맥",temple:"채식",halal:"할랄만",cafe:"카페·디저트"},
+ why:{kculture:"케이팝·드라마",eat:"음식",history:"역사·문화",shop:"쇼핑·뷰티",nature:"자연",clinic:"피부·의료",work:"비즈니스",family:"가족·지인"},
+ spice:["못 먹음","순한 맛","신라면 정도","매운 맛 OK","불닭 도전"]};
+
+/* ---------- Library (archive) ---------- */
+const DRIVE=id=>"https://drive.google.com/file/d/"+id+"/view";
+const DOC=id=>"https://docs.google.com/document/d/"+id+"/edit";
+const FOLDER=id=>"https://drive.google.com/drive/folders/"+id;
+const ART=id=>"https://claude.ai/artifact/"+id;
+const LIB_CATS=[["guide","📘",{en:"Guides & PDFs",zh:"指南与PDF",ja:"ガイド・PDF"}],["route","🗺️",{en:"Routes & spots",zh:"路线与景点",ja:"ルート・スポット"}],["food","🍜",{en:"Korean food",zh:"韩国美食",ja:"韓国グルメ"}],["tour","🎟️",{en:"Tour products",zh:"旅游产品",ja:"ツアー商品"}],["media","🎬",{en:"Photos & videos",zh:"照片与视频",ja:"写真・動画"}],["mkt","📣",{en:"Marketing",zh:"营销",ja:"マーケティング"}]];
+const LIB=[
+ ["guide","Premium Korea Insider Guide 2026","PDF · EN",DRIVE("1AiWzBu8ZJq7eZ-ggOoI1rp4AFyTHtvzs"),"Drive"],
+ ["guide","Suwon Pre-Trip Guide","PDF · EN",DRIVE("1sfIp0kdjdc1aZjkug8VJf9lPwUh6hbAf"),"Drive"],
+ ["guide","대한민국 소개자료 — 콘텐츠 원천 자료집","관광지·먹거리·교통",DOC("1EWDVpeFDxwr6idYjquRyRL7UhBmqXY6_iOVfdzXComM"),"Docs"],
+ ["guide","프리미엄 코리아 관광 인사이트 플레이북","Playbook",DOC("1zl9sQK48hiY6t6_p5toU5cxFk5RitSk21I3ic5VZiGI"),"Docs"],
+ ["guide","Gyeongju Day Trip — Guide Scripts","Script · EN",DOC("1ET0jdnPiBi74N-zZ3RTAyrXKhivBrGMX-FxCPxcBiVk"),"Docs"],
+ ["guide","Seoul → Gyeongju Premium Tour — Full Guide Script","Script · EN",ART("LBr9hc7YY9FrT2D2STaoFM"),"Claude"],
+ ["guide","Korea Survival Guide","Guide",ART("1fDouCx7ti1BzNix1HSqJR"),"Claude"],
+ ["route","서울 첫날 캐러셀 (영문)","Seoul Day 1 route",ART("YR5LDs3P96gd2u55Vb2ws9"),"Claude"],
+ ["route","경주 당일치기 캐러셀","Gyeongju day-trip route",ART("EwgGB9YbWgmjQ8ERcJKffV"),"Claude"],
+ ["route","Bulguksa Carousel","Gyeongju",ART("Mmw7ADenHyWdtXyqyXg2GL"),"Claude"],
+ ["route","Seokguram Carousel","Gyeongju",ART("3k3xzjqX94zKYssdU18me5"),"Claude"],
+ ["route","찜질방 이용안내 캐러셀","Jjimjilbang how-to",ART("RQu48AmLShxKweepqPGHgj"),"Claude"],
+ ["route","한국 여행 필수 앱 8","Must-have apps",ART("PsKheMu6KZbWr7eM6tQ2c8"),"Claude"],
+ ["food","편의점 스낵 TOP10","Convenience-store snacks",ART("Jn7hwD4cWTDnj4mnXYQaWo"),"Claude"],
+ ["food","Eat & See Korea 가이드","DM lead magnet",ART("Hn4T8MyU1Z3dPxKYShNJe8"),"Claude"],
+ ["food","한국의 먹거리 & 맛집 영상 폴더","Drive folder",FOLDER("1xWjJMuCYSNNM0l9bbSaiOKDkm5nSBn0C"),"Drive"],
+ ["food","북촌 길거리 분식 메뉴판","Photo",DRIVE("1HqP-NI-QtiXsG7HlIVxOmU3L65NZ3Loe"),"Drive"],
+ ["tour","Viator – BTS & Royal Seoul Private Tour","Listing draft",ART("FjdcQ4VReZLyTYymsKVA9g"),"Claude"],
+ ["tour","Viator – A Day in Joseon Private Tour","Listing draft",ART("5sQYDTf82MgJcMLbdJWtyk"),"Claude"],
+ ["tour","Viator – Seoul Build-Your-Own 10-Hour Tour","Listing draft",ART("CWA3EtKsadzHtpTUsaVy3a"),"Claude"],
+ ["tour","Viator – Incheon Airport Private Arrival Tour","Listing draft",ART("JLDJ9T5mdkdWUiRK1D2AgE"),"Claude"],
+ ["tour","Klook – BTS & 서울 하이라이트 프라이빗 투어","Listing draft",ART("4z914wJuFStTyosBZ31tLA"),"Claude"],
+ ["media","PREMIUM KOREA 아카이브 폴더","Drive · organized",FOLDER("1D89eAxitSlQVyw--vuW9dzYrco5Rf9gE"),"Drive"],
+ ["media","만든 영상들 (5 days in Korea, Suwon, BTS…)","Finished videos",FOLDER("16kMvEVylKY_FujLEzAD_U-CCpUVm0npO"),"Drive"],
+ ["media","설명 이미지 폴더","Tour photos",FOLDER("1fYXFSfjRHZ5rsEfkdMdUF1bEtsmUNNnT"),"Drive"],
+ ["media","1.프리미엄코리아 (지역별 원본)","All raw footage",FOLDER("145iLhuRUPcQhffdrmwxuF3JCnLZKbHNC"),"Drive"],
+ ["mkt","프리미엄코리아 유튜브 채널 성장 전략","Strategy",ART("HUHcWy98dLwScwDAQqXgLk"),"Claude"],
+ ["mkt","쇼츠·릴스 썸네일 & 후킹 전략","Report",ART("ES87QfoKfj4mZvK9fy36qv"),"Claude"],
+ ["mkt","Premium Korea 30-Day Content Calendar","Calendar",ART("291xAS5WG7SZiPWHv6zRSj"),"Claude"],
+ ["mkt","Premium Korea Logo","Brand",ART("7j2FFrPc1PnmpPXDpKnfFW"),"Claude"]
+];
+const GALLERY=[["gyeongbokgung.mp4","경복궁 · 수문장"],["insadong.mp4","인사동"],["namsan.jpg","남산 야경"],["lotte.jpg","롯데월드타워"],["coex.jpg","별마당도서관"],["seongsu.jpg","성수동"],["thehyundai.jpg","더현대 서울"],["bukchon-snack-menu.jpg","북촌 분식"],["pk-logo.jpg","Brand"]];
+
+/* ---------- state ---------- */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const S={lang:store.get("pg_lang"),view:"explore",spot:null,seg:0,pos:null,geo:"off",alerted:new Set(),sheet:null,staff:null,
+  m:{step:-1,A:{},contact:{name:"",email:"",msgs:[],mid:"",ok:false},done:false,saved:null},libCat:"all",resp:null,owner:false};
+try{const r=JSON.parse(store.get("pg_match")||"null");if(r&&r.A){S.m.A=r.A;S.m.contact=Object.assign(S.m.contact,r.contact||{});S.m.done=true;S.m.saved="local"}}catch(e){}
+const app=document.getElementById("app");
+const T=()=>UI[S.lang||"en"], L=o=>o[S.lang||"en"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const canEmbed=!/claude|anthropic/i.test(location.hostname);
+/* 자료실(팀 전용)은 claude.ai 미리보기와 주소 끝에 ?team 을 붙였을 때만 보입니다 */
+const SHOW_LIB=!canEmbed||/[?&]team\b/.test(location.search);
+
+/* capabilities (db + user): available to signed-in viewers inside claude.ai */
+let DB=null, USER=null;
+(async()=>{try{
+  if(!window.claude||!window.claude.use) return;
+  [DB,USER]=await Promise.all([claude.use("db"),claude.use("user")]);
+  S.owner=(await USER?.isOwner())??false; if(S.view==="library") render();
+}catch(e){}})();
+
+/* ---------- geo ---------- */
+function dist(a,b){const R=6371000,r=x=>x*Math.PI/180;const dLa=r(b.lat-a.lat),dLo=r(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const fmtDist=m=>m<1000?Math.round(m)+" m":(m/1000).toFixed(1)+" km";
+function startGeo(){
+  if(!("geolocation" in navigator)){S.geo="na";render();return}
+  try{navigator.geolocation.watchPosition(p=>{S.geo="on";S.pos={lat:p.coords.latitude,lng:p.coords.longitude};checkArrival();render()},()=>{S.geo="na";render()},{enableHighAccuracy:true,maximumAge:15000,timeout:20000})}catch(e){S.geo="na";render()}
+}
+function checkArrival(){if(!S.pos||S.sheet)return;for(const s of SPOTS){if(!S.alerted.has(s.id)&&dist(S.pos,s)<=RADIUS_M){arrive(s.id);break}}}
+function arrive(id){S.alerted.add(id);S.sheet={type:"arrive",id};render()}
+
+/* ---------- art fallback ---------- */
+function hanokArt(){return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1A33"/><stop offset="1" stop-color="#3E5A97"/></linearGradient></defs><rect width="400" height="200" fill="url(#gh)"/>
+ <circle cx="330" cy="52" r="18" fill="#C9A66B"/><g fill="#0A0F1E"><path d="M-10 140 Q60 115 130 140 L120 130 Q60 108 0 130Z"/><path d="M110 150 Q190 122 270 150 L258 139 Q190 115 122 139Z"/><path d="M250 135 Q330 110 410 135 L400 125 Q330 103 260 125Z"/></g>
+ <g fill="#EDE6D6"><rect x="10" y="140" width="110" height="60"/><rect x="125" y="150" width="140" height="50"/><rect x="262" y="135" width="140" height="65"/></g><g fill="#6B4A2E"><rect x="40" y="155" width="20" height="45"/><rect x="180" y="165" width="26" height="35"/><rect x="310" y="152" width="22" height="48"/></g></svg>`}
+const spotArt=s=>s.img?`<img src="${M(s.img)}" alt="${esc(L(s.name))}" loading="lazy">`:hanokArt();
+
+/* ---------- shared chrome ---------- */
+function header(back){
+  const cur=LANGS.find(l=>l.id===S.lang)||LANGS[0];
+  return `<header class="top"><div class="wrap">
+    ${back?`<button class="icon-btn" data-act="back" aria-label="Back">←</button>`:`<img src="${M("pk-mark.png")}" alt="">`}
+    <div class="brand"><b>Pocket Guide</b><small>${BRAND}</small></div>
+    <button class="langsel" data-act="lang" aria-label="Language">${cur.code} ▾</button></div></header>`;
+}
+function tabbar(){
+  const t=T(), ic=["🧭","🎲","📚"], v=SHOW_LIB?["explore","match","library"]:["explore","match"];
+  return `<nav class="tabbar" aria-label="Main"><div class="wrap" style="grid-template-columns:repeat(${v.length},1fr)">${v.map((x,i)=>`<button data-view="${x}" ${S.view===x&&!S.spot?'aria-current="page"':""}><span>${ic[i]}</span>${t.tabs[i]}</button>`).join("")}</div></nav>`;
+}
+function langScreen(){
+  return `<main class="lang-screen"><div class="wrap" style="display:grid;gap:26px">
+    <img class="logo" src="${M("pk-mark.png")}" alt="PREMIUM KOREA">
+    <div><h1>PREMIUM KOREA</h1><p class="tag">Unforgettable days, crafted for you.</p></div>
+    <div class="lang-list">${LANGS.map(l=>`<button class="lang-btn" data-lang="${l.id}"><span class="code">${l.code}</span>${l.label}</button>`).join("")}</div>
+    <div class="foot">Pocket Guide · © ${COMPANY}</div></div></main>`;
+}
+
+/* ---------- explore ---------- */
+function banner(){
+  const t=T();
+  if(S.geo==="on") return `<div class="banner on"><span class="dot"></span><div class="txt">${t.locOn}</div><button data-act="demo">${t.demo}</button></div>`;
+  if(S.geo==="na") return `<div class="banner"><span class="dot"></span><div class="txt">${t.locNA}</div><button data-act="demo">${t.demo}</button></div>`;
+  return `<div class="banner"><span class="dot"></span><div class="txt">${t.locOff}</div><button data-act="geo">${t.locBtn}</button></div>`;
+}
+function distChip(s){if(!S.pos)return "";const d=dist(S.pos,s);return d<=RADIUS_M?`<span class="chip near">● ${T().here}</span>`:`<span class="chip">📍 ${fmtDist(d)} ${T().away}</span>`}
+const mapUrl=q=>"https://map.naver.com/p/search/"+encodeURIComponent(q);
+function explore(){
+  const t=T(), done=S.m.done, p=done?persona():null;
+  return header(false)+`<main class="wrap">
+    <section class="hero"><video src="${M("gyeongbokgung.mp4")}" poster="${M("gyeongbokgung.jpg")}" autoplay muted loop playsinline aria-label="${esc(t.heroT)}"></video>
+      <div class="veil"><span class="eyebrow">${t.heroEy}</span><h2>${t.heroT}</h2><p>${t.heroP}</p></div></section>
+    <button class="cta" data-view="match"><span class="big">${done?p.e:"🎲"}</span><span><b>${done?esc(L(p.n)):t.ctaT}</b><small>${done?t.r_ey:t.ctaP}</small></span><span class="go">${done?"→":t.ctaGo}</span></button>
+    ${banner()}
+    <div class="section-h"><h2>${t.spots}</h2><span>${t.spotsSub}</span></div>
+    <div class="spots">${SPOTS.map(s=>`<button class="spot" data-spot="${s.id}"><div class="art">${spotArt(s)}<span class="badge">▶ ${t.video}</span></div>
+      <div class="body"><h3>${esc(L(s.name))}</h3><div class="ko">${s.ko}</div><div style="font-size:14px">${esc(L(s.short))}</div>
+      <div class="meta">${distChip(s)}<span class="chip">🍜 3</span><span class="chip">📸 2</span></div></div></button>`).join("")}</div>
+    <div class="section-h"><h2>${t.more}</h2><span>${t.moreSub}</span></div>
+    <div class="rail">${PLACES.map(p=>`<article class="place"><div class="ph">${p.clip?`<video src="${M(p.clip)}" poster="${M(p.img)}" autoplay muted loop playsinline></video>`:`<img src="${M(p.img)}" alt="${esc(L(p.name))}" loading="lazy">`}</div>
+      <div class="tx"><h3>${esc(L(p.name))}</h3><div class="ko">${p.ko}</div><p>${esc(L(p.d))}</p><a href="${mapUrl(p.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a></div></article>`).join("")}</div>
+    <div class="foot">${BRAND} · © ${COMPANY}</div></main>`;
+}
+function videoBlock(s){
+  const t=T();
+  if(s.youtubeId&&canEmbed) return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.youtubeId)}?playsinline=1&rel=0" title="${esc(L(s.name))}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+  if(s.clip) return `<div class="video"><video src="${M(s.clip)}" poster="${M(s.img)}" controls muted loop playsinline autoplay></video></div><div class="clip-note">🎬 ${t.clip} · ${t.soon}</div>`;
+  const href=s.youtubeId?"https://www.youtube.com/watch?v="+encodeURIComponent(s.youtubeId):"https://www.youtube.com/results?search_query="+encodeURIComponent(s.name.en+" guide");
+  return `<div class="video"><a class="video-link" href="${href}" target="_blank" rel="noopener">${s.img?`<img class="bg" src="${M(s.img)}" alt="">`:hanokArt().replace("<svg",'<svg class="bg"')}
+    <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><b>${t.watch}</b><small>${t.soon}</small></a></div>`;
+}
+function detail(id){
+  const s=SPOTS.find(x=>x.id===id), t=T(); let panel="";
+  if(S.seg===0) panel=`<dl class="facts">${L(s.facts).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    <div class="prose">${L(s.history).map(p=>`<p>${esc(p)}</p>`).join("")}</div><div class="tip"><b>Tip</b>${esc(L(s.tip))}</div>`;
+  else if(S.seg===1) panel=s.food.map((f,i)=>`<article class="item"><h3>${esc(f[S.lang])}</h3><div class="ko">${f.ko}</div>
+    <div class="meta"><span class="chip">🚶 ${f.walk} ${t.walk}</span><span class="chip">${f.price}</span></div>${f.img?`<img src="${M(f.img)}" alt="${esc(f[S.lang])}" loading="lazy">`:""}
+    <p>${esc(L(f.d))}</p><div class="actions"><a class="btn" href="${mapUrl(f.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a><button class="btn primary" data-staff="food:${i}">🇰🇷 ${t.show}</button></div></article>`).join("");
+  else panel=s.photo.map((p,i)=>`<article class="item"><h3>${esc(p[S.lang])}</h3><div class="ko">${p.ko}</div>
+    <div class="meta"><span class="chip">⏰ ${t.best}: ${esc(L(p.best))}</span></div><p>${esc(L(p.d))}</p>
+    <div class="actions"><a class="btn" href="${mapUrl(s.ko+" "+p.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a><button class="btn primary" data-staff="photo:${i}">🇰🇷 ${t.show}</button></div></article>`).join("");
+  return header(true)+`<main class="wrap">${videoBlock(s)}
+    <div class="title-block"><h1>${esc(L(s.name))}</h1><div class="ko">${s.ko}</div></div>
+    <div class="actions"><a class="btn" href="${mapUrl(s.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a><button class="btn" data-staff="spot">🇰🇷 ${t.show}</button>${distChip(s)}</div>
+    <div class="seg" role="tablist">${t.seg.map((n,i)=>`<button role="tab" aria-selected="${S.seg===i}" data-seg="${i}">${n}</button>`).join("")}</div>
+    <section class="panel">${panel}</section></main>`;
+}
+
+/* ---------- Travel Match ---------- */
+const visibleQs=()=>QS.filter(q=>!q.show||q.show(S.m.A));
+function persona(){const A=S.m.A;return PERSONAS[(A.talk==="b"?"b":"a")+(A.style==="b"?"b":"a")]}
+function match(){
+  const t=T(), m=S.m;
+  if(m.done) return header(false)+result();
+  if(m.step<0) return header(false)+`<main class="wrap intro"><div class="card"><span class="script">${t.m_introS}</span><h1>${t.m_intro}</h1><p>${t.m_introP}</p></div>
+    <ul>${t.m_li.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn gold" style="padding:15px;font-size:16px" data-act="mstart">🎲 ${t.m_start}</button></main>`;
+  const qs=visibleQs(), q=qs[m.step], n=m.step+1, tot=qs.length, A=m.A, last=n===tot;
+  let body="";
+  if(q.t==="ab") body=`<div class="vs">${["a","b"].map(k=>{const o=q[k];return `<button class="opt ${A[q.id]===k?"sel":""}" data-ab="${k}"><span class="em">${o.e}</span><span><b>${esc(L(o.l))}</b>${o.s?`<small>${esc(L(o.s))}</small>`:""}</span></button>`}).join("")}<span class="or">${t.or}</span></div>`;
+  else if(q.t==="multi"||q.t==="one") body=`${q.t==="multi"?`<div class="ko">${t.pickMany}</div>`:""}<div class="chips">${q.o.map(([id,e,l])=>{const on=q.t==="multi"?(A[q.id]||[]).includes(id):A[q.id]===id;return `<button class="pick ${on?"sel":""}" data-pick="${id}" aria-pressed="${on}"><span>${e}</span>${esc(L(l))}</button>`}).join("")}</div>`;
+  else if(q.t==="spice"){const v=A.spice; body=`<div class="spice">${SPICE.map((s,i)=>`<button class="${v===i?"sel":""}" data-spice="${i}"><span class="pep">${s.p||"🥛"}</span>${esc(L(s.l))}</button>`).join("")}</div>${v!=null?`<div class="spice-note">${esc(L(SPICE[v].n))}</div>`:""}`}
+  else if(q.t==="contact"){const c=m.contact; body=`<div class="field"><label for="c-name">${t.c_name}</label><input id="c-name" type="text" autocomplete="name" value="${esc(c.name)}" data-c="name"></div>
+    <div class="field"><label for="c-email">${t.c_email}</label><input id="c-email" type="email" autocomplete="email" inputmode="email" value="${esc(c.email)}" data-c="email" placeholder="name@example.com"></div>
+    <div class="field"><label>${t.c_msg}</label><div class="chips">${MSGS.map(([id,l])=>`<button class="pick ${c.msgs.includes(id)?"sel":""}" data-msg="${id}" aria-pressed="${c.msgs.includes(id)}">${l}</button>`).join("")}</div></div>
+    <div class="field"><label for="c-id">${t.c_id}</label><input id="c-id" type="text" value="${esc(c.mid)}" data-c="mid"></div>
+    <label class="consent"><input id="c-ok" type="checkbox" ${c.ok?"checked":""} data-c="ok"><span>${t.c_consent}</span></label>`}
+  const canNext = q.t==="contact" ? m.contact.ok : true;
+  return header(false)+`<main class="wrap game"><div class="prog"><div class="bar"><i style="width:${Math.round(n/tot*100)}%"></i></div>${n}/${tot}</div>
+    <div class="qno">${t.q} ${n}</div><h1 class="q">${esc(L(q.q))}</h1>${body}
+    <div class="nav"><button class="btn" data-act="mback">${m.step===0?"✕":"← "+t.back}</button>
+    ${q.t==="ab"||q.t==="spice"||q.t==="one"?`<button class="btn ghost" data-act="mnext">${t.skip}</button>`:`<button class="btn ${last?"gold":"primary"}" data-act="${last?"mfinish":"mnext"}" ${canNext?"":"disabled"}>${last?t.finish:t.next+" →"}</button>`}</div></main>`;
+}
+function traitList(){
+  const A=S.m.A, out=[];
+  for(const q of QS){const v=A[q.id]; if(v==null) continue;
+    if(q.t==="ab") out.push(q[v].e+" "+L(q[v].l));
+    else if(q.t==="spice") out.push((SPICE[v].p||"🥛")+" "+L(SPICE[v].l));
+    else if(q.t==="one"){const o=q.o.find(x=>x[0]===v); if(o) out.push(o[1]+" "+L(o[2]))}
+    else if(q.t==="multi") v.slice(0,3).forEach(id=>{const o=q.o.find(x=>x[0]===id); if(o) out.push(o[1]+" "+L(o[2]))});
+  } return out.slice(0,9);
+}
+function result(){
+  const t=T(), p=persona();
+  return `<main class="wrap result"><section class="persona"><span class="em">${p.e}</span><span class="script">${t.r_ey}</span><h1>${esc(L(p.n))}</h1><p>${esc(L(p.d))}</p>
+    <div class="traits">${traitList().map(x=>`<span>${esc(x)}</span>`).join("")}</div></section>
+    <button class="btn gold" style="padding:14px" data-act="driver">🇰🇷 ${t.r_driver}</button>
+    <div class="saved">${S.m.saved==="cloud"?t.r_saved:t.r_local}</div>
+    <div class="actions" style="justify-content:center"><button class="btn" data-view="explore">${t.r_explore}</button><button class="btn ghost" data-act="mreset">↺ ${t.r_again}</button></div></main>`;
+}
+function koSummary(){
+  const A=S.m.A, c=S.m.contact, rows=[];
+  const add=(k,v)=>{if(v)rows.push([k,v])};
+  add("대화",KO.talk[A.talk]); add("성향",KO.energy[A.energy]); add("설명",KO.info[A.info]); add("이동",KO.move[A.move]);
+  let mu=KO.music[A.music]; if(A.music==="a"&&A.genre?.length) mu+=" · "+A.genre.map(g=>KO.genre[g]).join(", "); if(A.kpop) mu+=" · "+KO.kpop[A.kpop]; add("음악",mu);
+  add("차량 향기",KO.scent[A.scent]); add("여행 스타일",KO.style[A.style]); if(A.spice!=null) add("매운맛",(A.spice)+"단계 · "+KO.spice[A.spice]);
+  if(A.food?.length) add("음식",A.food.map(f=>KO.food[f]).join(", ")); add("간식",KO.snack[A.snack]); if(A.why?.length) add("방문 이유",A.why.map(w=>KO.why[w]).join(", "));
+  if(c.msgs.length) add("메신저",c.msgs.map(m=>MSGS.find(x=>x[0]===m)[1]).join(", ")+(c.mid?" ("+c.mid+")":""));
+  return rows;
+}
+/* one row for the Google Sheet — same column order as the sheet header */
+function sheetRow(rec){
+  const A=rec.answers, c=rec.contact, j=(arr,map)=>(arr||[]).map(x=>map[x]||x).join(", "), ab=(k)=>A[k]?KO[k][A[k]]:"";
+  return [new Date().toLocaleString("ko-KR",{timeZone:"Asia/Seoul"}),{en:"영어",zh:"중국어",ja:"일본어"}[rec.lang]||rec.lang,c.name,c.email,
+    (c.msgs||[]).map(m=>MSGS.find(x=>x[0]===m)[1]).join(", "),c.mid,rec.persona,ab("talk"),ab("energy"),ab("info"),ab("move"),ab("music"),
+    j(A.genre,KO.genre),A.kpop?KO.kpop[A.kpop]:"",ab("scent"),ab("style"),A.spice!=null?A.spice+"단계 · "+KO.spice[A.spice]:"",
+    j(A.food,KO.food),ab("snack"),j(A.why,KO.why),rec.consent?"동의":"미동의"];
+}
+async function saveMatch(){
+  const m=S.m, rec={answers:m.A,contact:{name:m.contact.name,email:m.contact.email,msgs:m.contact.msgs,mid:m.contact.mid},consent:m.contact.ok,lang:S.lang,persona:persona().n.en,at:new Date().toISOString()};
+  store.set("pg_match",JSON.stringify({A:m.A,contact:m.contact})); m.saved="local";
+  try{ if(DB&&USER){const id=await USER.id(); if(id){await DB.doc("surveys/"+id).set(rec); m.saved="cloud"}} }catch(e){}
+  try{ if(SHEET_ENDPOINT){await fetch(SHEET_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({row:sheetRow(rec)})}); m.saved="cloud"} }catch(e){}
+  render();
+}
+
+/* ---------- Library ---------- */
+function library(){
+  const t=T(), cats=[["all","✨",{en:t.all,zh:t.all,ja:t.all}],...LIB_CATS], icon=Object.fromEntries(LIB_CATS.map(c=>[c[0],c[1]]));
+  const items=LIB.filter(x=>S.libCat==="all"||x[0]===S.libCat);
+  const showGallery=S.libCat==="all"||S.libCat==="media";
+  return header(false)+`<main class="wrap"><section class="lib-hero"><img src="${M("pk-mark.png")}" alt=""><div><h1>${t.lib_t}</h1><p>${t.lib_p}</p></div></section>
+    <div class="filters" role="toolbar">${cats.map(([id,e,l])=>`<button data-cat="${id}" aria-pressed="${S.libCat===id}">${e} ${esc(L(l))}</button>`).join("")}</div>
+    ${showGallery?`<div class="section-h"><h2>📷 ${esc(L(LIB_CATS[4][2]))}</h2><span>${GALLERY.length}</span></div>
+    <div class="gallery">${GALLERY.map(([f,c])=>`<figure>${f.endsWith(".mp4")?`<video src="${M(f)}" autoplay muted loop playsinline></video>`:`<img src="${M(f)}" alt="${esc(c)}" loading="lazy">`}<figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`:""}
+    <div class="section-h"><h2>📂 ${items.length}</h2><span>Drive · Docs · Claude</span></div>
+    <div class="docs">${items.map(([c,ti,sub,url,src])=>`<a class="doc" href="${url}" target="_blank" rel="noopener"><span class="ic">${icon[c]}</span><span class="tx"><b>${esc(ti)}</b><small>${esc(sub)}</small></span><span class="src">${src}</span></a>`).join("")}</div>
+    <p class="note">🔒 ${t.team}</p>
+    ${S.owner?`<div class="section-h"><h2>🎲 ${t.resp}</h2></div>${respBlock()}`:""}
+    <div class="foot">${BRAND} · © ${COMPANY}</div></main>`;
+}
+function respBlock(){
+  const t=T();
+  if(S.resp===null) return `<button class="btn primary" data-act="loadresp">${t.respLoad}</button>`;
+  if(!S.resp.length) return `<p class="note">${t.respNone}</p>`;
+  return `<div class="resp">${S.resp.map(r=>{const a=r.answers||{},c=r.contact||{};return `<article class="item"><h3>${esc(c.name||"—")} · ${esc(r.persona||"")}</h3>
+    <small>${esc(c.email||"")} ${c.msgs?.length?"· "+esc(c.msgs.join(", ")):""} ${c.mid?"· "+esc(c.mid):""}</small>
+    <p>${esc(["talk","music","scent","style","snack"].map(k=>a[k]?KO[k][a[k]]:"").filter(Boolean).join(" · "))}${a.spice!=null?" · 매운맛 "+esc(a.spice)+"단계":""}</p><small>${esc((r.at||"").slice(0,16).replace("T"," "))} · ${esc(r.lang||"")}</small></article>`}).join("")}</div>`;
+}
+async function loadResp(){
+  try{const snap=await DB.collection("surveys").orderBy("at","desc").limit(100).get(); S.resp=snap.docs.map(d=>d.data()||{})}catch(e){S.resp=[]}
+  render();
+}
+
+/* ---------- overlays ---------- */
+function sheet(){
+  if(!S.sheet) return ""; const t=T();
+  if(S.sheet.type==="arrive"){const s=SPOTS.find(x=>x.id===S.sheet.id);
+    return `<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="eyebrow">● ${t.arrivedEy}</div><h2>${esc(L(s.name))}</h2><p>${t.arrivedP}</p>
+    <div class="stack"><button class="btn primary" data-go="${s.id}">▶ ${t.watchNow}</button><button class="btn ghost" data-act="close">${t.later}</button></div></div>`}
+  if(S.sheet.type==="demo") return `<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><h2>${t.demoTitle}</h2><p>${t.demoP}</p>
+    <div class="stack">${SPOTS.map(s=>`<button class="btn" data-arrive="${s.id}">📍 ${esc(L(s.name))}</button>`).join("")}<button class="btn ghost" data-act="close">${t.cancel}</button></div></div>`;
+  if(S.sheet.type==="lang") return `<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="lang-list">${LANGS.map(l=>`<button class="lang-btn" data-lang="${l.id}"><span class="code">${l.code}</span>${l.label}</button>`).join("")}</div></div>`;
+  return "";
+}
+function staff(){
+  if(!S.staff) return ""; const t=T();
+  if(S.staff==="driver"){const c=S.m.contact;
+    return `<div class="staff" role="dialog" aria-modal="true"><button class="btn close" data-act="staffclose">✕ ${t.close}</button><div class="big">
+      <div class="label">손님 취향 카드 · ${esc(persona().n.en)}</div><div class="place-ko" style="font-size:30px">${esc(c.name||"손님")} 님</div>
+      <dl class="kv">${koSummary().map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="trans">${t.staffNote}</div></div></div>`}
+  const s=SPOTS.find(x=>x.id===S.spot); let place, phrase=KO_PHRASE.go, trans=t.wantGo;
+  if(S.staff==="spot") place=s.ko; else {const [k,i]=S.staff.split(":"), it=s[k][+i]; place=it.ko; if(k==="photo"){phrase=KO_PHRASE.photo;trans=t.wantPhoto;place=s.ko+" · "+it.ko}}
+  return `<div class="staff" role="dialog" aria-modal="true"><button class="btn close" data-act="staffclose">✕ ${t.close}</button>
+    <div class="big"><div class="label">${t.staffLabel} · 도와주세요</div><div class="place-ko">${esc(place)}</div><div class="phrase">${phrase}</div><div class="trans">${esc(trans)}<br>${t.staffNote}</div></div></div>`;
+}
+
+/* ---------- render & routing ---------- */
+function readHash(){const h=(location.hash||"").slice(1); if(SPOTS.some(s=>s.id===h)){S.spot=h;S.view="explore"} else {S.spot=null; if(["explore","match","library"].includes(h)) S.view=(h==="library"&&!SHOW_LIB)?"explore":h}}
+function go(h){if(location.hash.slice(1)===h){readHash();render()}else location.hash=h; window.scrollTo(0,0)}
+function render(){
+  if(!S.lang){app.innerHTML=langScreen();return}
+  const focusId=document.activeElement?.id, sel=document.activeElement?.selectionStart;
+  const body=S.spot?detail(S.spot):S.view==="match"?match():S.view==="library"?library():explore();
+  app.innerHTML=body+tabbar()+sheet()+staff();
+  document.documentElement.lang={en:"en",zh:"zh-CN",ja:"ja"}[S.lang];
+  if(focusId){const el=document.getElementById(focusId); if(el){el.focus(); try{if(sel!=null)el.setSelectionRange(sel,sel)}catch(e){}}}
+}
+
+/* ---------- events ---------- */
+function mAdvance(){const qs=visibleQs(); if(S.m.step<qs.length-1){S.m.step++;render();window.scrollTo(0,0)}}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act],[data-lang],[data-spot],[data-seg],[data-go],[data-arrive],[data-staff],[data-view],[data-ab],[data-pick],[data-spice],[data-msg],[data-cat]"); if(!b) return;
+  const d=b.dataset, m=S.m;
+  if(d.lang){S.lang=d.lang;store.set("pg_lang",d.lang);S.sheet=null;render();return}
+  if(d.view){S.spot=null;go(d.view);return}
+  if(d.spot){S.seg=0;go(d.spot);return}
+  if(d.seg){S.seg=+d.seg;render();return}
+  if(d.go){S.sheet=null;S.seg=0;go(d.go);return}
+  if(d.arrive){S.sheet=null;arrive(d.arrive);return}
+  if(d.staff){S.staff=d.staff;render();return}
+  if(d.cat){S.libCat=d.cat;render();return}
+  if(d.ab){const q=visibleQs()[m.step]; m.A[q.id]=d.ab; render(); setTimeout(mAdvance,260); return}
+  if(d.pick){const q=visibleQs()[m.step]; if(q.t==="one"){m.A[q.id]=d.pick;render();setTimeout(mAdvance,260)} else {const a=new Set(m.A[q.id]||[]); a.has(d.pick)?a.delete(d.pick):a.add(d.pick); m.A[q.id]=[...a]; render()} return}
+  if(d.spice){m.A.spice=+d.spice;render();return}
+  if(d.msg){const a=new Set(m.contact.msgs); a.has(d.msg)?a.delete(d.msg):a.add(d.msg); m.contact.msgs=[...a]; render(); return}
+  switch(d.act){
+    case "back": S.spot=null; history.length>1?history.back():go("explore"); break;
+    case "lang": S.sheet={type:"lang"};render();break;
+    case "geo": S.geo="pending";startGeo();break;
+    case "demo": S.sheet={type:"demo"};render();break;
+    case "close": S.sheet=null;render();break;
+    case "staffclose": S.staff=null;render();break;
+    case "mstart": m.step=0;render();break;
+    case "mback": if(m.step<=0){m.step=-1}else m.step--; render(); break;
+    case "mnext": mAdvance(); break;
+    case "mfinish": if(m.contact.ok){m.done=true;saveMatch();window.scrollTo(0,0)} break;
+    case "mreset": S.m={step:0,A:{},contact:{name:"",email:"",msgs:[],mid:"",ok:false},done:false,saved:null}; store.set("pg_match","null"); render(); break;
+    case "driver": S.staff="driver"; render(); break;
+    case "loadresp": loadResp(); break;
+  }
+});
+app.addEventListener("input",e=>{const k=e.target.dataset?.c; if(!k) return; if(k==="ok"){S.m.contact.ok=e.target.checked;render()} else S.m.contact[k]=e.target.value});
+app.addEventListener("change",e=>{if(e.target.dataset?.c==="ok"){S.m.contact.ok=e.target.checked;render()}});
+window.addEventListener("hashchange",()=>{S.staff=null;readHash();render()});
+readHash(); render();
+</script>
+
+</body></html>
