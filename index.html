@@ -1,18 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0F1A33"><meta name="description" content="Pocket Guide by PREMIUM KOREA — your guide in Seoul."><link rel="icon" href="media/pk-mark.png">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0F1A33">
 <title>Pocket Guide Seoul</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: single mobile column app — sticky top bar, bottom tab bar (Explore · Match · Library), photo-led cards; brand from the PREMIUM KOREA lantern logo */
+/* Layout: single mobile column app — sticky navy top bar (translate + language), bottom tab bar (My Day · Spots · Taxi Tour · Help), photo-led cards. Brand from the PREMIUM KOREA lantern logo. */
 :root{
   --bg:#F4F5F8; --surface:#FFFFFF; --fg:#121A2E; --muted:#5B6478; --line:#E1E4EC; --chip:#EAEDF3;
-  --navy:#0F1A33;   /* logo ground */
-  --gold:#C9A66B;   /* lantern gold */
-  --gold-soft:#F3EAD9;
-  --blue:#3E5A97;   /* lantern blue */
-  --jade:#2E7D6A; --red:#B8322A;
+  --navy:#0F1A33; --gold:#C9A66B; --gold-soft:#F3EAD9; --blue:#3E5A97; --jade:#2E7D6A; --red:#B8322A; --amber:#9A6A10;
   --on-navy:#F5F1E8;
   --shadow:0 1px 2px rgba(15,26,51,.06),0 6px 18px rgba(15,26,51,.07);
   --f-head:"Jost","Noto Sans KR","PingFang SC","Hiragino Sans",system-ui,sans-serif;
@@ -21,15 +17,15 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0B1222; --surface:#141D33; --fg:#EAEDF4; --muted:#9AA3B8; --line:#26304A; --chip:#1D2741;
-  --gold:#D9BC84; --gold-soft:#2A2A2E; --blue:#8CA6E0; --jade:#5DB89F; --red:#E2675D;
+  --gold:#D9BC84; --gold-soft:#2A2A2E; --blue:#8CA6E0; --jade:#5DB89F; --red:#E2675D; --amber:#E0B45A;
   --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0B1222; --surface:#141D33; --fg:#EAEDF4; --muted:#9AA3B8; --line:#26304A; --chip:#1D2741;
-  --gold:#D9BC84; --gold-soft:#2A2A2E; --blue:#8CA6E0; --jade:#5DB89F; --red:#E2675D;
+  --gold:#D9BC84; --gold-soft:#2A2A2E; --blue:#8CA6E0; --jade:#5DB89F; --red:#E2675D; --amber:#E0B45A;
   --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark}
 *{box-sizing:border-box}
 html,body{min-height:100%}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
 .wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.2;font-weight:600}
@@ -37,30 +33,27 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--blue)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
-/* top bar */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--navy);color:var(--on-navy)}
-.top .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.top .wrap{display:flex;align-items:center;gap:8px;height:58px}
 .top img{width:30px;height:30px;border-radius:7px}
 .brand{display:flex;flex-direction:column;line-height:1.05;flex:1;min-width:0}
-.brand b{font-family:var(--f-head);font-size:18px;font-weight:600;letter-spacing:.01em}
+.brand b{font-family:var(--f-head);font-size:18px;font-weight:600}
 .brand small{font-size:9.5px;letter-spacing:.32em;color:var(--gold);font-weight:600;margin-top:3px}
-.icon-btn{border:0;background:rgba(255,255,255,.1);color:var(--on-navy);width:36px;height:36px;border-radius:10px;font-size:17px;display:grid;place-items:center}
-.langsel{border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--on-navy);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.icon-btn{border:0;background:rgba(255,255,255,.1);color:var(--on-navy);width:36px;height:36px;border-radius:10px;font-size:17px;display:grid;place-items:center;flex:none}
+.langsel{border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--on-navy);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;flex:none}
+.trbtn{border:0;background:var(--gold);color:#1A1407;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;flex:none}
 
-/* bottom tabs */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabbar .wrap{display:grid;grid-template-columns:repeat(3,1fr);height:64px}
-.tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.tabbar .wrap{display:grid;grid-template-columns:repeat(4,1fr);height:64px}
+.tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted)}
 .tabbar button span{font-size:20px;line-height:1}
 .tabbar button[aria-current="page"]{color:var(--fg)}
-.tabbar button[aria-current="page"] span{filter:none;transform:translateY(-1px)}
 .tabbar button[aria-current="page"]::after{content:"";width:18px;height:3px;border-radius:3px;background:var(--gold);margin-top:2px}
 
-/* language screen */
-.lang-screen{min-height:100vh;background:var(--navy);color:var(--on-navy);display:flex;flex-direction:column;justify-content:center;gap:26px;padding-block:48px}
-.lang-screen .logo{width:120px;height:120px;border-radius:28px;margin:0 auto}
+.lang-screen{min-height:100vh;background:var(--navy);color:var(--on-navy);display:flex;flex-direction:column;justify-content:center;padding-block:48px}
+.lang-screen .logo{width:116px;height:116px;border-radius:28px;margin:0 auto}
 .lang-screen h1{font-size:30px;letter-spacing:.24em;text-align:center;font-weight:500}
 .lang-screen .tag{font-family:var(--f-script);font-style:italic;color:var(--gold);font-size:21px;text-align:center;margin:6px 0 0}
 .lang-list{display:grid;gap:10px}
@@ -70,20 +63,12 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .foot{font-size:12px;color:var(--muted);text-align:center;padding-block:24px}
 .lang-screen .foot{color:rgba(245,241,232,.6)}
 
-/* hero */
 .hero{margin-top:16px;border-radius:20px;overflow:hidden;position:relative;background:var(--navy);color:var(--on-navy);box-shadow:var(--shadow)}
-.hero video,.hero img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;max-width:100%}
-.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,26,51,0) 35%,rgba(15,26,51,.92));display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
-.hero .eyebrow{font-size:10.5px;letter-spacing:.24em;color:var(--gold);font-weight:700;text-transform:uppercase}
-.hero h2{font-size:24px;margin-top:4px;color:#fff}
-.hero p{margin:4px 0 0;font-size:13.5px;opacity:.9}
-
-/* match CTA */
-.cta{margin-top:14px;display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);text-align:left;width:100%}
-.cta .big{font-size:30px}
-.cta b{font-family:var(--f-head);font-size:16.5px;display:block}
-.cta small{color:var(--muted);font-size:13px}
-.cta .go{margin-left:auto;background:var(--navy);color:var(--on-navy);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.hero video,.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;max-width:100%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,26,51,0) 30%,rgba(15,26,51,.94));display:flex;flex-direction:column;justify-content:flex-end;padding:18px;gap:2px}
+.eyebrow{font-size:10.5px;letter-spacing:.22em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.hero h2{font-size:24px;color:#fff}
+.hero p{margin:2px 0 0;font-size:13.5px;opacity:.9}
 
 .banner{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--chip);margin-top:14px;font-size:13.5px}
 .banner .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);margin-top:5px;flex:none}
@@ -95,7 +80,37 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .section-h h2{font-size:20px}
 .section-h span{font-size:12px;color:var(--muted)}
 
-/* spot cards */
+.dayhead{margin-top:16px;background:var(--navy);color:var(--on-navy);border-radius:20px;padding:18px;display:grid;gap:6px}
+.dayhead .row{display:flex;align-items:center;gap:12px}
+.dayhead .em{font-size:38px;line-height:1}
+.dayhead h1{font-size:21px;color:#fff}
+.dayhead p{margin:0;font-size:13px;opacity:.85}
+.daybar{height:8px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:8px;display:flex}
+.daybar i{display:block;height:100%}
+.dayscale{display:flex;justify-content:space-between;font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+.warn{margin-top:12px;font-size:13px;border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--amber) 14%,var(--surface));color:var(--fg);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent)}
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.leg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:6px 0 6px 64px;position:relative}
+.leg::before{content:"";position:absolute;left:30px;top:0;bottom:0;border-left:2px dashed var(--line)}
+.stop{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+.stop .time{font-family:var(--f-head);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;padding-top:12px;text-align:right}
+.stop .time small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.card{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.stop .card{display:grid;grid-template-columns:72px 1fr;min-height:84px}
+.stop .thumb{background:var(--navy);position:relative}
+.stop .thumb img,.stop .thumb svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stop .thumb .ic{position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
+.stop .info{padding:10px 12px;display:grid;gap:3px;min-width:0}
+.stop h3{font-size:16px}
+.stop .sub{font-size:12.5px;color:var(--muted)}
+.stop .tools{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;color:var(--fg);text-decoration:none}
+.mini:disabled{opacity:.35;cursor:not-allowed}
+.mini.danger{color:var(--red)}
+.addlist{display:grid;gap:8px}
+.addlist button{display:flex;gap:10px;align-items:center;text-align:left;border:1px dashed var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;font-size:14px}
+.addlist button small{color:var(--muted);display:block;font-size:12px}
+
 .spots{display:grid;gap:14px}
 .spot{display:block;width:100%;border:0;padding:0;text-align:left;background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 .art{position:relative;aspect-ratio:16/8;max-width:100%;overflow:hidden;background:var(--navy)}
@@ -107,8 +122,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{font-size:12px;background:var(--chip);border-radius:999px;padding:3px 9px;color:var(--fg);font-variant-numeric:tabular-nums}
 .chip.near{background:color-mix(in srgb,var(--jade) 18%,transparent);color:var(--jade);font-weight:600}
-
-/* more places rail */
+.chip.price{background:color-mix(in srgb,var(--gold) 22%,transparent)}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
 .place{scroll-snap-align:start;background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .place .ph{aspect-ratio:4/3;max-width:100%;position:relative;background:var(--navy)}
@@ -118,15 +132,14 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .place p{margin:2px 0 6px;font-size:13px;color:var(--muted)}
 .place a{font-size:13px;font-weight:600;text-decoration:none;margin-top:auto}
 
-/* detail */
 .video{margin-top:16px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:100%;position:relative}
 .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.video-link{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;position:absolute;inset:0;padding:16px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.7))}
+.video-link{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;position:absolute;inset:0;padding:16px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.7));z-index:1}
 .video-link .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .play{width:56px;height:56px;border-radius:50%;background:var(--red);display:grid;place-items:center;position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .video-link b{font-family:var(--f-head);font-size:16px}
 .video-link small{opacity:.88;font-size:12px}
-.clip-note{font-size:12px;color:var(--muted);margin-top:6px}
+.clip-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:var(--muted)}
 .title-block{margin-top:16px;display:grid;gap:2px}
 .title-block h1{font-size:26px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
@@ -134,6 +147,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .btn.primary{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1407}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.block{width:100%;padding:14px;font-size:15px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--chip);border-radius:12px;padding:4px;margin-top:20px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:4}
 .seg button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font-size:13.5px;font-weight:600;color:var(--muted)}
 .seg button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
@@ -149,45 +163,90 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .facts dt{color:var(--muted)}
 .facts dd{margin:0}
 
-/* sheets */
+.how{margin-top:16px;display:grid;gap:10px}
+.how h2{font-size:18px}
+.mode{background:var(--surface);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:8px}
+.mode .hd{display:flex;align-items:center;gap:10px}
+.mode .hd .em{font-size:22px}
+.mode .hd b{font-family:var(--f-head);font-size:16px}
+.mode .hd .val{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-size:14px}
+.mode .hd .val small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+.mode p{margin:0;font-size:13.5px;color:var(--muted)}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.apps .btn{padding:10px 8px;flex-wrap:wrap}
+.apps .btn small{font-weight:500;opacity:.7;font-size:11px}
+.fair{background:color-mix(in srgb,var(--jade) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--jade) 30%,transparent);border-radius:14px;padding:12px 14px;font-size:13.5px;display:grid;gap:6px}
+.fair b{font-family:var(--f-head);font-size:15px}
+.fair ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.fine{font-size:11.5px;color:var(--muted)}
+
 .scrim{position:fixed;inset:0;background:rgba(8,12,22,.5);z-index:20}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--surface);border-radius:20px 20px 0 0;padding:10px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));max-width:560px;margin:0 auto;animation:up .28s ease-out;max-height:88vh;overflow:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:20px 20px 0 0;padding:10px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));max-width:560px;margin:0 auto;animation:up .28s ease-out;max-height:88vh;overflow:auto}
 .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
 .sheet h2{font-size:22px;margin-top:4px}
-.sheet .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--jade);font-weight:700}
-.sheet p{color:var(--muted);margin:6px 0 16px}
+.sheet .eyebrow{color:var(--jade)}
+.sheet p{color:var(--muted);margin:6px 0 12px}
 .stack{display:grid;gap:8px}
 .stack .btn{padding:13px}
 .ghost{border:0!important;background:transparent!important;color:var(--muted)!important}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
-
-/* staff card */
 .staff{position:fixed;inset:0;z-index:30;background:var(--surface);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));overflow:auto}
 .staff .close{align-self:flex-end}
 .staff .big{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:560px;margin:0 auto;width:100%}
 .staff .label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
-.staff .place-ko{font-size:38px;font-weight:700;line-height:1.2;font-family:"Noto Sans KR",system-ui,sans-serif}
-.staff .phrase{font-size:23px;line-height:1.45;font-family:"Noto Sans KR",system-ui,sans-serif}
+.staff .place-ko{font-size:36px;font-weight:700;line-height:1.25;font-family:"Noto Sans KR",system-ui,sans-serif}
+.staff .phrase{font-size:24px;line-height:1.45;font-family:"Noto Sans KR",system-ui,sans-serif}
+.staff .addr{font-size:17px;color:var(--muted);font-family:"Noto Sans KR",system-ui,sans-serif}
 .staff .trans{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:12px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:19px}
 .kv dt{color:var(--muted);font-size:15px;padding-top:3px}
 .kv dd{margin:0;font-weight:600}
 
-/* ===== Match (balance game) ===== */
+.phr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phr button{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;text-align:left;display:grid;gap:4px;box-shadow:var(--shadow)}
+.phr button .em{font-size:22px}
+.phr button b{font-size:14px;line-height:1.3}
+.phr button small{color:var(--muted);font-size:12px;font-family:"Noto Sans KR",system-ui,sans-serif}
+.helpgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.helpgrid a,.helpgrid button{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);text-align:left}
+.helpgrid b{font-family:var(--f-head);font-size:16px}
+.helpgrid small{color:var(--muted);font-size:12px}
+.sos{display:flex;gap:14px;align-items:center;background:color-mix(in srgb,var(--red) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.sos .num{font-family:var(--f-head);font-size:30px;font-weight:700;color:var(--red)}
+.sos small{display:block;color:var(--muted);font-size:12.5px}
+
+.tt-hero{margin-top:16px;background:var(--navy);color:var(--on-navy);border-radius:20px;overflow:hidden}
+.tt-hero img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;max-width:100%;opacity:.85}
+.tt-hero .tx{padding:18px;display:grid;gap:6px}
+.tt-hero h1{font-size:24px;color:#fff}
+.tt-hero p{margin:0;opacity:.88;font-size:14px}
+.pax{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pax button{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 6px;display:grid;gap:2px;justify-items:center;font-weight:600}
+.pax button span{font-size:24px}
+.pax button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.veh{margin-top:12px;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:16px;display:grid;gap:6px}
+.veh h3{font-size:18px}
+.veh p{margin:0;font-size:14px;color:var(--muted)}
+.feat{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.feat li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border-radius:12px;padding:10px 12px;font-size:14px}
+.feat li span{font-size:18px}
+.pricebox{margin-top:14px;text-align:center;font-size:14px;color:var(--muted);background:var(--chip);border-radius:12px;padding:12px}
+.pricebox b{color:var(--fg)}
+
 .game{padding-top:18px;display:flex;flex-direction:column;gap:16px;min-height:calc(100vh - 160px)}
 .prog{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bar{flex:1;height:6px;border-radius:6px;background:var(--chip);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:6px;transition:width .3s}
 .qno{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .q{font-size:25px;line-height:1.25}
-.vs{display:grid;grid-template-columns:1fr;gap:12px;position:relative}
+.vs{display:grid;gap:12px;position:relative}
 .opt{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:20px 18px;text-align:left;display:flex;gap:16px;align-items:center;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
 .opt:active{transform:scale(.98)}
 .opt .em{font-size:40px;line-height:1;flex:none}
 .opt b{font-family:var(--f-head);font-size:18px;display:block;line-height:1.25}
 .opt small{color:var(--muted);font-size:13px}
 .opt.sel{border-color:var(--gold);background:var(--gold-soft)}
-.vs .or{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:13px;letter-spacing:.06em;z-index:2;box-shadow:0 0 0 4px var(--bg)}
+.vs .or{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:13px;z-index:2;box-shadow:0 0 0 4px var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .pick{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 14px;font-size:14.5px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
 .pick.sel{border-color:var(--gold);background:var(--gold-soft)}
@@ -204,23 +263,20 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .nav{display:flex;gap:10px;margin-top:auto;padding-top:8px}
 .nav .btn{flex:1;padding:13px}
 .intro{padding-top:18px;display:grid;gap:16px}
-.intro .card{background:var(--navy);color:var(--on-navy);border-radius:20px;padding:26px 22px;display:grid;gap:10px;position:relative;overflow:hidden}
+.intro .card{background:var(--navy);color:var(--on-navy);padding:26px 22px;display:grid;gap:10px;border-radius:20px}
 .intro .card h1{font-size:28px;color:#fff}
 .intro .card p{margin:0;opacity:.88}
-.intro .card .script{font-family:var(--f-script);font-style:italic;color:var(--gold);font-size:20px}
+.script{font-family:var(--f-script);font-style:italic;color:var(--gold);font-size:20px}
 .intro ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}
-
 .result{padding-top:18px;display:grid;gap:14px}
 .persona{background:var(--navy);color:var(--on-navy);border-radius:22px;padding:26px 22px;text-align:center;display:grid;gap:8px}
 .persona .em{font-size:64px;line-height:1}
-.persona .script{font-family:var(--f-script);font-style:italic;color:var(--gold);font-size:19px}
 .persona h1{font-size:28px;color:#fff}
 .persona p{margin:0;opacity:.88;font-size:14.5px}
 .traits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
 .traits span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font-size:12.5px}
 .saved{font-size:13px;color:var(--muted);text-align:center}
 
-/* ===== Library ===== */
 .lib-hero{margin-top:16px;background:var(--navy);color:var(--on-navy);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center}
 .lib-hero img{width:64px;height:64px;border-radius:14px;flex:none}
 .lib-hero h1{font-size:21px;color:#fff}
@@ -238,105 +294,207 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .doc .tx{flex:1;min-width:0}
 .doc b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
 .doc small{color:var(--muted);font-size:12px}
-.doc .src{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px;flex:none}
+.doc .src{font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px;flex:none}
 .note{font-size:12.5px;color:var(--muted);background:var(--chip);border-radius:12px;padding:10px 12px;margin-top:10px}
 .resp{display:grid;gap:8px}
-.resp .item small{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}.bar i{transition:none}}
 </style>
 </head><body>
+
 <div id="app"></div>
 
 <script>
 /* =========================================================
-   POCKET GUIDE — PREMIUM KOREA · © JWON COMPANY
-   ▶ youtubeId: 유튜브 영상 ID를 넣으면 앱 안에서 재생됩니다.
-   ▶ SHEET_ENDPOINT: 구글 시트(Apps Script) 주소를 넣으면 설문 응답이 시트로 저장됩니다.
+   POCKET GUIDE v3 — Pocket Guide by PREMIUM KOREA · © JWON COMPANY
+   앱이 가이드 역할을 맡고, 이동은 제휴 택시가 맡습니다.
+
+   ▶ 새 장소 추가: SPOTS 배열에 같은 모양으로 하나 더 넣으면
+     코스 추천 · 가는 법 · 택시요금 · 장소 추가 목록에 자동으로 들어갑니다.
+   ▶ youtubeId      : 유튜브 영상 ID (앱 안에서 재생)
+   ▶ VIATOR_URL     : Viator 상품 페이지 주소 (비어 있으면 '곧 오픈' 표시)
+   ▶ SHEET_ENDPOINT : 구글 시트(Apps Script) 주소 — 취향 설문 전용
    ========================================================= */
 const BRAND="PREMIUM KOREA", COMPANY="JWON COMPANY", RADIUS_M=200;
 const SHEET_ENDPOINT="";
-const M = p => "media/"+p;
+const VIATOR_URL="";
+const DAY_START=9*60, DAY_END=19*60;
+const M=p=>"media/"+p;
+
+/* 택시 요금 (서울, 2026년 기준 — 바뀌면 여기만 고치면 됩니다) */
+const FARE={std:{base:4800,baseKm:1.6,step:100,stepM:131},deluxe:{base:7000,baseKm:3,step:200,stepM:151}};
+
+/* 외부 앱 연결 (공식 링크가 정해지면 여기서 교체) */
+const LINKS={
+  krideStore:"k.ride", kakaoStore:"Kakao T",
+  intlTaxi:"https://www.intltaxi.co.kr",
+  papago:"https://papago.naver.com/", gemini:"https://gemini.google.com/app",
+  tel1330:"tel:1330"
+};
 
 const LANGS=[{id:"en",label:"English",code:"EN"},{id:"zh",label:"中文（简体）",code:"中"},{id:"ja",label:"日本語",code:"日"}];
 const UI={
- en:{tag:"Unforgettable days, crafted for you.",tabs:["Explore","Match","Library"],heroEy:"Live from Seoul",heroT:"Royal Guard Changing Ceremony",heroP:"Filmed by PREMIUM KOREA at Gyeongbokgung Palace",
-  ctaT:"Play the Travel Match",ctaP:"12 quick picks so your driver knows your style",ctaGo:"Start",spots:"Guided spots",spotsSub:"Video · history · food · photo",more:"More of Seoul",moreSub:"Photos by PREMIUM KOREA",
-  locOff:"Turn on location and we'll show each guide video when you arrive.",locBtn:"Turn on",locOn:"Location on. We'll alert you within 200 m of a spot.",locNA:"Location isn't available on this page. Try the demo to see the arrival alert.",demo:"Demo",
-  away:"away",here:"You're here",video:"Guide video",watch:"Watch on YouTube",soon:"Full guide video coming soon",clip:"PREMIUM KOREA clip",
-  seg:["History","Food","Photo"],map:"Map",show:"Show in Korean",arrivedEy:"You've arrived",arrivedP:"Start the guide video for this spot.",watchNow:"Watch guide video",later:"Later",
-  demoTitle:"Demo: simulate arrival",demoP:"Pick a spot to see what travelers see when they arrive.",cancel:"Cancel",walk:"min walk",best:"Best time",
-  staffLabel:"Please help me",staffNote:"Show this screen to your driver or staff.",close:"Close",wantGo:"I want to go here. Could you help me?",wantPhoto:"Where can I take a photo here?",
-  m_intro:"Travel Match",m_introS:"A balance game for your trip",m_introP:"Pick one of two, again and again. In about 2 minutes your PREMIUM KOREA driver will know how to make your day yours.",m_li:["Chatty or quiet ride?","Music, scent and snacks in the car","How spicy you can go"],m_start:"Let's play",
-  q:"Question",next:"Next",back:"Back",skip:"Skip",finish:"See my result",pickMany:"Pick as many as you like",or:"VS",
-  c_name:"Your name",c_email:"Email",c_msg:"Messengers you use",c_id:"Messenger ID or phone (optional)",c_consent:"I agree that PREMIUM KOREA (JWON COMPANY) may use my answers and contact details to plan my tour and contact me. You can ask us to delete them at any time.",
-  r_ey:"Your travel type",r_driver:"Show my driver",r_again:"Play again",r_saved:"Saved. Your driver will see this before you meet.",r_local:"Saved on this phone. Show the Korean card to your driver.",r_explore:"Back to Explore",
-  lib_t:"PREMIUM KOREA Library",lib_p:"Guides, routes, food and media we've made",all:"All",team:"Team links open for PREMIUM KOREA staff only.",resp:"Survey responses",respNone:"No responses yet.",respLoad:"Show responses"},
- zh:{tag:"为您精心打造难忘的一天。",tabs:["探索","旅行配对","资料库"],heroEy:"首尔现场",heroT:"守门将交接仪式",heroP:"PREMIUM KOREA 摄于景福宫",
-  ctaT:"玩旅行配对游戏",ctaP:"12道快速选择题，让司机了解您的风格",ctaGo:"开始",spots:"讲解景点",spotsSub:"视频 · 历史 · 美食 · 拍照",more:"更多首尔",moreSub:"PREMIUM KOREA 拍摄",
-  locOff:"开启定位后，到达景点时会自动显示讲解视频。",locBtn:"开启",locOn:"定位已开启。距离景点200米内将提醒您。",locNA:"此页面无法使用定位。请试用演示模式查看到达提醒。",demo:"演示",
-  away:"",here:"您已到达",video:"讲解视频",watch:"在YouTube观看",soon:"完整讲解视频即将上线",clip:"PREMIUM KOREA 短片",
-  seg:["历史","美食","拍照"],map:"地图",show:"用韩语展示",arrivedEy:"您已到达",arrivedP:"开始观看本景点的讲解视频吧。",watchNow:"观看讲解视频",later:"稍后",
-  demoTitle:"演示：模拟到达",demoP:"选择一个景点，查看游客到达时看到的画面。",cancel:"取消",walk:"分钟步行",best:"最佳时间",
-  staffLabel:"请帮帮我",staffNote:"请将此画面出示给司机或工作人员。",close:"关闭",wantGo:"我想去这里，可以帮帮我吗？",wantPhoto:"这里哪里可以拍照？",
-  m_intro:"旅行配对",m_introS:"属于您旅程的二选一游戏",m_introP:"一次次二选一。大约2分钟，您的 PREMIUM KOREA 司机就能知道如何为您打造专属的一天。",m_li:["车上想聊天还是安静？","车内音乐、香氛和零食","能吃多辣"],m_start:"开始游戏",
-  q:"问题",next:"下一题",back:"上一题",skip:"跳过",finish:"查看结果",pickMany:"可多选",or:"VS",
-  c_name:"您的名字",c_email:"电子邮箱",c_msg:"您使用的通讯软件",c_id:"通讯软件ID或电话（选填）",c_consent:"我同意 PREMIUM KOREA（JWON COMPANY）使用我的回答和联系方式来安排行程并与我联系。您可随时要求删除。",
-  r_ey:"您的旅行类型",r_driver:"出示给司机",r_again:"再玩一次",r_saved:"已保存。见面前司机会先查看。",r_local:"已保存在本手机。请把韩语卡片出示给司机。",r_explore:"返回探索",
-  lib_t:"PREMIUM KOREA 资料库",lib_p:"我们制作的指南、路线、美食和影像",all:"全部",team:"团队链接仅限 PREMIUM KOREA 员工打开。",resp:"问卷回复",respNone:"暂无回复。",respLoad:"查看回复"},
- ja:{tag:"忘れられない一日を、あなたのために。",tabs:["探す","トラベル診断","ライブラリ"],heroEy:"ソウルから",heroT:"守門将交代式",heroP:"PREMIUM KOREA が景福宮で撮影",
-  ctaT:"トラベル診断で遊ぶ",ctaP:"12問の二択でドライバーにあなたのスタイルを",ctaGo:"スタート",spots:"ガイド付きスポット",spotsSub:"動画 · 歴史 · グルメ · 写真",more:"ソウルをもっと",moreSub:"PREMIUM KOREA 撮影",
-  locOff:"位置情報をオンにすると、到着時にガイド動画をお知らせします。",locBtn:"オンにする",locOn:"位置情報オン。スポットの200m以内でお知らせします。",locNA:"このページでは位置情報を使えません。デモで到着通知をお試しください。",demo:"デモ",
-  away:"",here:"到着しました",video:"ガイド動画",watch:"YouTubeで見る",soon:"フルガイド動画は近日公開",clip:"PREMIUM KOREA クリップ",
-  seg:["歴史","グルメ","写真"],map:"地図",show:"韓国語で見せる",arrivedEy:"到着しました",arrivedP:"このスポットのガイド動画を見てみましょう。",watchNow:"ガイド動画を見る",later:"あとで",
-  demoTitle:"デモ：到着をシミュレーション",demoP:"スポットを選ぶと、到着時の画面を確認できます。",cancel:"キャンセル",walk:"分（徒歩）",best:"おすすめ時間",
-  staffLabel:"手伝ってください",staffNote:"この画面をドライバーやスタッフに見せてください。",close:"閉じる",wantGo:"ここに行きたいです。手伝っていただけますか？",wantPhoto:"ここで写真を撮れる場所はどこですか？",
-  m_intro:"トラベル診断",m_introS:"旅のバランスゲーム",m_introP:"二択をどんどん選ぶだけ。約2分で、PREMIUM KOREA のドライバーがあなたらしい一日の作り方を理解します。",m_li:["車内はおしゃべり？静か？","車内の音楽・香り・おやつ","辛さはどこまでOK？"],m_start:"はじめる",
-  q:"質問",next:"次へ",back:"戻る",skip:"スキップ",finish:"結果を見る",pickMany:"いくつでも選べます",or:"VS",
-  c_name:"お名前",c_email:"メールアドレス",c_msg:"使っているメッセンジャー",c_id:"メッセンジャーIDまたは電話（任意）",c_consent:"PREMIUM KOREA（JWON COMPANY）がツアーの準備と連絡のために回答と連絡先を使用することに同意します。いつでも削除を依頼できます。",
-  r_ey:"あなたの旅タイプ",r_driver:"ドライバーに見せる",r_again:"もう一度",r_saved:"保存しました。お会いする前にドライバーが確認します。",r_local:"この端末に保存しました。韓国語カードをドライバーに見せてください。",r_explore:"探すに戻る",
-  lib_t:"PREMIUM KOREA ライブラリ",lib_p:"私たちが作ったガイド・ルート・グルメ・映像",all:"すべて",team:"チーム用リンクは PREMIUM KOREA スタッフのみ開けます。",resp:"アンケート回答",respNone:"まだ回答はありません。",respLoad:"回答を表示"}
+ en:{tabs:["My Day","Spots","Taxi Tour","Help"],translate:"Translate",
+  dayT:"Your day in Seoul",dayNoMatch:"Play the 2-minute Travel Match and we'll build your day.",dayStart:"Build my day",dayRedo:"Redo Travel Match",
+  dayReset:"Reset to recommended",dayAdd:"Add a place",dayFull:"Your day runs past 19:00. Remove a stop or shorten the plan.",dayEmpty:"No stops yet. Add a place below.",
+  lunch:"Lunch",dinner:"Dinner",meal:"Meal",breakT:"Café break",breakD:"Rest your feet at a café nearby",min:"min",up:"Move up",down:"Move down",remove:"Remove",open:"Open",
+  photoPick:"Photo",byWalk:"walk",byTaxi:"taxi",bukchonHrs:"Bukchon visits are 10:00–17:00. Try moving it.",tueClosed:"Gyeongbokgung is closed on Tuesdays.",
+  spots:"Guided spots",spotsSub:"Video · history · food · photo",more:"More of Seoul",moreSub:"Photos by PREMIUM KOREA",
+  locOff:"Turn on location to get the guide video when you arrive and taxi fares from where you are.",locBtn:"Turn on",locOn:"Location on. We'll alert you within 200 m of a spot.",locNA:"Location isn't available here. Use the demo to see the arrival alert.",demo:"Demo",
+  away:"away",here:"You're here",video:"Guide video",watch:"Watch on YouTube",soon:"Full guide video coming soon",clip:"PREMIUM KOREA clip",nextStop:"Next stop",
+  seg:["History","Food","Photo"],map:"Map",show:"Show in Korean",walk:"min walk",best:"Best time",perPerson:"per person",
+  how:"Getting there",from:"From",fromHere:"your location",fromPrev:"previous stop",fromCity:"Seoul City Hall",
+  taxi:"Taxi",subway:"Subway",walking:"Walk",fare:"Est. fare",deluxe:"Deluxe (black) taxi",night:"Night surcharge now (+20–40%)",
+  uberNote:"destination filled in",openApp:"get app",showDriver:"Show driver the destination",
+  fairT:"Fair price check",fairLine:"Normal fare for this ride:",fareFine:"Estimate from distance. Traffic and tolls can change it.",
+  pricesNote:"Typical prices checked in 2026. Prices can change.",costs:"Typical costs",
+  arrivedEy:"You've arrived",arrivedP:"Start the guide video for this spot.",watchNow:"Watch guide video",later:"Later",
+  nextEy:"Up next",nextP:"Here's how to get to your next stop.",dayDone:"That's your last stop today. Enjoy the evening!",
+  demoTitle:"Demo: simulate arrival",demoP:"Pick a spot to see what travelers see when they arrive.",cancel:"Cancel",close:"Close",
+  staffLabel:"Please help me",staffNote:"Show this screen to your driver or staff.",
+  ttEy:"All-day premium taxi",ttT:"Ride Seoul all day, the easy way",ttP:"A premium taxi takes you door to door while Pocket Guide does the guiding.",
+  ttPax:"How many travelers?",ttFeat:["Door to door, about 9:00–19:00","Your driver waits while you explore","Pocket Guide tells the stories: video, history, food","Built around your Travel Match day"],
+  ttPrice:"Price: check on the product page",ttBook:"Book on Viator",ttSoon:"Booking page opening soon",ttNote:"Booking and payment are handled on Viator. Pocket Guide does not take payments.",
+  veh:[["1–3","Deluxe or premium taxi","Black deluxe (mobeom) or premium sedan taxi with an experienced driver."],["4–6","Large taxi","Large taxi such as a Kia Carnival, with room for up to 6 and luggage."],["7+","11–15 seat van with driver","An 11–15 seat van and professional driver for groups (6+ hour hire)."]],
+  helpTr:"Translate",helpPhr:"Show the driver or staff",helpFair:"Fair price tips",help1330:"Tourist helpline & complaints",help1330d:"English · 中文 · 日本語 · 24 hours",police:"Police",fire:"Fire · Ambulance",
+  papagoD:"Voice, camera and text",geminiD:"Ask Gemini to translate",
+  fairTips:["Check the meter is on when the ride starts.","Standard taxis start at ₩4,800 (first 1.6 km). Deluxe black taxis start at ₩7,000.","Night surcharge of 20–40% applies 22:00–04:00.","Cards and T-money work in almost all taxis.","Ask for a receipt (영수증). It has the car number if you lose something.","For short city rides the meter is standard. Be careful with fixed-price offers.","At markets, ask the price before you order.","Tax is included in menu prices and tipping isn't expected."],
+  team:"Team library",
+  m_intro:"Travel Match",m_introS:"A balance game for your trip",m_introP:"Pick one of two, again and again. In about 2 minutes Pocket Guide builds a day that fits you.",m_li:["Chatty or quiet? Walk or taxi?","Music, scent and snacks","How spicy you can go"],m_start:"Let's play",
+  q:"Question",next:"Next",back:"Back",skip:"Skip",finish:"See my day",pickMany:"Pick as many as you like",or:"VS",
+  c_name:"Your name",c_email:"Email",c_msg:"Messengers you use",c_id:"Messenger ID or phone (optional)",c_consent:"I agree that PREMIUM KOREA (JWON COMPANY) may use my answers and contact details to recommend my trip and contact me. You can ask us to delete them at any time.",
+  r_ey:"Your travel type",r_day:"See my day",r_driver:"My preference card (Korean)",r_again:"Play again",r_saved:"Saved.",r_local:"Saved on this phone.",
+  lib_t:"PREMIUM KOREA Library",lib_p:"Guides, routes, food and media",all:"All",teamNote:"Team links open for PREMIUM KOREA staff only.",resp:"Survey responses",respNone:"No responses yet.",respLoad:"Show responses"},
+ zh:{tabs:["我的行程","景点","包车游","帮助"],translate:"翻译",
+  dayT:"您的首尔一日",dayNoMatch:"玩2分钟旅行配对游戏，我们为您定制行程。",dayStart:"生成我的行程",dayRedo:"重新配对",
+  dayReset:"恢复推荐行程",dayAdd:"添加地点",dayFull:"行程超过19:00。请删除一个地点。",dayEmpty:"还没有地点，请在下方添加。",
+  lunch:"午餐",dinner:"晚餐",meal:"用餐",breakT:"咖啡休息",breakD:"在附近咖啡馆歇歇脚",min:"分钟",up:"上移",down:"下移",remove:"删除",open:"查看",
+  photoPick:"拍照",byWalk:"步行",byTaxi:"出租车",bukchonHrs:"北村参观时间为10:00–17:00，建议调整顺序。",tueClosed:"景福宫每周二闭馆。",
+  spots:"讲解景点",spotsSub:"视频 · 历史 · 美食 · 拍照",more:"更多首尔",moreSub:"PREMIUM KOREA 拍摄",
+  locOff:"开启定位后，到达时自动播放讲解视频，并按当前位置估算出租车费。",locBtn:"开启",locOn:"定位已开启。距离景点200米内将提醒您。",locNA:"此处无法使用定位。请用演示模式查看到达提醒。",demo:"演示",
+  away:"",here:"您已到达",video:"讲解视频",watch:"在YouTube观看",soon:"完整讲解视频即将上线",clip:"PREMIUM KOREA 短片",nextStop:"下一站",
+  seg:["历史","美食","拍照"],map:"地图",show:"用韩语展示",walk:"分钟步行",best:"最佳时间",perPerson:"每人",
+  how:"交通方式",from:"出发地：",fromHere:"您的位置",fromPrev:"上一站",fromCity:"首尔市厅",
+  taxi:"出租车",subway:"地铁",walking:"步行",fare:"预估车费",deluxe:"模范（黑色）出租车",night:"当前为夜间加价时段（+20–40%）",
+  uberNote:"自动填入目的地",openApp:"下载应用",showDriver:"向司机出示目的地",
+  fairT:"合理价格参考",fairLine:"此行程的正常车费：",fareFine:"按距离估算，可能因路况和过路费变化。",
+  pricesNote:"价格为2026年参考价，可能变动。",costs:"参考费用",
+  arrivedEy:"您已到达",arrivedP:"开始观看本景点的讲解视频吧。",watchNow:"观看讲解视频",later:"稍后",
+  nextEy:"下一站",nextP:"前往下一站的交通方式。",dayDone:"今天的最后一站，祝您晚上愉快！",
+  demoTitle:"演示：模拟到达",demoP:"选择景点，查看游客到达时看到的画面。",cancel:"取消",close:"关闭",
+  staffLabel:"请帮帮我",staffNote:"请将此画面出示给司机或工作人员。",
+  ttEy:"全天高级出租车",ttT:"一整天轻松游首尔",ttP:"高级出租车门到门接送，讲解交给 Pocket Guide。",
+  ttPax:"出行人数？",ttFeat:["门到门，约9:00–19:00","您游览时司机等候","Pocket Guide 讲解：视频、历史、美食","按您的旅行配对行程安排"],
+  ttPrice:"价格：请在商品页面查看",ttBook:"在 Viator 预订",ttSoon:"预订页面即将开放",ttNote:"预订和付款均在 Viator 完成，Pocket Guide 不收取任何款项。",
+  veh:[["1–3","模范或高级出租车","黑色模范出租车或高级轿车，由经验丰富的司机驾驶。"],["4–6","大型出租车","起亚嘉华等大型出租车，最多6人并可放行李。"],["7+","11–15座车配司机","团体用11–15座车辆及专业司机（6小时以上）。"]],
+  helpTr:"翻译",helpPhr:"出示给司机或店员",helpFair:"合理价格提示",help1330:"旅游咨询与投诉热线",help1330d:"English · 中文 · 日本語 · 24小时",police:"警察",fire:"火警 · 急救",
+  papagoD:"语音、拍照、文字翻译",geminiD:"让 Gemini 帮您翻译",
+  fairTips:["上车后请确认计价器已开启。","普通出租车起步价₩4,800（1.6公里），黑色模范出租车起步价₩7,000。","22:00–04:00 加收20–40%夜间费。","几乎所有出租车都可刷卡或用T-money。","索要收据（영수증），遗失物品时可查车号。","市内短途按计价器收费，请谨慎对待一口价。","在市场点餐前先问价格。","菜单价格已含税，无需给小费。"],
+  team:"团队资料库",
+  m_intro:"旅行配对",m_introS:"属于您旅程的二选一游戏",m_introP:"一次次二选一，约2分钟，Pocket Guide 就能为您定制一天。",m_li:["聊天还是安静？步行还是打车？","音乐、香氛和零食","能吃多辣"],m_start:"开始游戏",
+  q:"问题",next:"下一题",back:"上一题",skip:"跳过",finish:"查看我的行程",pickMany:"可多选",or:"VS",
+  c_name:"您的名字",c_email:"电子邮箱",c_msg:"您使用的通讯软件",c_id:"通讯软件ID或电话（选填）",c_consent:"我同意 PREMIUM KOREA（JWON COMPANY）使用我的回答和联系方式来推荐行程并与我联系。您可随时要求删除。",
+  r_ey:"您的旅行类型",r_day:"查看我的行程",r_driver:"我的偏好卡（韩语）",r_again:"再玩一次",r_saved:"已保存。",r_local:"已保存在本手机。",
+  lib_t:"PREMIUM KOREA 资料库",lib_p:"指南、路线、美食和影像",all:"全部",teamNote:"团队链接仅限 PREMIUM KOREA 员工打开。",resp:"问卷回复",respNone:"暂无回复。",respLoad:"查看回复"},
+ ja:{tabs:["マイデイ","スポット","タクシーツアー","ヘルプ"],translate:"翻訳",
+  dayT:"あなたのソウルの一日",dayNoMatch:"2分のトラベル診断で、あなたの一日をつくります。",dayStart:"一日をつくる",dayRedo:"診断をやり直す",
+  dayReset:"おすすめに戻す",dayAdd:"場所を追加",dayFull:"19:00を過ぎています。場所を減らしてください。",dayEmpty:"まだ場所がありません。下から追加してください。",
+  lunch:"ランチ",dinner:"ディナー",meal:"食事",breakT:"カフェ休憩",breakD:"近くのカフェでひと休み",min:"分",up:"上へ",down:"下へ",remove:"削除",open:"見る",
+  photoPick:"写真",byWalk:"徒歩",byTaxi:"タクシー",bukchonHrs:"北村の見学は10:00–17:00です。順番を変えてみてください。",tueClosed:"景福宮は火曜日休館です。",
+  spots:"ガイド付きスポット",spotsSub:"動画 · 歴史 · グルメ · 写真",more:"ソウルをもっと",moreSub:"PREMIUM KOREA 撮影",
+  locOff:"位置情報をオンにすると、到着時にガイド動画を表示し、現在地からのタクシー料金がわかります。",locBtn:"オンにする",locOn:"位置情報オン。スポットの200m以内でお知らせします。",locNA:"ここでは位置情報を使えません。デモで到着通知をお試しください。",demo:"デモ",
+  away:"",here:"到着しました",video:"ガイド動画",watch:"YouTubeで見る",soon:"フルガイド動画は近日公開",clip:"PREMIUM KOREA クリップ",nextStop:"次の場所へ",
+  seg:["歴史","グルメ","写真"],map:"地図",show:"韓国語で見せる",walk:"分（徒歩）",best:"おすすめ時間",perPerson:"1人あたり",
+  how:"行き方",from:"出発：",fromHere:"現在地",fromPrev:"前のスポット",fromCity:"ソウル市庁",
+  taxi:"タクシー",subway:"地下鉄",walking:"徒歩",fare:"料金の目安",deluxe:"模範（黒）タクシー",night:"現在深夜割増（+20–40%）",
+  uberNote:"目的地を自動入力",openApp:"アプリを入手",showDriver:"運転手に目的地を見せる",
+  fairT:"適正価格チェック",fairLine:"この区間の通常料金：",fareFine:"距離からの目安です。渋滞や通行料で変わります。",
+  pricesNote:"2026年時点の目安です。変わることがあります。",costs:"費用の目安",
+  arrivedEy:"到着しました",arrivedP:"このスポットのガイド動画を見てみましょう。",watchNow:"ガイド動画を見る",later:"あとで",
+  nextEy:"次はこちら",nextP:"次の場所への行き方です。",dayDone:"今日の最後のスポットです。素敵な夜を！",
+  demoTitle:"デモ：到着をシミュレーション",demoP:"スポットを選ぶと到着時の画面を確認できます。",cancel:"キャンセル",close:"閉じる",
+  staffLabel:"手伝ってください",staffNote:"この画面を運転手やスタッフに見せてください。",
+  ttEy:"一日プレミアムタクシー",ttT:"ソウルを一日、らくらく移動",ttP:"プレミアムタクシーがドアからドアへ。ガイドは Pocket Guide にお任せ。",
+  ttPax:"人数は？",ttFeat:["ドアからドアへ、約9:00–19:00","観光中はドライバーが待機","Pocket Guide が解説：動画・歴史・グルメ","トラベル診断の一日に合わせて"],
+  ttPrice:"料金：商品ページでご確認ください",ttBook:"Viatorで予約",ttSoon:"予約ページは近日公開",ttNote:"予約と支払いは Viator で行います。Pocket Guide は代金を受け取りません。",
+  veh:[["1–3","模範・高級タクシー","黒い模範タクシーまたは高級セダン。経験豊富なドライバー。"],["4–6","大型タクシー","カーニバルなどの大型タクシー。6人と荷物まで。"],["7+","11–15人乗り＋ドライバー","団体向け11–15人乗り車両とプロドライバー（6時間以上）。"]],
+  helpTr:"翻訳",helpPhr:"運転手・スタッフに見せる",helpFair:"適正価格のコツ",help1330:"観光案内・苦情ダイヤル",help1330d:"English · 中文 · 日本語 · 24時間",police:"警察",fire:"消防 · 救急",
+  papagoD:"音声・カメラ・テキスト",geminiD:"Geminiに翻訳を頼む",
+  fairTips:["乗車したらメーターが動いているか確認しましょう。","一般タクシーは初乗り₩4,800（1.6km）、黒い模範タクシーは₩7,000から。","22:00–04:00は20–40%の深夜割増。","ほぼすべてのタクシーでカード・T-moneyが使えます。","領収書（영수증）をもらいましょう。忘れ物の時に車両番号がわかります。","市内の短距離はメーター制が基本。定額の提案には注意。","市場では注文前に値段を確認。","メニュー価格は税込み。チップは不要です。"],
+  team:"チームライブラリ",
+  m_intro:"トラベル診断",m_introS:"旅のバランスゲーム",m_introP:"二択を選ぶだけ。約2分で Pocket Guide があなたに合う一日をつくります。",m_li:["おしゃべり？静か？徒歩？タクシー？","音楽・香り・おやつ","辛さはどこまで？"],m_start:"はじめる",
+  q:"質問",next:"次へ",back:"戻る",skip:"スキップ",finish:"一日を見る",pickMany:"いくつでも選べます",or:"VS",
+  c_name:"お名前",c_email:"メールアドレス",c_msg:"使っているメッセンジャー",c_id:"メッセンジャーIDまたは電話（任意）",c_consent:"PREMIUM KOREA（JWON COMPANY）が旅のおすすめと連絡のために回答と連絡先を使用することに同意します。いつでも削除を依頼できます。",
+  r_ey:"あなたの旅タイプ",r_day:"一日を見る",r_driver:"好みカード（韓国語）",r_again:"もう一度",r_saved:"保存しました。",r_local:"この端末に保存しました。",
+  lib_t:"PREMIUM KOREA ライブラリ",lib_p:"ガイド・ルート・グルメ・映像",all:"すべて",teamNote:"チーム用リンクは PREMIUM KOREA スタッフのみ開けます。",resp:"アンケート回答",respNone:"まだ回答はありません。",respLoad:"回答を表示"}
 };
-const KO_PHRASE={go:"여기로 가고 싶어요. 도와주실 수 있나요?",photo:"이곳에서 사진 찍기 좋은 곳이 어디인가요?"};
+const UI_FAIR3={en:"<li>Check the meter is on.</li><li>Card or T-money is fine.</li><li>Ask for a receipt (영수증).</li>",zh:"<li>确认计价器已开启。</li><li>可刷卡或用T-money。</li><li>索要收据（영수증）。</li>",ja:"<li>メーターが動いているか確認。</li><li>カード・T-moneyでOK。</li><li>領収書（영수증）をもらう。</li>"};
 
-/* ---------- spots ---------- */
+/* ---------- 자주 쓰는 한국어 문장 ---------- */
+const PHRASES=[
+ {id:"go",e:"🚖",ko:"여기로 가 주세요.",t:{en:"Please take me here.",zh:"请带我去这里。",ja:"ここへ行ってください。"}},
+ {id:"toilet",e:"🚻",ko:"화장실이 어디예요?",t:{en:"Where is the restroom?",zh:"洗手间在哪里？",ja:"トイレはどこですか？"}},
+ {id:"mild",e:"🌶️",ko:"맵지 않게 해 주세요.",t:{en:"Not spicy, please.",zh:"请不要放辣。",ja:"辛くしないでください。"}},
+ {id:"meter",e:"⏱️",ko:"미터기를 켜 주세요.",t:{en:"Please turn on the meter.",zh:"请打开计价器。",ja:"メーターをつけてください。"}},
+ {id:"receipt",e:"🧾",ko:"영수증 주세요.",t:{en:"A receipt, please.",zh:"请给我收据。",ja:"領収書をください。"}},
+ {id:"card",e:"💳",ko:"카드로 결제할게요.",t:{en:"I'll pay by card.",zh:"我用卡支付。",ja:"カードで払います。"}},
+ {id:"stop",e:"📍",ko:"여기서 세워 주세요.",t:{en:"Please stop here.",zh:"请在这里停车。",ja:"ここで止めてください。"}},
+ {id:"wait",e:"⏳",ko:"잠시만 기다려 주세요.",t:{en:"Please wait a moment.",zh:"请稍等一下。",ja:"少し待ってください。"}},
+ {id:"nuts",e:"🥜",ko:"견과류 알레르기가 있어요.",t:{en:"I'm allergic to nuts.",zh:"我对坚果过敏。",ja:"ナッツアレルギーがあります。"}},
+ {id:"veg",e:"🥗",ko:"고기와 생선을 먹지 않아요.",t:{en:"I don't eat meat or fish.",zh:"我不吃肉和鱼。",ja:"肉と魚は食べません。"}},
+ {id:"photo",e:"📸",ko:"사진 좀 찍어 주시겠어요?",t:{en:"Could you take a photo of us?",zh:"可以帮我们拍张照吗？",ja:"写真を撮っていただけますか？"}},
+ {id:"help",e:"🙏",ko:"도와주세요.",t:{en:"Please help me.",zh:"请帮帮我。",ja:"助けてください。"}}
+];
+
+/* ---------- 스팟 데이터 (여기에 추가하면 앱 전체에 반영) ---------- */
 const SPOTS=[
- {id:"gyeongbokgung",ko:"경복궁",lat:37.5796,lng:126.9770,youtubeId:"",img:"gyeongbokgung.jpg",clip:"gyeongbokgung.mp4",
+ {id:"gyeongbokgung",ko:"경복궁",lat:37.5796,lng:126.9770,stay:120,order:1,youtubeId:"",img:"gyeongbokgung.jpg",clip:"gyeongbokgung.mp4",
+  dest:{ko:"경복궁 광화문",addr:"서울 종로구 사직로 161",lat:37.5759,lng:126.9768},
+  subway:{en:"Line 3 Gyeongbokgung Station, Exit 5 · 5 min walk",zh:"地铁3号线 景福宫站 5号出口 · 步行5分钟",ja:"地下鉄3号線 景福宮駅 5番出口 · 徒歩5分"},
   name:{en:"Gyeongbokgung Palace",zh:"景福宫",ja:"景福宮（キョンボックン）"},short:{en:"The grand main palace of the Joseon Dynasty",zh:"朝鲜王朝的正宫",ja:"朝鮮王朝の正宮"},
   facts:{en:[["Open hours","09:00–18:00 (varies by season)"],["Closed","Tuesdays"],["Admission","₩3,000 · free in hanbok"]],zh:[["开放时间","09:00–18:00（随季节变动）"],["休息日","每周二"],["门票","₩3,000 · 穿韩服免费"]],ja:[["開館時間","09:00–18:00（季節により変動）"],["休館日","毎週火曜日"],["入場料","₩3,000 · 韓服着用で無料"]]},
+  costs:{en:[["Admission (adult)","₩3,000"],["Hanbok rental, 2–4 h","about ₩15,000–30,000"],["Audio guide","free in this app"]],zh:[["门票（成人）","₩3,000"],["韩服租借 2–4小时","约₩15,000–30,000"],["语音讲解","本应用免费"]],ja:[["入場料（大人）","₩3,000"],["韓服レンタル 2–4時間","約₩15,000–30,000"],["音声ガイド","このアプリで無料"]]},
   history:{en:["Built in 1395, three years after the Joseon Dynasty was founded, Gyeongbokgung was the dynasty's main royal palace. Its name means \"Palace Greatly Blessed by Heaven.\"","The palace burned during the Japanese invasions of 1592 and lay in ruins for about 270 years until it was rebuilt in 1867. Much of it was torn down again in the early 20th century, and restoration has continued since 1990.","Look for Geunjeongjeon, the throne hall where kings held state ceremonies, and Gyeonghoeru, the pavilion on a pond where royal banquets were held."],
    zh:["景福宫建于1395年，即朝鲜王朝建立三年后，是朝鲜王朝的正宫。“景福”意为“承蒙上天洪福”。","1592年壬辰倭乱时宫殿被烧毁，荒废约270年后于1867年重建。20世纪初大部分建筑再度被拆除，自1990年起持续修复至今。","不要错过国王举行重大典礼的勤政殿，以及建在池塘上、用于宫廷宴会的庆会楼。"],
    ja:["景福宮は朝鮮王朝建国から3年後の1395年に建てられた正宮です。「景福」とは「天の大きな福を受ける」という意味です。","1592年の文禄の役で焼失し、約270年間廃墟のままでしたが、1867年に再建されました。20世紀初頭に多くの建物が再び取り壊され、1990年から復元が続いています。","国王が儀式を行った正殿「勤政殿」と、池に浮かぶ宴会場「慶会楼」はぜひご覧ください。"]},
   tip:{en:"The Royal Guard Changing Ceremony takes place at Gwanghwamun Gate at 10:00 and 14:00 (except Tuesdays).",zh:"光化门守门将交接仪式于每天10:00和14:00举行（周二除外）。",ja:"光化門の守門将交代式は10:00と14:00に行われます（火曜日を除く）。"},
-  food:[{ko:"토속촌 삼계탕",en:"Tosokchon Samgyetang",zh:"土俗村参鸡汤",ja:"土俗村（トソクチョン）参鶏湯",walk:10,price:"₩₩",d:{en:"Famous for ginseng chicken soup, a whole young chicken stuffed with rice and ginseng. Expect a line at lunch.",zh:"以人参鸡汤闻名，整只童子鸡填入糯米和人参炖煮。午餐时间需排队。",ja:"もち米と高麗人参を詰めた丸鶏のスープ、参鶏湯の名店。昼は行列ができます。"}},
-   {ko:"통인시장 엽전도시락",en:"Tongin Market Coin Lunchbox",zh:"通仁市场铜钱便当",ja:"通仁市場 コイン弁当",walk:12,price:"₩",d:{en:"Buy old-style brass coins, then fill a lunchbox with dishes from the market stalls. Try the oil tteokbokki.",zh:"购买仿古铜钱，到各摊位挑选小菜装满便当盒。推荐油炒年糕。",ja:"昔風の真鍮コインを買い、市場の屋台でおかずを選んでお弁当に。油トッポッキがおすすめ。"}},
-   {ko:"체부동 잔치집",en:"Chebudong Janchijip",zh:"体府洞宴会家",ja:"チェブドン チャンチチッ",walk:8,price:"₩",d:{en:"A busy local noodle house in Seochon. Order janchi-guksu (warm noodle soup) and pajeon (savory pancake).",zh:"西村的人气面馆。推荐喜面（热汤面）和葱饼。",ja:"西村の人気麺料理店。チャンチククス（温かい麺）とチヂミがおすすめ。"}}],
+  food:[{ko:"토속촌 삼계탕",en:"Tosokchon Samgyetang",zh:"土俗村参鸡汤",ja:"土俗村（トソクチョン）参鶏湯",walk:10,price:"about ₩20,000",sp:0,tags:["korean"],d:{en:"Famous for ginseng chicken soup, a whole young chicken stuffed with rice and ginseng. Expect a line at lunch.",zh:"以人参鸡汤闻名，整只童子鸡填入糯米和人参炖煮。午餐时间需排队。",ja:"もち米と高麗人参を詰めた丸鶏のスープ、参鶏湯の名店。昼は行列ができます。"}},
+   {ko:"통인시장 엽전도시락",en:"Tongin Market Coin Lunchbox",zh:"通仁市场铜钱便当",ja:"通仁市場 コイン弁当",walk:12,price:"₩10,000–15,000",sp:1,tags:["street"],d:{en:"Buy old-style brass coins, then fill a lunchbox with dishes from the market stalls. Each stall shows its coin price.",zh:"购买仿古铜钱，到各摊位挑选小菜装满便当盒。每个摊位都标有铜钱价格。",ja:"昔風の真鍮コインを買い、市場の屋台でおかずを選んでお弁当に。各屋台にコイン数が表示されています。"}},
+   {ko:"체부동 잔치집",en:"Chebudong Janchijip",zh:"体府洞宴会家",ja:"チェブドン チャンチチッ",walk:8,price:"₩7,000–15,000",sp:0,tags:["noodle"],d:{en:"A busy local noodle house in Seochon. Order janchi-guksu (warm noodle soup) and pajeon (savory pancake).",zh:"西村的人气面馆。推荐喜面（热汤面）和葱饼。",ja:"西村の人気麺料理店。チャンチククス（温かい麺）とチヂミがおすすめ。"}}],
   photo:[{ko:"근정전 앞마당",en:"Geunjeongjeon Throne Hall courtyard",zh:"勤政殿前庭",ja:"勤政殿の前庭",best:{en:"Morning, 09:00–10:00",zh:"上午 09:00–10:00",ja:"朝 09:00–10:00"},d:{en:"Stand at the center of the stone courtyard for a symmetrical shot with Bugaksan Mountain behind the hall.",zh:"站在石板前庭中央，可拍到以北岳山为背景的对称画面。",ja:"石畳の中央に立つと、北岳山を背にした左右対称の写真が撮れます。"}},
    {ko:"경회루",en:"Gyeonghoeru Pavilion",zh:"庆会楼",ja:"慶会楼",best:{en:"Late afternoon",zh:"傍晚",ja:"夕方"},d:{en:"Shoot from the pond's southeast corner to capture the pavilion's reflection on the water.",zh:"从池塘东南角拍摄，可拍到楼阁的水中倒影。",ja:"池の南東の角から撮ると、水面に映る楼閣が収まります。"}}]},
- {id:"bukchon",ko:"북촌한옥마을",lat:37.5826,lng:126.9831,youtubeId:"",art:"hanok",
+ {id:"bukchon",ko:"북촌한옥마을",lat:37.5826,lng:126.9831,stay:90,order:2,youtubeId:"",art:"hanok",
+  dest:{ko:"북촌한옥마을 (안국역 2번 출구)",addr:"서울 종로구 북촌로 일대",lat:37.5768,lng:126.9857},
+  subway:{en:"Line 3 Anguk Station, Exit 2 · 10 min walk uphill",zh:"地铁3号线 安国站 2号出口 · 上坡步行10分钟",ja:"地下鉄3号線 安国駅 2番出口 · 上り坂を徒歩10分"},
   name:{en:"Bukchon Hanok Village",zh:"北村韩屋村",ja:"北村韓屋村（プクチョン）"},short:{en:"Living neighborhood of traditional Korean houses",zh:"仍有居民生活的传统韩屋村",ja:"人々が暮らす伝統家屋の町"},
   facts:{en:[["Visiting hours","10:00–17:00 (residential area)"],["Admission","Free"],["Note","Please keep voices low"]],zh:[["参观时间","10:00–17:00（居民区）"],["门票","免费"],["提示","请保持安静"]],ja:[["見学時間","10:00–17:00（住宅地）"],["入場料","無料"],["お願い","静かにお楽しみください"]]},
+  costs:{en:[["Admission","Free"],["Street snacks","₩1,000–5,000"],["Café drink","about ₩5,000–8,000"]],zh:[["门票","免费"],["街头小吃","₩1,000–5,000"],["咖啡饮品","约₩5,000–8,000"]],ja:[["入場料","無料"],["屋台おやつ","₩1,000–5,000"],["カフェのドリンク","約₩5,000–8,000"]]},
   history:{en:["Bukchon means \"northern village.\" Set between Gyeongbokgung and Changdeokgung palaces, it was home to high-ranking officials and royal relatives during the Joseon Dynasty.","Most of the hanok you see today were built in the 1920s and 1930s, when the large estates were divided into smaller urban homes. About 900 hanok still stand here.","People live in these houses. Since 2024, tourist visits in the core area are limited to 10:00–17:00."],
    zh:["“北村”意为“北边的村子”。它位于景福宫与昌德宫之间，朝鲜时代是高级官员和王族居住的地方。","如今所见的韩屋大多建于1920至30年代，当时大宅被分割成较小的城市住宅。目前仍保留约900栋韩屋。","这里有居民生活。自2024年起，核心区域的游客参观时间限定为10:00–17:00。"],
    ja:["「北村」は「北の村」という意味です。景福宮と昌徳宮の間にあり、朝鮮時代には高官や王族が暮らしていました。","現在の韓屋の多くは1920〜30年代、大きな屋敷が小さな都市住宅に分割された時期に建てられたもので、約900棟が残っています。","ここは住民が暮らす住宅地です。2024年から中心エリアの観光は10:00〜17:00に限られています。"]},
   tip:{en:"Rent a hanbok nearby and visit Gyeongbokgung for free on the same day.",zh:"在附近租借韩服，当天即可免费参观景福宫。",ja:"近くで韓服をレンタルすれば、同じ日に景福宮へ無料で入場できます。"},
-  food:[{ko:"북촌 길거리 분식",en:"Bukchon street snack stand",zh:"北村街头小吃摊",ja:"北村の屋台おやつ",walk:3,price:"₩",img:"bukchon-snack-menu.jpg",d:{en:"Menu photographed by our team: spicy rice cakes ₩5,000, fish cake skewer ₩1,000, sweet rice drink sikhye ₩3,000. The menu has English names.",zh:"我们团队实拍的菜单：辣炒年糕₩5,000、鱼糕串₩1,000、甜米露₩3,000。菜单附有英文名。",ja:"チームが撮影したメニュー：トッポッキ₩5,000、おでん串₩1,000、甘酒シッケ₩3,000。英語表記つき。"}},
-   {ko:"삼청동 수제비",en:"Samcheongdong Sujebi",zh:"三清洞面疙瘩",ja:"三清洞スジェビ",walk:10,price:"₩",d:{en:"Hand-torn dough soup in a clear anchovy broth, served since the 1980s. Pair it with a potato pancake.",zh:"自1980年代营业，清淡鳀鱼汤底的手撕面疙瘩。推荐搭配土豆饼。",ja:"1980年代から続く、煮干しだしの手ちぎりすいとん。じゃがいもチヂミと一緒にどうぞ。"}},
-   {ko:"황생가 칼국수",en:"Hwangsaengga Kalguksu",zh:"黄生家刀切面",ja:"ファンセンガ カルグクス",walk:7,price:"₩₩",d:{en:"Knife-cut noodles in a rich beef bone broth, plus handmade dumplings. Listed in the Michelin Guide Bib Gourmand.",zh:"浓郁牛骨汤刀切面和手工饺子。入选米其林必比登推荐。",ja:"濃厚な牛骨スープのカルグクスと手作り餃子。ミシュラン・ビブグルマン掲載店。"}}],
+  food:[{ko:"북촌 길거리 분식",en:"Bukchon street snack stand",zh:"北村街头小吃摊",ja:"北村の屋台おやつ",walk:3,price:"₩1,000–5,000",sp:2,tags:["street"],img:"bukchon-snack-menu.jpg",d:{en:"Menu photographed by our team: spicy rice cakes ₩5,000, fish cake skewer ₩1,000, sweet rice drink sikhye ₩3,000. The menu has English names.",zh:"我们团队实拍的菜单：辣炒年糕₩5,000、鱼糕串₩1,000、甜米露₩3,000。菜单附有英文名。",ja:"チームが撮影したメニュー：トッポッキ₩5,000、おでん串₩1,000、甘酒シッケ₩3,000。英語表記つき。"}},
+   {ko:"삼청동 수제비",en:"Samcheongdong Sujebi",zh:"三清洞面疙瘩",ja:"三清洞スジェビ",walk:10,price:"₩10,000–14,000",sp:0,tags:["noodle","korean"],d:{en:"Hand-torn dough soup in a clear anchovy broth, served since the 1980s. Pair it with a potato pancake.",zh:"自1980年代营业，清淡鳀鱼汤底的手撕面疙瘩。推荐搭配土豆饼。",ja:"1980年代から続く、煮干しだしの手ちぎりすいとん。じゃがいもチヂミと一緒にどうぞ。"}},
+   {ko:"황생가 칼국수",en:"Hwangsaengga Kalguksu",zh:"黄生家刀切面",ja:"ファンセンガ カルグクス",walk:7,price:"₩12,000–16,000",sp:0,tags:["noodle"],d:{en:"Knife-cut noodles in a rich beef bone broth, plus handmade dumplings. Listed in the Michelin Guide Bib Gourmand.",zh:"浓郁牛骨汤刀切面和手工饺子。入选米其林必比登推荐。",ja:"濃厚な牛骨スープのカルグクスと手作り餃子。ミシュラン・ビブグルマン掲載店。"}},
+   {ko:"발우공양 (사찰음식)",en:"Balwoo Gongyang (temple food)",zh:"钵盂供养（寺院素食）",ja:"鉢盂供養（精進料理）",walk:15,price:"course, about ₩40,000+",sp:0,tags:["temple"],veg:true,d:{en:"Korean Buddhist temple cuisine near Jogyesa Temple. Fully vegetarian set courses. Book ahead.",zh:"曹溪寺附近的韩国寺院料理，全素套餐。建议提前预订。",ja:"曹渓寺近くの韓国精進料理。完全ベジタリアンのコース。予約がおすすめ。"}}],
   photo:[{ko:"가회동 31번지 언덕길",en:"Gahoe-dong Hill Lane",zh:"嘉会洞31号坡道",ja:"嘉会洞31番地の坂道",best:{en:"10:00–11:00",zh:"10:00–11:00",ja:"10:00–11:00"},d:{en:"The classic Bukchon view: rows of tiled roofs sloping downhill with downtown Seoul behind them.",zh:"北村经典视角：层层瓦顶顺坡而下，远处是首尔市中心。",ja:"北村の定番の眺め。坂に連なる瓦屋根の向こうにソウル都心が見えます。"}},
    {ko:"북촌 전망 포인트",en:"Bukchon rooftop viewpoint",zh:"北村观景点",ja:"北村ビューポイント",best:{en:"Afternoon",zh:"下午",ja:"午後"},d:{en:"A higher spot looking over the hanok rooftops toward Namsan Tower. Good for wide shots.",zh:"从高处俯瞰韩屋屋顶，远眺南山塔。适合拍广角。",ja:"高台から韓屋の屋根越しに南山タワーを望めます。広角写真に最適。"}}]},
- {id:"namsan",ko:"N서울타워",lat:37.5512,lng:126.9882,youtubeId:"",img:"namsan.jpg",
+ {id:"namsan",ko:"N서울타워",lat:37.5512,lng:126.9882,stay:120,order:3,youtubeId:"",img:"namsan.jpg",
+  dest:{ko:"남산케이블카 승강장",addr:"서울 중구 소파로 83",lat:37.5582,lng:126.9829},
+  subway:{en:"Line 4 Myeongdong Station, Exit 3 → 10 min walk to Namsan Cable Car · or Namsan Shuttle Bus 01",zh:"地铁4号线 明洞站 3号出口 → 步行10分钟到南山缆车 · 或南山循环巴士01路",ja:"地下鉄4号線 明洞駅 3番出口 → 南山ケーブルカーまで徒歩10分 · または南山循環バス01番"},
   name:{en:"N Seoul Tower",zh:"N首尔塔（南山塔）",ja:"Nソウルタワー（南山タワー）"},short:{en:"360° views of Seoul from Namsan Mountain",zh:"在南山上360°俯瞰首尔",ja:"南山から360°ソウルを一望"},
-  facts:{en:[["Height","236 m tower on a 243 m mountain"],["Observatory","Paid · tickets on site"],["Getting up","Cable car or Namsan bus"]],zh:[["高度","塔高236米，南山海拔243米"],["观景台","收费 · 现场购票"],["上山方式","缆车或南山循环巴士"]],ja:[["高さ","標高243mの南山に立つ236mのタワー"],["展望台","有料 · 現地で購入"],["アクセス","ケーブルカーまたは南山循環バス"]]},
+  facts:{en:[["Height","236 m tower on a 243 m mountain"],["Taxi","Taxis can't drive to the top. Get dropped at the cable car."],["Getting up","Cable car or Namsan bus"]],zh:[["高度","塔高236米，南山海拔243米"],["出租车","出租车不能开到山顶，请在缆车站下车。"],["上山方式","缆车或南山循环巴士"]],ja:[["高さ","標高243mの南山に立つ236mのタワー"],["タクシー","山頂までは行けません。ケーブルカー乗り場で降ります。"],["アクセス","ケーブルカーまたは南山循環バス"]]},
+  costs:{en:[["Cable car, round trip","about ₩15,000"],["Observatory ticket","about ₩21,000–26,000 (check on site)"],["Love lock","about ₩10,000 at the shop"]],zh:[["缆车往返","约₩15,000"],["观景台门票","约₩21,000–26,000（以现场为准）"],["爱情锁","商店约₩10,000"]],ja:[["ケーブルカー往復","約₩15,000"],["展望台チケット","約₩21,000–26,000（現地で確認）"],["愛の南京錠","売店で約₩10,000"]]},
   history:{en:["N Seoul Tower opened in 1969 as a broadcasting tower and opened to the public in 1980. It sits on Namsan, the mountain at the center of Seoul.","During the Joseon Dynasty, Namsan was part of the capital's defenses. Signal fires on its peak sent messages across the country, and the restored beacon mounds still stand near the tower.","Today it is known for its night view and for the thousands of love locks couples leave on the terrace fences."],
    zh:["N首尔塔于1969年作为电视广播塔建成，1980年向公众开放。它位于首尔市中心的南山上。","朝鲜时代，南山是都城防御的一部分，山顶的烽火台向全国传递信息。修复后的烽燧台至今仍在塔附近。","如今这里以夜景和露台围栏上成千上万的爱情锁而闻名。"],
    ja:["Nソウルタワーは1969年に放送塔として建てられ、1980年に一般公開されました。ソウルの中心にある南山の上にあります。","朝鮮時代、南山は都の防衛の一部で、山頂の烽火台から全国へ信号を送っていました。復元された烽燧台が今もタワーの近くにあります。","現在は夜景と、テラスの柵に恋人たちが掛けた無数の「愛の南京錠」で知られています。"]},
   tip:{en:"Visit around sunset to see the city in daylight and at night in one trip.",zh:"建议日落前后前往，一次欣赏白天和夜晚的城市景色。",ja:"日没前後に訪れると、昼と夜の両方の景色を楽しめます。"},
-  food:[{ko:"명동교자 본점",en:"Myeongdong Kyoja (Main)",zh:"明洞饺子 总店",ja:"明洞餃子 本店",walk:15,price:"₩₩",d:{en:"A Seoul institution since 1966 for kalguksu noodle soup and steamed dumplings. Michelin Bib Gourmand.",zh:"1966年开业的首尔老字号，招牌是刀切面和蒸饺。米其林必比登推荐。",ja:"1966年創業のソウルの老舗。カルグクスと蒸し餃子が名物。ミシュラン・ビブグルマン。"}},
-   {ko:"남산 돈가스 거리",en:"Namsan Donkatsu Street",zh:"南山炸猪排街",ja:"南山トンカツ通り",walk:12,price:"₩₩",d:{en:"A row of restaurants on the road up Namsan serving giant, thin pork cutlets in the Korean style.",zh:"上南山路边的一排餐厅，供应韩式超大薄炸猪排。",ja:"南山へ向かう道沿いに並ぶ店で、韓国式の大きく薄いトンカツが味わえます。"}},
-   {ko:"남대문시장 갈치조림 골목",en:"Namdaemun Braised Cutlassfish Alley",zh:"南大门市场炖带鱼胡同",ja:"南大門市場 太刀魚煮込み横丁",walk:20,price:"₩₩",d:{en:"Small family-run spots serving spicy braised cutlassfish in a clay pot, with rice and side dishes.",zh:"家庭式小店，供应砂锅辣炖带鱼，配米饭和小菜。",ja:"家族経営の小さな店で、土鍋で煮込んだ辛い太刀魚とご飯・おかずが楽しめます。"}}],
+  food:[{ko:"명동교자 본점",en:"Myeongdong Kyoja (Main)",zh:"明洞饺子 总店",ja:"明洞餃子 本店",walk:15,price:"₩11,000–14,000",sp:0,tags:["noodle"],d:{en:"A Seoul institution since 1966 for kalguksu noodle soup and steamed dumplings. Michelin Bib Gourmand.",zh:"1966年开业的首尔老字号，招牌是刀切面和蒸饺。米其林必比登推荐。",ja:"1966年創業のソウルの老舗。カルグクスと蒸し餃子が名物。ミシュラン・ビブグルマン。"}},
+   {ko:"남산 돈가스 거리",en:"Namsan Donkatsu Street",zh:"南山炸猪排街",ja:"南山トンカツ通り",walk:12,price:"₩12,000–16,000",sp:0,tags:["korean"],d:{en:"A row of restaurants on the road up Namsan serving giant, thin pork cutlets in the Korean style.",zh:"上南山路边的一排餐厅，供应韩式超大薄炸猪排。",ja:"南山へ向かう道沿いに並ぶ店で、韓国式の大きく薄いトンカツが味わえます。"}},
+   {ko:"남대문시장 갈치조림 골목",en:"Namdaemun Braised Cutlassfish Alley",zh:"南大门市场炖带鱼胡同",ja:"南大門市場 太刀魚煮込み横丁",walk:20,price:"₩15,000–20,000",sp:3,tags:["seafood"],d:{en:"Small family-run spots serving spicy braised cutlassfish in a clay pot, with rice and side dishes. Usually for 2 or more.",zh:"家庭式小店，供应砂锅辣炖带鱼，配米饭和小菜。通常2人起点。",ja:"家族経営の小さな店で、土鍋で煮込んだ辛い太刀魚とご飯・おかず。通常2人前から。"}}],
   photo:[{ko:"사랑의 자물쇠 테라스",en:"Love Lock Terrace",zh:"爱情锁露台",ja:"愛の南京錠テラス",best:{en:"Sunset",zh:"日落",ja:"夕暮れ"},d:{en:"Frame the tower above the colorful locks on the fences. Bring a lock if you want to add your own.",zh:"以围栏上五彩的锁为前景拍摄塔身。可自带一把锁挂上。",ja:"カラフルな南京錠越しにタワーを撮影。自分の鍵を持って行くのもおすすめ。"}},
    {ko:"팔각정 전망대",en:"Palgakjeong Pavilion viewpoint",zh:"八角亭观景台",ja:"八角亭展望台",best:{en:"After dark",zh:"天黑后",ja:"日没後"},d:{en:"A traditional pavilion near the summit with an open view of the city lights below.",zh:"山顶附近的传统亭子，可俯瞰城市夜景。",ja:"山頂近くの伝統的なあずまやで、街の夜景を一望できます。"}}]}
 ];
+const CITY_HALL={lat:37.5663,lng:126.9779};
 
 const PLACES=[
  {ko:"인사동",clip:"insadong.mp4",img:"insadong.jpg",name:{en:"Insadong",zh:"仁寺洞",ja:"仁寺洞（インサドン）"},d:{en:"Craft shops, hanji paper, pouches and tea houses. Best street for souvenirs.",zh:"传统工艺品、韩纸、福袋和茶馆。买纪念品的首选街道。",ja:"工芸品、韓紙、巾着、伝統茶房。お土産探しに最適な通り。"}},
@@ -348,10 +506,10 @@ const PLACES=[
 
 /* ---------- Travel Match questions ---------- */
 const QS=[
- {id:"talk",t:"ab",q:{en:"In the car, you'd rather…",zh:"在车上，您更喜欢……",ja:"車の中では…"},a:{e:"🗣️",l:{en:"Chat like old friends",zh:"像老朋友一样聊天",ja:"友達みたいにおしゃべり"}},b:{e:"🤫",l:{en:"Enjoy quiet time",zh:"享受安静时光",ja:"静かに過ごしたい"}}},
+ {id:"talk",t:"ab",q:{en:"On the road, you'd rather…",zh:"在路上，您更喜欢……",ja:"移動中は…"},a:{e:"🗣️",l:{en:"Chat with the driver",zh:"和司机聊聊天",ja:"運転手とおしゃべり"}},b:{e:"🤫",l:{en:"Enjoy quiet time",zh:"享受安静时光",ja:"静かに過ごしたい"}}},
  {id:"energy",t:"ab",q:{en:"You get your energy from…",zh:"您的能量来自……",ja:"元気が出るのは…"},a:{e:"🎉",l:{en:"Meeting new people",zh:"认识新朋友",ja:"新しい人との出会い"},s:{en:"Extrovert",zh:"外向",ja:"外向的"}},b:{e:"🔋",l:{en:"Time on my own",zh:"独处时间",ja:"ひとりの時間"},s:{en:"Introvert",zh:"内向",ja:"内向的"}}},
- {id:"info",t:"ab",q:{en:"Your guide should…",zh:"您希望讲解……",ja:"ガイドには…"},a:{e:"📚",l:{en:"Tell me every story",zh:"讲所有故事",ja:"全部のストーリーを聞きたい"}},b:{e:"🙋",l:{en:"Answer when I ask",zh:"我问了再说",ja:"聞いたときだけ答えて"}}},
- {id:"move",t:"ab",q:{en:"Getting around:",zh:"出行方式：",ja:"移動は…"},a:{e:"🚶",l:{en:"Walk and explore",zh:"边走边逛",ja:"歩いて探検"}},b:{e:"🚗",l:{en:"Door to door by car",zh:"车接车送到门口",ja:"できるだけ車で"}}},
+ {id:"info",t:"ab",q:{en:"Your guide should…",zh:"您希望讲解……",ja:"ガイドには…"},a:{e:"📚",l:{en:"Tell me every story",zh:"讲所有故事",ja:"全部のストーリーを"}},b:{e:"🙋",l:{en:"Keep it short",zh:"简短就好",ja:"手短に"}}},
+ {id:"move",t:"ab",q:{en:"Getting around:",zh:"出行方式：",ja:"移動は…"},a:{e:"🚶",l:{en:"Walk and explore",zh:"边走边逛",ja:"歩いて探検"}},b:{e:"🚗",l:{en:"Door to door by car",zh:"车接车送到门口",ja:"車で入口まで"}}},
  {id:"music",t:"ab",q:{en:"Car soundtrack:",zh:"车内背景音：",ja:"車内のBGMは…"},a:{e:"🎵",l:{en:"Music on!",zh:"放音乐！",ja:"音楽をかけて！"}},b:{e:"🔇",l:{en:"Quiet ride",zh:"安静就好",ja:"静かがいい"}}},
  {id:"genre",t:"multi",show:A=>A.music==="a",q:{en:"What should we play?",zh:"放什么音乐？",ja:"何をかけましょう？"},o:[["newpop","🎤",{en:"Latest pop",zh:"最新流行",ja:"最新ポップ"}],["kpop","💜",{en:"K-pop",zh:"K-pop",ja:"K-POP"}],["oldpop","📻",{en:"Old pop classics",zh:"经典老歌",ja:"懐かしの洋楽"}],["hiphop","🎧",{en:"Hip-hop / R&B",zh:"嘻哈 / R&B",ja:"ヒップホップ / R&B"}],["jazz","🎷",{en:"Jazz / classical",zh:"爵士 / 古典",ja:"ジャズ / クラシック"}],["ballad","🌙",{en:"Korean ballads",zh:"韩国抒情歌",ja:"韓国バラード"}]]},
  {id:"kpop",t:"one",show:A=>(A.genre||[]).includes("kpop"),q:{en:"How deep is your K-pop love?",zh:"您有多爱K-pop？",ja:"K-POP愛はどれくらい？"},o:[["bts","💜",{en:"BTS ARMY, all the way",zh:"铁杆BTS ARMY",ja:"BTSのARMYです"}],["other","✨",{en:"Fan of other groups",zh:"喜欢其他团体",ja:"他のグループのファン"}],["casual","🎶",{en:"Casual listener",zh:"随便听听",ja:"なんとなく好き"}]]},
@@ -359,7 +517,7 @@ const QS=[
  {id:"style",t:"ab",q:{en:"This trip is about…",zh:"这次旅行重在……",ja:"今回の旅は…"},a:{e:"⚡",l:{en:"Packing in experiences",zh:"体验越多越好",ja:"いろんな体験をたくさん"}},b:{e:"🛋️",l:{en:"Rest and comfort",zh:"放松舒适",ja:"ゆったり休息"}}},
  {id:"spice",t:"spice",q:{en:"How spicy can you go?",zh:"您能吃多辣？",ja:"辛さはどこまでOK？"}},
  {id:"food",t:"multi",q:{en:"Foods you'd love to try",zh:"想尝试的美食",ja:"食べてみたいもの"},o:[["bbq","🥩",{en:"Korean BBQ",zh:"韩式烤肉",ja:"韓国焼肉"}],["street","🍢",{en:"Street food",zh:"街头小吃",ja:"屋台グルメ"}],["seafood","🦀",{en:"Seafood",zh:"海鲜",ja:"海鮮"}],["noodle","🍜",{en:"Noodles",zh:"面食",ja:"麺料理"}],["chimaek","🍗",{en:"Fried chicken & beer",zh:"炸鸡啤酒",ja:"チキン＆ビール"}],["temple","🥗",{en:"Vegetarian / vegan",zh:"素食",ja:"ベジタリアン"}],["halal","🌙",{en:"Halal only",zh:"仅清真",ja:"ハラールのみ"}],["cafe","🍰",{en:"Cafés & desserts",zh:"咖啡和甜点",ja:"カフェ＆スイーツ"}]]},
- {id:"snack",t:"ab",q:{en:"Korean snacks in the car:",zh:"车上的韩国零食：",ja:"車内の韓国おやつは…"},a:{e:"🍬",l:{en:"Surprise me with new ones",zh:"给我惊喜，试新品",ja:"新しいのでサプライズして"}},b:{e:"🍪",l:{en:"Something familiar",zh:"熟悉的就好",ja:"知っている味がいい"}}},
+ {id:"snack",t:"ab",q:{en:"Korean snacks:",zh:"韩国零食：",ja:"韓国のおやつは…"},a:{e:"🍬",l:{en:"Surprise me with new ones",zh:"给我惊喜，试新品",ja:"新しいのでサプライズ"}},b:{e:"🍪",l:{en:"Something familiar",zh:"熟悉的就好",ja:"知っている味がいい"}}},
  {id:"why",t:"multi",q:{en:"What brings you to Korea?",zh:"您来韩国的原因？",ja:"韓国に来た理由は？"},o:[["kculture","🎬",{en:"K-pop & K-drama",zh:"K-pop和韩剧",ja:"K-POP・韓国ドラマ"}],["eat","🍚",{en:"Food",zh:"美食",ja:"グルメ"}],["history","🏯",{en:"History & culture",zh:"历史文化",ja:"歴史・文化"}],["shop","🛍️",{en:"Shopping & beauty",zh:"购物和美妆",ja:"ショッピング・美容"}],["nature","⛰️",{en:"Nature",zh:"自然风光",ja:"自然"}],["clinic","💆",{en:"Skin or medical care",zh:"皮肤或医疗",ja:"美容・医療"}],["work","💼",{en:"Business",zh:"商务",ja:"ビジネス"}],["family","👨‍👩‍👧",{en:"Family & friends",zh:"探亲访友",ja:"家族・友人"}]]},
  {id:"contact",t:"contact",q:{en:"Last one: how do we reach you?",zh:"最后：如何联系您？",ja:"最後に：ご連絡先は？"}}
 ];
@@ -371,71 +529,46 @@ const SPICE=[{p:"",l:{en:"None",zh:"不辣",ja:"辛くない"},n:{en:"We'll pick
 const MSGS=[["whatsapp","WhatsApp"],["kakao","KakaoTalk"],["line","LINE"],["wechat","WeChat"],["telegram","Telegram"],["imessage","iMessage"]];
 const PERSONAS={
  aa:{e:"🦊",n:{en:"The Story Hunter",zh:"故事猎人",ja:"ストーリーハンター"},d:{en:"You want the stories, the people and every experience Seoul can fit into a day.",zh:"您想听故事、认识人，把首尔一天能装下的体验全部装满。",ja:"物語も人との出会いも、ソウルの一日に詰め込めるだけ詰め込みたいタイプ。"}},
- ab:{e:"🐼",n:{en:"The Easygoing Friend",zh:"随和的朋友",ja:"のんびりフレンド"},d:{en:"Good conversation, good food, no rush. Your day should feel like hanging out with a local friend.",zh:"愉快的聊天、美味的食物、不赶时间。像和当地朋友一起闲逛。",ja:"楽しい会話とおいしいご飯、急がない一日。地元の友達と遊ぶような旅を。"}},
- ba:{e:"🦅",n:{en:"The Independent Explorer",zh:"独立探险家",ja:"ひとり探検家"},d:{en:"You like to see a lot and think for yourself. We'll handle the driving and stay out of your way.",zh:"您喜欢多看多想。开车交给我们，其余时间不打扰您。",ja:"たくさん見て、自分で感じたいタイプ。運転は任せて、あとはそっと見守ります。"}},
- bb:{e:"🐢",n:{en:"The Calm Wanderer",zh:"悠然漫游者",ja:"ゆったり旅人"},d:{en:"Quiet, comfortable and unhurried. We'll keep the car peaceful and the pace gentle.",zh:"安静、舒适、从容。车内保持安静，节奏放慢。",ja:"静かで快適、ゆっくりペース。車内は穏やかに、のんびり進みます。"}}
+ ab:{e:"🐼",n:{en:"The Easygoing Friend",zh:"随和的朋友",ja:"のんびりフレンド"},d:{en:"Good conversation, good food, no rush. A relaxed day with time to linger.",zh:"愉快的聊天、美味的食物、不赶时间。悠闲的一天。",ja:"楽しい会話とおいしいご飯、急がない一日。"}},
+ ba:{e:"🦅",n:{en:"The Independent Explorer",zh:"独立探险家",ja:"ひとり探検家"},d:{en:"You like to see a lot and think for yourself. The app guides, you explore.",zh:"您喜欢多看多想。应用讲解，您来探索。",ja:"たくさん見て、自分で感じたいタイプ。ガイドはアプリ、探検はあなた。"}},
+ bb:{e:"🐢",n:{en:"The Calm Wanderer",zh:"悠然漫游者",ja:"ゆったり旅人"},d:{en:"Quiet, comfortable and unhurried. Fewer stops, longer stays.",zh:"安静、舒适、从容。少去几处，多待一会儿。",ja:"静かで快適、ゆっくりペース。少ない場所に長く。"}}
 };
-/* Korean labels for the driver card */
-const KO={talk:{a:"말 걸어주면 좋아함",b:"조용히 있고 싶어함"},energy:{a:"외향적",b:"내향적"},info:{a:"설명 많이 원함",b:"물어볼 때만 설명"},move:{a:"걷는 것 좋아함",b:"차량 이동 선호"},
+const KO={talk:{a:"대화 좋아함",b:"조용히 가고 싶어함"},energy:{a:"외향적",b:"내향적"},info:{a:"설명 많이 원함",b:"짧은 설명"},move:{a:"걷는 것 좋아함",b:"차로 문 앞까지"},
  music:{a:"음악 ON",b:"조용히"},scent:{a:"상쾌한 향 OK",b:"무향 원함"},style:{a:"다양한 경험",b:"편안한 휴식"},snack:{a:"새로운 스낵 도전",b:"익숙한 스낵"},
  genre:{newpop:"최신 팝",kpop:"케이팝",oldpop:"올드팝",hiphop:"힙합/R&B",jazz:"재즈/클래식",ballad:"한국 발라드"},kpop:{bts:"BTS 아미",other:"다른 그룹 팬",casual:"가볍게 좋아함"},
  food:{bbq:"고기구이",street:"길거리음식",seafood:"해산물",noodle:"면요리",chimaek:"치맥",temple:"채식",halal:"할랄만",cafe:"카페·디저트"},
  why:{kculture:"케이팝·드라마",eat:"음식",history:"역사·문화",shop:"쇼핑·뷰티",nature:"자연",clinic:"피부·의료",work:"비즈니스",family:"가족·지인"},
  spice:["못 먹음","순한 맛","신라면 정도","매운 맛 OK","불닭 도전"]};
 
-/* ---------- Library (archive) ---------- */
-const DRIVE=id=>"https://drive.google.com/file/d/"+id+"/view";
-const DOC=id=>"https://docs.google.com/document/d/"+id+"/edit";
-const FOLDER=id=>"https://drive.google.com/drive/folders/"+id;
-const ART=id=>"https://claude.ai/artifact/"+id;
+/* ---------- Library (팀 전용) ---------- */
+const DRIVE=id=>"https://drive.google.com/file/d/"+id+"/view", DOC=id=>"https://docs.google.com/document/d/"+id+"/edit", FOLDER=id=>"https://drive.google.com/drive/folders/"+id, ART=id=>"https://claude.ai/artifact/"+id;
 const LIB_CATS=[["guide","📘",{en:"Guides & PDFs",zh:"指南与PDF",ja:"ガイド・PDF"}],["route","🗺️",{en:"Routes & spots",zh:"路线与景点",ja:"ルート・スポット"}],["food","🍜",{en:"Korean food",zh:"韩国美食",ja:"韓国グルメ"}],["tour","🎟️",{en:"Tour products",zh:"旅游产品",ja:"ツアー商品"}],["media","🎬",{en:"Photos & videos",zh:"照片与视频",ja:"写真・動画"}],["mkt","📣",{en:"Marketing",zh:"营销",ja:"マーケティング"}]];
 const LIB=[
- ["guide","Premium Korea Insider Guide 2026","PDF · EN",DRIVE("1AiWzBu8ZJq7eZ-ggOoI1rp4AFyTHtvzs"),"Drive"],
- ["guide","Suwon Pre-Trip Guide","PDF · EN",DRIVE("1sfIp0kdjdc1aZjkug8VJf9lPwUh6hbAf"),"Drive"],
- ["guide","대한민국 소개자료 — 콘텐츠 원천 자료집","관광지·먹거리·교통",DOC("1EWDVpeFDxwr6idYjquRyRL7UhBmqXY6_iOVfdzXComM"),"Docs"],
- ["guide","프리미엄 코리아 관광 인사이트 플레이북","Playbook",DOC("1zl9sQK48hiY6t6_p5toU5cxFk5RitSk21I3ic5VZiGI"),"Docs"],
- ["guide","Gyeongju Day Trip — Guide Scripts","Script · EN",DOC("1ET0jdnPiBi74N-zZ3RTAyrXKhivBrGMX-FxCPxcBiVk"),"Docs"],
- ["guide","Seoul → Gyeongju Premium Tour — Full Guide Script","Script · EN",ART("LBr9hc7YY9FrT2D2STaoFM"),"Claude"],
- ["guide","Korea Survival Guide","Guide",ART("1fDouCx7ti1BzNix1HSqJR"),"Claude"],
- ["route","서울 첫날 캐러셀 (영문)","Seoul Day 1 route",ART("YR5LDs3P96gd2u55Vb2ws9"),"Claude"],
- ["route","경주 당일치기 캐러셀","Gyeongju day-trip route",ART("EwgGB9YbWgmjQ8ERcJKffV"),"Claude"],
- ["route","Bulguksa Carousel","Gyeongju",ART("Mmw7ADenHyWdtXyqyXg2GL"),"Claude"],
- ["route","Seokguram Carousel","Gyeongju",ART("3k3xzjqX94zKYssdU18me5"),"Claude"],
- ["route","찜질방 이용안내 캐러셀","Jjimjilbang how-to",ART("RQu48AmLShxKweepqPGHgj"),"Claude"],
- ["route","한국 여행 필수 앱 8","Must-have apps",ART("PsKheMu6KZbWr7eM6tQ2c8"),"Claude"],
- ["food","편의점 스낵 TOP10","Convenience-store snacks",ART("Jn7hwD4cWTDnj4mnXYQaWo"),"Claude"],
- ["food","Eat & See Korea 가이드","DM lead magnet",ART("Hn4T8MyU1Z3dPxKYShNJe8"),"Claude"],
- ["food","한국의 먹거리 & 맛집 영상 폴더","Drive folder",FOLDER("1xWjJMuCYSNNM0l9bbSaiOKDkm5nSBn0C"),"Drive"],
- ["food","북촌 길거리 분식 메뉴판","Photo",DRIVE("1HqP-NI-QtiXsG7HlIVxOmU3L65NZ3Loe"),"Drive"],
- ["tour","Viator – BTS & Royal Seoul Private Tour","Listing draft",ART("FjdcQ4VReZLyTYymsKVA9g"),"Claude"],
- ["tour","Viator – A Day in Joseon Private Tour","Listing draft",ART("5sQYDTf82MgJcMLbdJWtyk"),"Claude"],
- ["tour","Viator – Seoul Build-Your-Own 10-Hour Tour","Listing draft",ART("CWA3EtKsadzHtpTUsaVy3a"),"Claude"],
- ["tour","Viator – Incheon Airport Private Arrival Tour","Listing draft",ART("JLDJ9T5mdkdWUiRK1D2AgE"),"Claude"],
- ["tour","Klook – BTS & 서울 하이라이트 프라이빗 투어","Listing draft",ART("4z914wJuFStTyosBZ31tLA"),"Claude"],
- ["media","PREMIUM KOREA 아카이브 폴더","Drive · organized",FOLDER("1D89eAxitSlQVyw--vuW9dzYrco5Rf9gE"),"Drive"],
- ["media","만든 영상들 (5 days in Korea, Suwon, BTS…)","Finished videos",FOLDER("16kMvEVylKY_FujLEzAD_U-CCpUVm0npO"),"Drive"],
- ["media","설명 이미지 폴더","Tour photos",FOLDER("1fYXFSfjRHZ5rsEfkdMdUF1bEtsmUNNnT"),"Drive"],
- ["media","1.프리미엄코리아 (지역별 원본)","All raw footage",FOLDER("145iLhuRUPcQhffdrmwxuF3JCnLZKbHNC"),"Drive"],
- ["mkt","프리미엄코리아 유튜브 채널 성장 전략","Strategy",ART("HUHcWy98dLwScwDAQqXgLk"),"Claude"],
- ["mkt","쇼츠·릴스 썸네일 & 후킹 전략","Report",ART("ES87QfoKfj4mZvK9fy36qv"),"Claude"],
- ["mkt","Premium Korea 30-Day Content Calendar","Calendar",ART("291xAS5WG7SZiPWHv6zRSj"),"Claude"],
- ["mkt","Premium Korea Logo","Brand",ART("7j2FFrPc1PnmpPXDpKnfFW"),"Claude"]
+ ["guide","Premium Korea Insider Guide 2026","PDF · EN",DRIVE("1AiWzBu8ZJq7eZ-ggOoI1rp4AFyTHtvzs"),"Drive"],["guide","Suwon Pre-Trip Guide","PDF · EN",DRIVE("1sfIp0kdjdc1aZjkug8VJf9lPwUh6hbAf"),"Drive"],
+ ["guide","대한민국 소개자료 — 콘텐츠 원천 자료집","관광지·먹거리·교통",DOC("1EWDVpeFDxwr6idYjquRyRL7UhBmqXY6_iOVfdzXComM"),"Docs"],["guide","프리미엄 코리아 관광 인사이트 플레이북","Playbook",DOC("1zl9sQK48hiY6t6_p5toU5cxFk5RitSk21I3ic5VZiGI"),"Docs"],
+ ["guide","Gyeongju Day Trip — Guide Scripts","Script · EN",DOC("1ET0jdnPiBi74N-zZ3RTAyrXKhivBrGMX-FxCPxcBiVk"),"Docs"],["guide","Seoul → Gyeongju Full Guide Script","Script · EN",ART("LBr9hc7YY9FrT2D2STaoFM"),"Claude"],["guide","Korea Survival Guide","Guide",ART("1fDouCx7ti1BzNix1HSqJR"),"Claude"],
+ ["route","서울 첫날 캐러셀 (영문)","Seoul Day 1 route",ART("YR5LDs3P96gd2u55Vb2ws9"),"Claude"],["route","경주 당일치기 캐러셀","Gyeongju route",ART("EwgGB9YbWgmjQ8ERcJKffV"),"Claude"],["route","Bulguksa Carousel","Gyeongju",ART("Mmw7ADenHyWdtXyqyXg2GL"),"Claude"],["route","Seokguram Carousel","Gyeongju",ART("3k3xzjqX94zKYssdU18me5"),"Claude"],["route","찜질방 이용안내 캐러셀","Jjimjilbang",ART("RQu48AmLShxKweepqPGHgj"),"Claude"],["route","한국 여행 필수 앱 8","Must-have apps",ART("PsKheMu6KZbWr7eM6tQ2c8"),"Claude"],
+ ["food","편의점 스낵 TOP10","Snacks",ART("Jn7hwD4cWTDnj4mnXYQaWo"),"Claude"],["food","Eat & See Korea 가이드","Lead magnet",ART("Hn4T8MyU1Z3dPxKYShNJe8"),"Claude"],["food","한국의 먹거리 & 맛집 폴더","Drive folder",FOLDER("1xWjJMuCYSNNM0l9bbSaiOKDkm5nSBn0C"),"Drive"],
+ ["tour","Viator – BTS & Royal Seoul","Listing draft",ART("FjdcQ4VReZLyTYymsKVA9g"),"Claude"],["tour","Viator – A Day in Joseon","Listing draft",ART("5sQYDTf82MgJcMLbdJWtyk"),"Claude"],["tour","Viator – Build-Your-Own 10-Hour","Listing draft",ART("CWA3EtKsadzHtpTUsaVy3a"),"Claude"],["tour","Viator – Incheon Arrival","Listing draft",ART("JLDJ9T5mdkdWUiRK1D2AgE"),"Claude"],["tour","Klook – BTS & 서울 하이라이트","Listing draft",ART("4z914wJuFStTyosBZ31tLA"),"Claude"],
+ ["media","PREMIUM KOREA 아카이브 폴더","Drive",FOLDER("1D89eAxitSlQVyw--vuW9dzYrco5Rf9gE"),"Drive"],["media","설명 이미지 폴더","Tour photos",FOLDER("1fYXFSfjRHZ5rsEfkdMdUF1bEtsmUNNnT"),"Drive"],["media","1.프리미엄코리아 (원본)","Raw footage",FOLDER("145iLhuRUPcQhffdrmwxuF3JCnLZKbHNC"),"Drive"],
+ ["mkt","유튜브 채널 성장 전략","Strategy",ART("HUHcWy98dLwScwDAQqXgLk"),"Claude"],["mkt","쇼츠·릴스 썸네일 전략","Report",ART("ES87QfoKfj4mZvK9fy36qv"),"Claude"],["mkt","30-Day Content Calendar","Calendar",ART("291xAS5WG7SZiPWHv6zRSj"),"Claude"],["mkt","Premium Korea Logo","Brand",ART("7j2FFrPc1PnmpPXDpKnfFW"),"Claude"]
 ];
-const GALLERY=[["gyeongbokgung.mp4","경복궁 · 수문장"],["insadong.mp4","인사동"],["namsan.jpg","남산 야경"],["lotte.jpg","롯데월드타워"],["coex.jpg","별마당도서관"],["seongsu.jpg","성수동"],["thehyundai.jpg","더현대 서울"],["bukchon-snack-menu.jpg","북촌 분식"],["pk-logo.jpg","Brand"]];
+const GALLERY=[["gyeongbokgung.mp4","경복궁"],["insadong.mp4","인사동"],["namsan.jpg","남산 야경"],["lotte.jpg","롯데월드타워"],["coex.jpg","별마당도서관"],["seongsu.jpg","성수동"],["thehyundai.jpg","더현대 서울"],["bukchon-snack-menu.jpg","북촌 분식"],["pk-logo.jpg","Brand"]];
 
 /* ---------- state ---------- */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const S={lang:store.get("pg_lang"),view:"explore",spot:null,seg:0,pos:null,geo:"off",alerted:new Set(),sheet:null,staff:null,
-  m:{step:-1,A:{},contact:{name:"",email:"",msgs:[],mid:"",ok:false},done:false,saved:null},libCat:"all",resp:null,owner:false};
+const spotById=id=>SPOTS.find(s=>s.id===id);
+function validItem(it){return !!(it&&((it.t==="spot"&&spotById(it.id))||(it.t==="meal"&&spotById(it.s)&&spotById(it.s).food[it.i])||(it.t==="break"&&spotById(it.s))))}
+const S={lang:store.get("pg_lang"),view:"day",spot:null,seg:0,pos:null,geo:"off",alerted:new Set(),sheet:null,staff:null,pax:0,
+  m:{step:-1,A:{},contact:{name:"",email:"",msgs:[],mid:"",ok:false},done:false,saved:null,on:false},libCat:"all",resp:null,owner:false,plan:null};
 try{const r=JSON.parse(store.get("pg_match")||"null");if(r&&r.A){S.m.A=r.A;S.m.contact=Object.assign(S.m.contact,r.contact||{});S.m.done=true;S.m.saved="local"}}catch(e){}
+try{const p=JSON.parse(store.get("pg_plan")||"null");if(Array.isArray(p))S.plan=p.filter(validItem)}catch(e){}
 const app=document.getElementById("app");
-const T=()=>UI[S.lang||"en"], L=o=>o[S.lang||"en"];
+const T=()=>UI[S.lang||"en"], L=o=>o[S.lang||"en"]??o.en;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const canEmbed=!/claude|anthropic/i.test(location.hostname);
-/* 자료실(팀 전용)은 claude.ai 미리보기와 주소 끝에 ?team 을 붙였을 때만 보입니다 */
 const SHOW_LIB=!canEmbed||/[?&]team\b/.test(location.search);
 
-/* capabilities (db + user): available to signed-in viewers inside claude.ai */
 let DB=null, USER=null;
 (async()=>{try{
   if(!window.claude||!window.claude.use) return;
@@ -443,90 +576,248 @@ let DB=null, USER=null;
   S.owner=(await USER?.isOwner())??false; if(S.view==="library") render();
 }catch(e){}})();
 
-/* ---------- geo ---------- */
+/* ---------- geo & fares ---------- */
 function dist(a,b){const R=6371000,r=x=>x*Math.PI/180;const dLa=r(b.lat-a.lat),dLo=r(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 const fmtDist=m=>m<1000?Math.round(m)+" m":(m/1000).toFixed(1)+" km";
+const roadKm=(a,b)=>dist(a,b)/1000*1.35;
+function nightMult(){const h=new Date().getHours();return (h>=23||h<2)?1.4:(h>=22||h<4)?1.2:1}
+function fare(km,kind="std"){const f=FARE[kind];const extra=Math.max(0,km-f.baseKm)*1000/f.stepM*f.step;const base=(f.base+extra)*nightMult();
+  const r=x=>Math.round(x/500)*500;return [r(base*1.05),r(base*1.3+500)]}
+const won=n=>"₩"+n.toLocaleString("en-US");
 function startGeo(){
   if(!("geolocation" in navigator)){S.geo="na";render();return}
-  try{navigator.geolocation.watchPosition(p=>{S.geo="on";S.pos={lat:p.coords.latitude,lng:p.coords.longitude};checkArrival();render()},()=>{S.geo="na";render()},{enableHighAccuracy:true,maximumAge:15000,timeout:20000})}catch(e){S.geo="na";render()}
+  try{navigator.geolocation.watchPosition(p=>{S.geo="on";S.pos={lat:p.coords.latitude,lng:p.coords.longitude};checkArrival();const a=document.activeElement;if(!a||a===document.body||a.tagName==="BUTTON")render()},()=>{S.geo="na";render()},{enableHighAccuracy:true,maximumAge:15000,timeout:20000})}catch(e){S.geo="na";render()}
 }
 function checkArrival(){if(!S.pos||S.sheet)return;for(const s of SPOTS){if(!S.alerted.has(s.id)&&dist(S.pos,s)<=RADIUS_M){arrive(s.id);break}}}
 function arrive(id){S.alerted.add(id);S.sheet={type:"arrive",id};render()}
 
-/* ---------- art fallback ---------- */
-function hanokArt(){return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1A33"/><stop offset="1" stop-color="#3E5A97"/></linearGradient></defs><rect width="400" height="200" fill="url(#gh)"/>
+/* ---------- itinerary engine ---------- */
+function scoreFood(f){
+  const A=S.m.A, sp=A.spice??2, likes=A.food||[]; let s=0;
+  if((f.sp||0)>sp) s-=10;
+  if(likes.includes("temple")) s+= f.veg?8:-4;
+  for(const t of f.tags||[]) if(likes.includes(t)) s+=3;
+  if(A.style==="b"&&(f.tags||[]).includes("street")) s-=1;
+  return s;
+}
+function bestMeal(spotIds,exclude){
+  let best=null;
+  for(const id of spotIds){const sp=spotById(id); sp.food.forEach((f,i)=>{const key=id+":"+i; if(exclude.has(key))return; const sc=scoreFood(f)-(f.walk>15?1:0); if(!best||sc>best.sc)best={sc,s:id,i}})}
+  return best?{t:"meal",s:best.s,i:best.i}:null;
+}
+function recommend(){
+  const A=S.m.A, ids=[...SPOTS].sort((a,b)=>a.order-b.order).map(s=>s.id), plan=[], used=new Set();
+  ids.forEach((id,k)=>{
+    plan.push({t:"spot",id});
+    if(k===0){const m=bestMeal(ids.slice(0,2),used); if(m){used.add(m.s+":"+m.i); plan.push({...m,label:"lunch"})}}
+    if(k===1&&(A.style==="b"||(A.food||[]).includes("cafe"))) plan.push({t:"break",s:id});
+  });
+  const last=ids[ids.length-1], dm=bestMeal([last],used);
+  if(dm){const withD=[...plan,{...dm,label:"dinner"}], sc=schedule(withD); if(sc[sc.length-1].end<=DAY_END) return withD}
+  return plan;
+}
+function itemLoc(it){const s=spotById(it.t==="spot"?it.id:it.s);return {lat:s.lat,lng:s.lng}}
+function itemDur(it){const A=S.m.A; if(it.t==="spot"){const s=spotById(it.id);return Math.round(s.stay*(A.style==="b"?1.2:1)/15)*15} if(it.t==="meal")return 60; return 40}
+function leg(a,b,extraWalk=0){
+  const km=roadKm(a,b), walkPref=S.m.A.move==="a";
+  if(km<0.35) return {mode:"walk",min:5+extraWalk,km};
+  if(walkPref&&km<2.2) return {mode:"walk",min:Math.round(km/4.5*60)+extraWalk,km};
+  return {mode:"taxi",min:Math.round(km/18*60)+8+extraWalk,km};
+}
+function schedule(plan){
+  let t=DAY_START, prev=null; const out=[];
+  for(const it of plan){
+    const loc=itemLoc(it); let lg=null;
+    if(prev){lg=leg(prev,loc, it.t==="meal"?Math.round(spotById(it.s).food[it.i].walk/2):0); t+=lg.min}
+    const start=t, dur=itemDur(it); t+=dur; out.push({it,start,end:t,leg:lg}); prev=loc;
+  }
+  return out;
+}
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function savePlan(){store.set("pg_plan",JSON.stringify(S.plan))}
+function getPlan(){if(!S.plan){S.plan=recommend();savePlan()}return S.plan}
+function itemTitle(it){
+  if(it.t==="spot") return L(spotById(it.id).name);
+  if(it.t==="meal"){const f=spotById(it.s).food[it.i];return f[S.lang]||f.en}
+  return T().breakT}
+
+/* ---------- art ---------- */
+function hanokArt(cls=""){return `<svg class="${cls}" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1A33"/><stop offset="1" stop-color="#3E5A97"/></linearGradient></defs><rect width="400" height="200" fill="url(#gh)"/>
  <circle cx="330" cy="52" r="18" fill="#C9A66B"/><g fill="#0A0F1E"><path d="M-10 140 Q60 115 130 140 L120 130 Q60 108 0 130Z"/><path d="M110 150 Q190 122 270 150 L258 139 Q190 115 122 139Z"/><path d="M250 135 Q330 110 410 135 L400 125 Q330 103 260 125Z"/></g>
  <g fill="#EDE6D6"><rect x="10" y="140" width="110" height="60"/><rect x="125" y="150" width="140" height="50"/><rect x="262" y="135" width="140" height="65"/></g><g fill="#6B4A2E"><rect x="40" y="155" width="20" height="45"/><rect x="180" y="165" width="26" height="35"/><rect x="310" y="152" width="22" height="48"/></g></svg>`}
 const spotArt=s=>s.img?`<img src="${M(s.img)}" alt="${esc(L(s.name))}" loading="lazy">`:hanokArt();
 
-/* ---------- shared chrome ---------- */
+/* ---------- chrome ---------- */
 function header(back){
-  const cur=LANGS.find(l=>l.id===S.lang)||LANGS[0];
+  const cur=LANGS.find(l=>l.id===S.lang)||LANGS[0], t=T();
   return `<header class="top"><div class="wrap">
     ${back?`<button class="icon-btn" data-act="back" aria-label="Back">←</button>`:`<img src="${M("pk-mark.png")}" alt="">`}
     <div class="brand"><b>Pocket Guide</b><small>${BRAND}</small></div>
+    <button class="trbtn" data-act="translate">🌐 ${t.translate}</button>
     <button class="langsel" data-act="lang" aria-label="Language">${cur.code} ▾</button></div></header>`;
 }
+const VIEWS=["day","spots","taxi","help"];
 function tabbar(){
-  const t=T(), ic=["🧭","🎲","📚"], v=SHOW_LIB?["explore","match","library"]:["explore","match"];
-  return `<nav class="tabbar" aria-label="Main"><div class="wrap" style="grid-template-columns:repeat(${v.length},1fr)">${v.map((x,i)=>`<button data-view="${x}" ${S.view===x&&!S.spot?'aria-current="page"':""}><span>${ic[i]}</span>${t.tabs[i]}</button>`).join("")}</div></nav>`;
+  const t=T(), ic=["🗓","🧭","🚖","🆘"];
+  return `<nav class="tabbar" aria-label="Main"><div class="wrap">${VIEWS.map((x,i)=>`<button data-view="${x}" ${S.view===x&&!S.spot&&!S.m.on?'aria-current="page"':""}><span>${ic[i]}</span>${t.tabs[i]}</button>`).join("")}</div></nav>`;
 }
 function langScreen(){
   return `<main class="lang-screen"><div class="wrap" style="display:grid;gap:26px">
     <img class="logo" src="${M("pk-mark.png")}" alt="PREMIUM KOREA">
     <div><h1>PREMIUM KOREA</h1><p class="tag">Unforgettable days, crafted for you.</p></div>
     <div class="lang-list">${LANGS.map(l=>`<button class="lang-btn" data-lang="${l.id}"><span class="code">${l.code}</span>${l.label}</button>`).join("")}</div>
-    <div class="foot">Pocket Guide · © ${COMPANY}</div></div></main>`;
+    <div class="foot">Pocket Guide by ${BRAND} · © ${COMPANY}</div></div></main>`;
 }
-
-/* ---------- explore ---------- */
 function banner(){
   const t=T();
   if(S.geo==="on") return `<div class="banner on"><span class="dot"></span><div class="txt">${t.locOn}</div><button data-act="demo">${t.demo}</button></div>`;
   if(S.geo==="na") return `<div class="banner"><span class="dot"></span><div class="txt">${t.locNA}</div><button data-act="demo">${t.demo}</button></div>`;
   return `<div class="banner"><span class="dot"></span><div class="txt">${t.locOff}</div><button data-act="geo">${t.locBtn}</button></div>`;
 }
-function distChip(s){if(!S.pos)return "";const d=dist(S.pos,s);return d<=RADIUS_M?`<span class="chip near">● ${T().here}</span>`:`<span class="chip">📍 ${fmtDist(d)} ${T().away}</span>`}
+const foot=()=>`<div class="foot">Pocket Guide by ${BRAND} · © ${COMPANY}</div>`;
 const mapUrl=q=>"https://map.naver.com/p/search/"+encodeURIComponent(q);
-function explore(){
-  const t=T(), done=S.m.done, p=done?persona():null;
+function fareTxt(km){const [a,b]=fare(km);return won(a)+"–"+won(b)}
+
+/* ---------- My Day ---------- */
+function day(){
+  const t=T(), m=S.m;
+  if(!m.done) return header(false)+`<main class="wrap">
+    <section class="hero"><video src="${M("gyeongbokgung.mp4")}" poster="${M("gyeongbokgung.jpg")}" autoplay muted loop playsinline></video>
+      <div class="veil"><span class="eyebrow">Pocket Guide</span><h2>${t.dayT}</h2><p>${t.dayNoMatch}</p></div></section>
+    <button class="btn gold block" style="margin-top:14px" data-act="mopen">🎲 ${t.dayStart}</button>
+    <div class="section-h"><h2>${t.spots}</h2><span>${SPOTS.length}</span></div>${spotCards()}${foot()}</main>`;
+  const p=persona(), plan=getPlan(), sch=schedule(plan), end=sch.length?sch[sch.length-1].end:DAY_START;
+  const warns=[]; if(end>DAY_END) warns.push(t.dayFull);
+  sch.forEach(x=>{if(x.it.t==="spot"&&x.it.id==="bukchon"&&(x.start<600||x.start>990)) warns.push(t.bukchonHrs)});
+  if(new Date().getDay()===2&&plan.some(i=>i.t==="spot"&&i.id==="gyeongbokgung")) warns.push(t.tueClosed);
+  const span=DAY_END-DAY_START, colors={spot:"var(--gold)",meal:"var(--jade)",break:"var(--blue)"};
+  const bar=sch.map(x=>`<i style="width:${Math.max(0,(Math.min(x.end,DAY_END)-Math.max(x.start,DAY_START)))/span*100}%;margin-left:${x.leg?Math.min(x.leg.min,span)/span*100:0}%;background:${colors[x.it.t]}"></i>`).join("");
+  const rows=sch.map((x,i)=>{const it=x.it; let thumb="",sub="",open="";
+    if(it.t==="spot"){const s=spotById(it.id); thumb=s.img?`<img src="${M(s.img)}" alt="">`:hanokArt(); const ph=x.start>=900?s.photo[s.photo.length-1]:s.photo[0];
+      sub=`${s.ko} · ${itemDur(it)} ${t.min}<br>📸 ${t.photoPick}: ${esc(ph[S.lang])}`; open=`<button class="mini" data-spot="${s.id}">${t.open}</button>`}
+    else if(it.t==="meal"){const f=spotById(it.s).food[it.i]; thumb=f.img?`<img src="${M(f.img)}" alt="">`:`<span class="ic">🍜</span>`;
+      sub=`${esc(it.label==="dinner"?t.dinner:it.label==="lunch"?t.lunch:t.meal)} · ${f.ko}<br>💰 ${esc(f.price)} ${t.perPerson}`; open=`<a class="mini" href="${mapUrl(f.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a>`}
+    else {thumb=`<span class="ic">☕</span>`; sub=t.breakD}
+    const lg=x.leg?`<li class="leg">${x.leg.mode==="walk"?"🚶":"🚖"} ${x.leg.min} ${t.min} ${x.leg.mode==="walk"?t.byWalk:t.byTaxi}${x.leg.mode==="taxi"?" · "+fareTxt(x.leg.km):""}</li>`:"";
+    return lg+`<li class="stop"><div class="time">${hm(x.start)}<small>${hm(x.end)}</small></div><div class="card"><div class="thumb">${thumb}</div><div class="info"><h3>${esc(itemTitle(it))}</h3><div class="sub">${sub}</div>
+      <div class="tools">${open}<button class="mini" data-mv="${i}:-1" ${i===0?"disabled":""} aria-label="${t.up}">↑</button><button class="mini" data-mv="${i}:1" ${i===plan.length-1?"disabled":""} aria-label="${t.down}">↓</button><button class="mini danger" data-rm="${i}" aria-label="${t.remove}">✕</button></div></div></div></li>`}).join("");
   return header(false)+`<main class="wrap">
-    <section class="hero"><video src="${M("gyeongbokgung.mp4")}" poster="${M("gyeongbokgung.jpg")}" autoplay muted loop playsinline aria-label="${esc(t.heroT)}"></video>
-      <div class="veil"><span class="eyebrow">${t.heroEy}</span><h2>${t.heroT}</h2><p>${t.heroP}</p></div></section>
-    <button class="cta" data-view="match"><span class="big">${done?p.e:"🎲"}</span><span><b>${done?esc(L(p.n)):t.ctaT}</b><small>${done?t.r_ey:t.ctaP}</small></span><span class="go">${done?"→":t.ctaGo}</span></button>
+    <section class="dayhead"><div class="row"><span class="em">${p.e}</span><div><h1>${esc(L(p.n))}</h1><p>${t.dayT} · ${hm(DAY_START)}–${hm(DAY_END)}</p></div></div>
+      <div class="daybar">${bar}</div><div class="dayscale"><span>09:00</span><span>12:00</span><span>15:00</span><span>19:00</span></div></section>
+    ${warns.map(w=>`<div class="warn">⚠️ ${esc(w)}</div>`).join("")}
     ${banner()}
-    <div class="section-h"><h2>${t.spots}</h2><span>${t.spotsSub}</span></div>
-    <div class="spots">${SPOTS.map(s=>`<button class="spot" data-spot="${s.id}"><div class="art">${spotArt(s)}<span class="badge">▶ ${t.video}</span></div>
-      <div class="body"><h3>${esc(L(s.name))}</h3><div class="ko">${s.ko}</div><div style="font-size:14px">${esc(L(s.short))}</div>
-      <div class="meta">${distChip(s)}<span class="chip">🍜 3</span><span class="chip">📸 2</span></div></div></button>`).join("")}</div>
+    ${plan.length?`<ol class="tl">${rows}</ol>`:`<p class="note">${t.dayEmpty}</p>`}
+    <div class="section-h"><h2>＋ ${t.dayAdd}</h2></div>${addList()}
+    <div class="actions"><button class="btn" data-act="planreset">↺ ${t.dayReset}</button><button class="btn ghost" data-act="mredo">🎲 ${t.dayRedo}</button></div>
+    ${foot()}</main>`;
+}
+function addList(){
+  const t=T(), plan=getPlan(), have=new Set(plan.map(i=>i.t==="spot"?"s:"+i.id:i.t==="meal"?"m:"+i.s+":"+i.i:"b:"+i.s)), opts=[];
+  SPOTS.forEach(s=>{if(!have.has("s:"+s.id)) opts.push([`spot:${s.id}`,"📍",L(s.name),s.ko+" · "+s.stay+" "+t.min])});
+  SPOTS.forEach(s=>s.food.forEach((f,i)=>{if(!have.has(`m:${s.id}:${i}`)) opts.push([`meal:${s.id}:${i}`,"🍜",f[S.lang]||f.en,f.ko+" · "+f.price])}));
+  SPOTS.forEach(s=>{if(!have.has("b:"+s.id)) opts.push([`break:${s.id}`,"☕",t.breakT,L(s.name)])});
+  return `<div class="addlist">${opts.map(([k,e,a,b])=>`<button data-add="${k}"><span style="font-size:20px">${e}</span><span>${esc(a)}<small>${esc(b)}</small></span></button>`).join("")}</div>`;
+}
+
+/* ---------- Spots ---------- */
+function distChip(s){if(!S.pos)return "";const d=dist(S.pos,s);return d<=RADIUS_M?`<span class="chip near">● ${T().here}</span>`:`<span class="chip">📍 ${fmtDist(d)} ${T().away}</span>`}
+function spotCards(){const t=T();return `<div class="spots">${SPOTS.map(s=>`<button class="spot" data-spot="${s.id}"><div class="art">${spotArt(s)}<span class="badge">▶ ${t.video}</span></div>
+  <div class="body"><h3>${esc(L(s.name))}</h3><div class="ko">${s.ko}</div><div style="font-size:14px">${esc(L(s.short))}</div>
+  <div class="meta">${distChip(s)}<span class="chip price">💰 ${esc(L(s.costs)[0][1])}</span><span class="chip">🍜 ${s.food.length}</span><span class="chip">📸 ${s.photo.length}</span></div></div></button>`).join("")}</div>`}
+function spots(){
+  const t=T();
+  return header(false)+`<main class="wrap">${banner()}
+    <div class="section-h"><h2>${t.spots}</h2><span>${t.spotsSub}</span></div>${spotCards()}
     <div class="section-h"><h2>${t.more}</h2><span>${t.moreSub}</span></div>
     <div class="rail">${PLACES.map(p=>`<article class="place"><div class="ph">${p.clip?`<video src="${M(p.clip)}" poster="${M(p.img)}" autoplay muted loop playsinline></video>`:`<img src="${M(p.img)}" alt="${esc(L(p.name))}" loading="lazy">`}</div>
       <div class="tx"><h3>${esc(L(p.name))}</h3><div class="ko">${p.ko}</div><p>${esc(L(p.d))}</p><a href="${mapUrl(p.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a></div></article>`).join("")}</div>
-    <div class="foot">${BRAND} · © ${COMPANY}</div></main>`;
+    ${foot()}</main>`;
 }
 function videoBlock(s){
-  const t=T();
-  if(s.youtubeId&&canEmbed) return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.youtubeId)}?playsinline=1&rel=0" title="${esc(L(s.name))}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
-  if(s.clip) return `<div class="video"><video src="${M(s.clip)}" poster="${M(s.img)}" controls muted loop playsinline autoplay></video></div><div class="clip-note">🎬 ${t.clip} · ${t.soon}</div>`;
+  const t=T(), next=`<button class="btn primary" data-next="${s.id}">${t.nextStop} →</button>`;
+  if(s.youtubeId&&canEmbed) return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.youtubeId)}?playsinline=1&rel=0" title="${esc(L(s.name))}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="clip-row"><span>${t.video}</span>${next}</div>`;
+  if(s.clip) return `<div class="video"><video id="clip" data-spotclip="${s.id}" src="${M(s.clip)}" poster="${M(s.img)}" controls muted playsinline autoplay></video></div><div class="clip-row"><span>🎬 ${t.clip} · ${t.soon}</span>${next}</div>`;
   const href=s.youtubeId?"https://www.youtube.com/watch?v="+encodeURIComponent(s.youtubeId):"https://www.youtube.com/results?search_query="+encodeURIComponent(s.name.en+" guide");
-  return `<div class="video"><a class="video-link" href="${href}" target="_blank" rel="noopener">${s.img?`<img class="bg" src="${M(s.img)}" alt="">`:hanokArt().replace("<svg",'<svg class="bg"')}
-    <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><b>${t.watch}</b><small>${t.soon}</small></a></div>`;
+  return `<div class="video"><a class="video-link" href="${href}" target="_blank" rel="noopener">${s.img?`<img class="bg" src="${M(s.img)}" alt="">`:hanokArt("bg")}
+    <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><b>${t.watch}</b><small>${t.soon}</small></a></div><div class="clip-row"><span></span>${next}</div>`;
+}
+/* 가는 법 카드 */
+function originFor(s){
+  const t=T();
+  if(S.pos) return {loc:S.pos,label:t.fromHere};
+  const plan=S.plan||[], idx=plan.findIndex(i=>i.t==="spot"&&i.id===s.id);
+  for(let k=idx-1;k>=0;k--){const p=plan[k]; if(p.t==="spot"){const ps=spotById(p.id);return {loc:ps,label:t.fromPrev+" · "+L(ps.name)}}}
+  return {loc:CITY_HALL,label:t.fromCity};
+}
+const isIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent);
+const storeUrl=q=>isIOS()?"https://apps.apple.com/search?term="+encodeURIComponent(q):"https://play.google.com/store/search?q="+encodeURIComponent(q)+"&c=apps";
+function uberUrl(s){const d=s.dest;return "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]="+d.lat+"&dropoff[longitude]="+d.lng+"&dropoff[nickname]="+encodeURIComponent(s.name.en)+"&dropoff[formatted_address]="+encodeURIComponent(d.addr)}
+function howTo(s,origin){
+  const t=T(), o=origin||originFor(s), km=Math.max(0.5,roadKm(o.loc,s.dest)), walkMin=Math.round(km/4.5*60), [lo,hi]=fare(km), [dlo,dhi]=fare(km,"deluxe");
+  const taxi=`<div class="mode"><div class="hd"><span class="em">🚖</span><b>${t.taxi}</b><span class="val">${won(lo)}–${won(hi)}<small>${t.fare} · ${km.toFixed(1)} km</small></span></div>
+    ${nightMult()>1?`<p>🌙 ${t.night}</p>`:""}
+    <div class="apps"><a class="btn primary" href="${uberUrl(s)}" target="_blank" rel="noopener">Uber <small>· ${t.uberNote}</small></a>
+      <a class="btn" href="${storeUrl(LINKS.krideStore)}" target="_blank" rel="noopener">k.ride <small>· ${t.openApp}</small></a>
+      <a class="btn" href="${storeUrl(LINKS.kakaoStore)}" target="_blank" rel="noopener">Kakao T <small>· ${t.openApp}</small></a>
+      <a class="btn" href="${LINKS.intlTaxi}" target="_blank" rel="noopener">International Taxi <small>· Seoul</small></a></div>
+    <button class="btn gold" data-dest="${s.id}">🇰🇷 ${t.showDriver}</button>
+    <p class="fine">${t.deluxe}: ${won(dlo)}–${won(dhi)} · ${t.fareFine}</p></div>`;
+  const sub=`<div class="mode"><div class="hd"><span class="em">🚇</span><b>${t.subway}</b><span class="val">₩1,550<small>T-money</small></span></div><p>${esc(L(s.subway))}</p></div>`;
+  const walk=km<3.5?`<div class="mode"><div class="hd"><span class="em">🚶</span><b>${t.walking}</b><span class="val">${walkMin} ${t.min}<small>${km.toFixed(1)} km</small></span></div></div>`:"";
+  const pref=S.m.A.move, taxiFirst=pref==="b"||(pref!=="a"&&km>=1.5);
+  const fair=`<div class="fair"><b>✅ ${t.fairT}</b><div>${t.fairLine} <strong>${won(lo)}–${won(hi)}</strong></div><ul>${L(UI_FAIR3)}</ul></div>`;
+  return `<section class="how"><h2>${t.how}</h2><div class="fine">${t.from} ${esc(o.label)}</div>${taxiFirst?taxi+sub+walk:walk+sub+taxi}${fair}</section>`;
 }
 function detail(id){
-  const s=SPOTS.find(x=>x.id===id), t=T(); let panel="";
+  const s=spotById(id), t=T(); let panel="";
   if(S.seg===0) panel=`<dl class="facts">${L(s.facts).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    <div class="fair"><b>💰 ${t.costs}</b><ul>${L(s.costs).map(([k,v])=>`<li>${esc(k)}: <strong>${esc(v)}</strong></li>`).join("")}</ul><span class="fine">${t.pricesNote}</span></div>
     <div class="prose">${L(s.history).map(p=>`<p>${esc(p)}</p>`).join("")}</div><div class="tip"><b>Tip</b>${esc(L(s.tip))}</div>`;
-  else if(S.seg===1) panel=s.food.map((f,i)=>`<article class="item"><h3>${esc(f[S.lang])}</h3><div class="ko">${f.ko}</div>
-    <div class="meta"><span class="chip">🚶 ${f.walk} ${t.walk}</span><span class="chip">${f.price}</span></div>${f.img?`<img src="${M(f.img)}" alt="${esc(f[S.lang])}" loading="lazy">`:""}
-    <p>${esc(L(f.d))}</p><div class="actions"><a class="btn" href="${mapUrl(f.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a><button class="btn primary" data-staff="food:${i}">🇰🇷 ${t.show}</button></div></article>`).join("");
+  else if(S.seg===1) panel=s.food.map((f,i)=>`<article class="item"><h3>${esc(f[S.lang]||f.en)}</h3><div class="ko">${f.ko}</div>
+    <div class="meta"><span class="chip price">💰 ${esc(f.price)} ${t.perPerson}</span><span class="chip">🚶 ${f.walk} ${t.walk}</span>${f.sp?`<span class="chip">${"🌶️".repeat(Math.min(f.sp,3))}</span>`:""}${f.veg?`<span class="chip">🥗</span>`:""}</div>${f.img?`<img src="${M(f.img)}" alt="${esc(f.en)}" loading="lazy">`:""}
+    <p>${esc(L(f.d))}</p><div class="actions"><a class="btn" href="${mapUrl(f.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a><button class="btn primary" data-staff="food:${i}">🇰🇷 ${t.show}</button></div></article>`).join("")+`<p class="fine">${t.pricesNote}</p>`;
   else panel=s.photo.map((p,i)=>`<article class="item"><h3>${esc(p[S.lang])}</h3><div class="ko">${p.ko}</div>
     <div class="meta"><span class="chip">⏰ ${t.best}: ${esc(L(p.best))}</span></div><p>${esc(L(p.d))}</p>
     <div class="actions"><a class="btn" href="${mapUrl(s.ko+" "+p.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a><button class="btn primary" data-staff="photo:${i}">🇰🇷 ${t.show}</button></div></article>`).join("");
   return header(true)+`<main class="wrap">${videoBlock(s)}
-    <div class="title-block"><h1>${esc(L(s.name))}</h1><div class="ko">${s.ko}</div></div>
-    <div class="actions"><a class="btn" href="${mapUrl(s.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a><button class="btn" data-staff="spot">🇰🇷 ${t.show}</button>${distChip(s)}</div>
+    <div class="title-block"><h1>${esc(L(s.name))}</h1><div class="ko">${s.ko} · ${esc(s.dest.addr)}</div></div>
+    <div class="actions"><a class="btn" href="${mapUrl(s.ko)}" target="_blank" rel="noopener">🗺 ${t.map}</a>${distChip(s)}</div>
+    ${howTo(s)}
     <div class="seg" role="tablist">${t.seg.map((n,i)=>`<button role="tab" aria-selected="${S.seg===i}" data-seg="${i}">${n}</button>`).join("")}</div>
-    <section class="panel">${panel}</section></main>`;
+    <section class="panel">${panel}</section>${foot()}</main>`;
+}
+
+/* ---------- Taxi Tour ---------- */
+function taxiTour(){
+  const t=T(), v=t.veh[S.pax], ic=["🚕","🚐","🚌"];
+  return header(false)+`<main class="wrap">
+    <section class="tt-hero"><img src="${M("namsan.jpg")}" alt=""><div class="tx"><span class="eyebrow">${t.ttEy}</span><h1>${t.ttT}</h1><p>${t.ttP}</p></div></section>
+    <div class="section-h"><h2>${t.ttPax}</h2></div>
+    <div class="pax">${t.veh.map((x,i)=>`<button data-pax="${i}" aria-pressed="${S.pax===i}"><span>${ic[i]}</span>${x[0]}</button>`).join("")}</div>
+    <article class="veh"><h3>${ic[S.pax]} ${esc(v[1])}</h3><p>${esc(v[2])}</p></article>
+    <ul class="feat">${t.ttFeat.map((f,i)=>`<li><span>${["🚪","⏳","📱","🗓"][i]}</span>${esc(f)}</li>`).join("")}</ul>
+    <div class="pricebox">💬 <b>${t.ttPrice}</b></div>
+    ${VIATOR_URL?`<a class="btn gold block" style="margin-top:12px" href="${VIATOR_URL}" target="_blank" rel="noopener">${t.ttBook} →</a>`:`<button class="btn gold block" style="margin-top:12px" disabled>${t.ttSoon}</button>`}
+    <p class="note">${t.ttNote}</p>
+    ${S.m.done?`<button class="btn block" style="margin-top:10px" data-act="driver">🇰🇷 ${t.r_driver}</button>`:""}
+    ${foot()}</main>`;
+}
+
+/* ---------- Help ---------- */
+function trButtons(){const t=T();return `<div class="helpgrid"><a href="${LINKS.papago}" target="_blank" rel="noopener"><b>Papago</b><small>${t.papagoD}</small></a><a href="${LINKS.gemini}" target="_blank" rel="noopener"><b>Gemini</b><small>${t.geminiD}</small></a></div>`}
+function help(){
+  const t=T();
+  return header(false)+`<main class="wrap">
+    <div class="section-h"><h2>🌐 ${t.helpTr}</h2></div>${trButtons()}
+    <div class="section-h"><h2>🇰🇷 ${t.helpPhr}</h2></div>
+    <div class="phr">${PHRASES.map(p=>`<button data-phrase="${p.id}"><span class="em">${p.e}</span><b>${esc(L(p.t))}</b><small>${p.ko}</small></button>`).join("")}</div>
+    <div class="section-h"><h2>✅ ${t.helpFair}</h2></div>
+    <div class="fair"><ul>${t.fairTips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="section-h"><h2>🆘 ${t.help1330}</h2></div>
+    <a class="sos" href="${LINKS.tel1330}"><span class="num">1330</span><span><b>${t.help1330}</b><small>${t.help1330d} · +82-2-1330</small></span></a>
+    <div class="helpgrid" style="margin-top:8px"><a href="tel:112"><b>112</b><small>${t.police}</small></a><a href="tel:119"><b>119</b><small>${t.fire}</small></a></div>
+    ${SHOW_LIB?`<button class="btn block" style="margin-top:20px" data-view="library">📚 ${t.team}</button>`:""}
+    ${foot()}</main>`;
 }
 
 /* ---------- Travel Match ---------- */
@@ -536,7 +827,7 @@ function match(){
   const t=T(), m=S.m;
   if(m.done) return header(false)+result();
   if(m.step<0) return header(false)+`<main class="wrap intro"><div class="card"><span class="script">${t.m_introS}</span><h1>${t.m_intro}</h1><p>${t.m_introP}</p></div>
-    <ul>${t.m_li.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn gold" style="padding:15px;font-size:16px" data-act="mstart">🎲 ${t.m_start}</button></main>`;
+    <ul>${t.m_li.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn gold block" data-act="mstart">🎲 ${t.m_start}</button><button class="btn ghost" data-act="mclose">✕ ${t.cancel}</button></main>`;
   const qs=visibleQs(), q=qs[m.step], n=m.step+1, tot=qs.length, A=m.A, last=n===tot;
   let body="";
   if(q.t==="ab") body=`<div class="vs">${["a","b"].map(k=>{const o=q[k];return `<button class="opt ${A[q.id]===k?"sel":""}" data-ab="${k}"><span class="em">${o.e}</span><span><b>${esc(L(o.l))}</b>${o.s?`<small>${esc(L(o.s))}</small>`:""}</span></button>`}).join("")}<span class="or">${t.or}</span></div>`;
@@ -547,7 +838,7 @@ function match(){
     <div class="field"><label>${t.c_msg}</label><div class="chips">${MSGS.map(([id,l])=>`<button class="pick ${c.msgs.includes(id)?"sel":""}" data-msg="${id}" aria-pressed="${c.msgs.includes(id)}">${l}</button>`).join("")}</div></div>
     <div class="field"><label for="c-id">${t.c_id}</label><input id="c-id" type="text" value="${esc(c.mid)}" data-c="mid"></div>
     <label class="consent"><input id="c-ok" type="checkbox" ${c.ok?"checked":""} data-c="ok"><span>${t.c_consent}</span></label>`}
-  const canNext = q.t==="contact" ? m.contact.ok : true;
+  const canNext=q.t==="contact"?m.contact.ok:true;
   return header(false)+`<main class="wrap game"><div class="prog"><div class="bar"><i style="width:${Math.round(n/tot*100)}%"></i></div>${n}/${tot}</div>
     <div class="qno">${t.q} ${n}</div><h1 class="q">${esc(L(q.q))}</h1>${body}
     <div class="nav"><button class="btn" data-act="mback">${m.step===0?"✕":"← "+t.back}</button>
@@ -566,23 +857,21 @@ function result(){
   const t=T(), p=persona();
   return `<main class="wrap result"><section class="persona"><span class="em">${p.e}</span><span class="script">${t.r_ey}</span><h1>${esc(L(p.n))}</h1><p>${esc(L(p.d))}</p>
     <div class="traits">${traitList().map(x=>`<span>${esc(x)}</span>`).join("")}</div></section>
-    <button class="btn gold" style="padding:14px" data-act="driver">🇰🇷 ${t.r_driver}</button>
+    <button class="btn gold block" data-act="mtoday">🗓 ${t.r_day}</button>
+    <button class="btn block" data-act="driver">🇰🇷 ${t.r_driver}</button>
     <div class="saved">${S.m.saved==="cloud"?t.r_saved:t.r_local}</div>
-    <div class="actions" style="justify-content:center"><button class="btn" data-view="explore">${t.r_explore}</button><button class="btn ghost" data-act="mreset">↺ ${t.r_again}</button></div></main>`;
+    <div class="actions" style="justify-content:center"><button class="btn ghost" data-act="mreset">↺ ${t.r_again}</button></div></main>`;
 }
 function koSummary(){
-  const A=S.m.A, c=S.m.contact, rows=[];
-  const add=(k,v)=>{if(v)rows.push([k,v])};
-  add("대화",KO.talk[A.talk]); add("성향",KO.energy[A.energy]); add("설명",KO.info[A.info]); add("이동",KO.move[A.move]);
+  const A=S.m.A, rows=[]; const add=(k,v)=>{if(v)rows.push([k,v])};
+  add("대화",KO.talk[A.talk]); add("성향",KO.energy[A.energy]); add("이동",KO.move[A.move]);
   let mu=KO.music[A.music]; if(A.music==="a"&&A.genre?.length) mu+=" · "+A.genre.map(g=>KO.genre[g]).join(", "); if(A.kpop) mu+=" · "+KO.kpop[A.kpop]; add("음악",mu);
-  add("차량 향기",KO.scent[A.scent]); add("여행 스타일",KO.style[A.style]); if(A.spice!=null) add("매운맛",(A.spice)+"단계 · "+KO.spice[A.spice]);
-  if(A.food?.length) add("음식",A.food.map(f=>KO.food[f]).join(", ")); add("간식",KO.snack[A.snack]); if(A.why?.length) add("방문 이유",A.why.map(w=>KO.why[w]).join(", "));
-  if(c.msgs.length) add("메신저",c.msgs.map(m=>MSGS.find(x=>x[0]===m)[1]).join(", ")+(c.mid?" ("+c.mid+")":""));
+  add("차량 향기",KO.scent[A.scent]); add("여행 스타일",KO.style[A.style]); if(A.spice!=null) add("매운맛",A.spice+"단계 · "+KO.spice[A.spice]);
+  if(A.food?.length) add("음식",A.food.map(f=>KO.food[f]).join(", ")); add("간식",KO.snack[A.snack]);
   return rows;
 }
-/* one row for the Google Sheet — same column order as the sheet header */
 function sheetRow(rec){
-  const A=rec.answers, c=rec.contact, j=(arr,map)=>(arr||[]).map(x=>map[x]||x).join(", "), ab=(k)=>A[k]?KO[k][A[k]]:"";
+  const A=rec.answers, c=rec.contact, j=(arr,map)=>(arr||[]).map(x=>map[x]||x).join(", "), ab=k=>A[k]?KO[k][A[k]]:"";
   return [new Date().toLocaleString("ko-KR",{timeZone:"Asia/Seoul"}),{en:"영어",zh:"중국어",ja:"일본어"}[rec.lang]||rec.lang,c.name,c.email,
     (c.msgs||[]).map(m=>MSGS.find(x=>x[0]===m)[1]).join(", "),c.mid,rec.persona,ab("talk"),ab("energy"),ab("info"),ab("move"),ab("music"),
     j(A.genre,KO.genre),A.kpop?KO.kpop[A.kpop]:"",ab("scent"),ab("style"),A.spice!=null?A.spice+"단계 · "+KO.spice[A.spice]:"",
@@ -591,6 +880,7 @@ function sheetRow(rec){
 async function saveMatch(){
   const m=S.m, rec={answers:m.A,contact:{name:m.contact.name,email:m.contact.email,msgs:m.contact.msgs,mid:m.contact.mid},consent:m.contact.ok,lang:S.lang,persona:persona().n.en,at:new Date().toISOString()};
   store.set("pg_match",JSON.stringify({A:m.A,contact:m.contact})); m.saved="local";
+  S.plan=recommend(); savePlan();
   try{ if(DB&&USER){const id=await USER.id(); if(id){await DB.doc("surveys/"+id).set(rec); m.saved="cloud"}} }catch(e){}
   try{ if(SHEET_ENDPOINT){await fetch(SHEET_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({row:sheetRow(rec)})}); m.saved="cloud"} }catch(e){}
   render();
@@ -599,100 +889,131 @@ async function saveMatch(){
 /* ---------- Library ---------- */
 function library(){
   const t=T(), cats=[["all","✨",{en:t.all,zh:t.all,ja:t.all}],...LIB_CATS], icon=Object.fromEntries(LIB_CATS.map(c=>[c[0],c[1]]));
-  const items=LIB.filter(x=>S.libCat==="all"||x[0]===S.libCat);
-  const showGallery=S.libCat==="all"||S.libCat==="media";
-  return header(false)+`<main class="wrap"><section class="lib-hero"><img src="${M("pk-mark.png")}" alt=""><div><h1>${t.lib_t}</h1><p>${t.lib_p}</p></div></section>
+  const items=LIB.filter(x=>S.libCat==="all"||x[0]===S.libCat), showGallery=S.libCat==="all"||S.libCat==="media";
+  return header(true)+`<main class="wrap"><section class="lib-hero"><img src="${M("pk-mark.png")}" alt=""><div><h1>${t.lib_t}</h1><p>${t.lib_p}</p></div></section>
     <div class="filters" role="toolbar">${cats.map(([id,e,l])=>`<button data-cat="${id}" aria-pressed="${S.libCat===id}">${e} ${esc(L(l))}</button>`).join("")}</div>
     ${showGallery?`<div class="section-h"><h2>📷 ${esc(L(LIB_CATS[4][2]))}</h2><span>${GALLERY.length}</span></div>
     <div class="gallery">${GALLERY.map(([f,c])=>`<figure>${f.endsWith(".mp4")?`<video src="${M(f)}" autoplay muted loop playsinline></video>`:`<img src="${M(f)}" alt="${esc(c)}" loading="lazy">`}<figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`:""}
     <div class="section-h"><h2>📂 ${items.length}</h2><span>Drive · Docs · Claude</span></div>
     <div class="docs">${items.map(([c,ti,sub,url,src])=>`<a class="doc" href="${url}" target="_blank" rel="noopener"><span class="ic">${icon[c]}</span><span class="tx"><b>${esc(ti)}</b><small>${esc(sub)}</small></span><span class="src">${src}</span></a>`).join("")}</div>
-    <p class="note">🔒 ${t.team}</p>
-    ${S.owner?`<div class="section-h"><h2>🎲 ${t.resp}</h2></div>${respBlock()}`:""}
-    <div class="foot">${BRAND} · © ${COMPANY}</div></main>`;
+    <p class="note">🔒 ${t.teamNote}</p>
+    ${S.owner?`<div class="section-h"><h2>🎲 ${t.resp}</h2></div>${respBlock()}`:""}${foot()}</main>`;
 }
 function respBlock(){
   const t=T();
   if(S.resp===null) return `<button class="btn primary" data-act="loadresp">${t.respLoad}</button>`;
   if(!S.resp.length) return `<p class="note">${t.respNone}</p>`;
   return `<div class="resp">${S.resp.map(r=>{const a=r.answers||{},c=r.contact||{};return `<article class="item"><h3>${esc(c.name||"—")} · ${esc(r.persona||"")}</h3>
-    <small>${esc(c.email||"")} ${c.msgs?.length?"· "+esc(c.msgs.join(", ")):""} ${c.mid?"· "+esc(c.mid):""}</small>
-    <p>${esc(["talk","music","scent","style","snack"].map(k=>a[k]?KO[k][a[k]]:"").filter(Boolean).join(" · "))}${a.spice!=null?" · 매운맛 "+esc(a.spice)+"단계":""}</p><small>${esc((r.at||"").slice(0,16).replace("T"," "))} · ${esc(r.lang||"")}</small></article>`}).join("")}</div>`;
+    <small>${esc(c.email||"")} ${c.msgs?.length?"· "+esc(c.msgs.join(", ")):""}</small>
+    <p>${esc(["talk","move","music","scent","style"].map(k=>a[k]?KO[k][a[k]]:"").filter(Boolean).join(" · "))}${a.spice!=null?" · 매운맛 "+esc(a.spice)+"단계":""}</p><small>${esc((r.at||"").slice(0,16).replace("T"," "))}</small></article>`}).join("")}</div>`;
 }
-async function loadResp(){
-  try{const snap=await DB.collection("surveys").orderBy("at","desc").limit(100).get(); S.resp=snap.docs.map(d=>d.data()||{})}catch(e){S.resp=[]}
-  render();
-}
+async function loadResp(){try{const snap=await DB.collection("surveys").orderBy("at","desc").limit(100).get();S.resp=snap.docs.map(d=>d.data()||{})}catch(e){S.resp=[]}render()}
 
 /* ---------- overlays ---------- */
+function nextAfter(spotId){
+  const plan=S.m.done?getPlan():[], i=plan.findIndex(x=>x.t==="spot"&&x.id===spotId);
+  if(i>=0){for(let k=i+1;k<plan.length;k++){if(plan[k].t==="spot")return {spot:spotById(plan[k].id),between:plan.slice(i+1,k)}} return null}
+  const o=[...SPOTS].sort((a,b)=>a.order-b.order), j=o.findIndex(s=>s.id===spotId); return o[j+1]?{spot:o[j+1],between:[]}:null;
+}
 function sheet(){
-  if(!S.sheet) return ""; const t=T();
-  if(S.sheet.type==="arrive"){const s=SPOTS.find(x=>x.id===S.sheet.id);
-    return `<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="eyebrow">● ${t.arrivedEy}</div><h2>${esc(L(s.name))}</h2><p>${t.arrivedP}</p>
+  if(!S.sheet) return ""; const t=T(), open=`<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>`;
+  if(S.sheet.type==="arrive"){const s=spotById(S.sheet.id);
+    return open+`<div class="eyebrow">● ${t.arrivedEy}</div><h2>${esc(L(s.name))}</h2><p>${t.arrivedP}</p>
     <div class="stack"><button class="btn primary" data-go="${s.id}">▶ ${t.watchNow}</button><button class="btn ghost" data-act="close">${t.later}</button></div></div>`}
-  if(S.sheet.type==="demo") return `<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><h2>${t.demoTitle}</h2><p>${t.demoP}</p>
+  if(S.sheet.type==="next"){const cur=spotById(S.sheet.id), nx=nextAfter(cur.id);
+    if(!nx) return open+`<div class="eyebrow">● ${t.nextEy}</div><h2>🌙</h2><p>${t.dayDone}</p><div class="stack"><button class="btn" data-act="close">${t.close}</button></div></div>`;
+    const meals=nx.between.filter(x=>x.t==="meal").map(x=>{const f=spotById(x.s).food[x.i];return `<div class="tip"><b>${x.label==="dinner"?t.dinner:t.lunch}</b>${esc(f[S.lang]||f.en)} · ${f.ko} · 💰 ${esc(f.price)}</div>`}).join("");
+    return open+`<div class="eyebrow">● ${t.nextEy}</div><h2>${esc(L(nx.spot.name))}</h2><p>${t.nextP}</p>${meals}
+      ${howTo(nx.spot,S.pos?null:{loc:cur,label:L(cur.name)})}
+      <div class="stack" style="margin-top:12px"><button class="btn primary" data-go="${nx.spot.id}">${t.open} →</button><button class="btn ghost" data-act="close">${t.close}</button></div></div>`}
+  if(S.sheet.type==="demo") return open+`<h2>${t.demoTitle}</h2><p>${t.demoP}</p>
     <div class="stack">${SPOTS.map(s=>`<button class="btn" data-arrive="${s.id}">📍 ${esc(L(s.name))}</button>`).join("")}<button class="btn ghost" data-act="close">${t.cancel}</button></div></div>`;
-  if(S.sheet.type==="lang") return `<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="lang-list">${LANGS.map(l=>`<button class="lang-btn" data-lang="${l.id}"><span class="code">${l.code}</span>${l.label}</button>`).join("")}</div></div>`;
+  if(S.sheet.type==="lang") return open+`<div class="lang-list">${LANGS.map(l=>`<button class="lang-btn" data-lang="${l.id}"><span class="code">${l.code}</span>${l.label}</button>`).join("")}</div></div>`;
+  if(S.sheet.type==="translate") return open+`<h2>🌐 ${t.translate}</h2><p></p>${trButtons()}
+    <div class="section-h"><h2 style="font-size:16px">🇰🇷 ${t.helpPhr}</h2></div><div class="phr">${PHRASES.slice(0,6).map(p=>`<button data-phrase="${p.id}"><span class="em">${p.e}</span><b>${esc(L(p.t))}</b><small>${p.ko}</small></button>`).join("")}</div>
+    <div class="stack" style="margin-top:12px"><button class="btn ghost" data-act="close">${t.close}</button></div></div>`;
   return "";
 }
 function staff(){
-  if(!S.staff) return ""; const t=T();
-  if(S.staff==="driver"){const c=S.m.contact;
-    return `<div class="staff" role="dialog" aria-modal="true"><button class="btn close" data-act="staffclose">✕ ${t.close}</button><div class="big">
-      <div class="label">손님 취향 카드 · ${esc(persona().n.en)}</div><div class="place-ko" style="font-size:30px">${esc(c.name||"손님")} 님</div>
-      <dl class="kv">${koSummary().map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="trans">${t.staffNote}</div></div></div>`}
-  const s=SPOTS.find(x=>x.id===S.spot); let place, phrase=KO_PHRASE.go, trans=t.wantGo;
-  if(S.staff==="spot") place=s.ko; else {const [k,i]=S.staff.split(":"), it=s[k][+i]; place=it.ko; if(k==="photo"){phrase=KO_PHRASE.photo;trans=t.wantPhoto;place=s.ko+" · "+it.ko}}
-  return `<div class="staff" role="dialog" aria-modal="true"><button class="btn close" data-act="staffclose">✕ ${t.close}</button>
-    <div class="big"><div class="label">${t.staffLabel} · 도와주세요</div><div class="place-ko">${esc(place)}</div><div class="phrase">${phrase}</div><div class="trans">${esc(trans)}<br>${t.staffNote}</div></div></div>`;
+  if(!S.staff) return ""; const t=T(), close=`<button class="btn close" data-act="staffclose">✕ ${t.close}</button>`;
+  if(S.staff==="driver") return `<div class="staff" role="dialog" aria-modal="true">${close}<div class="big">
+      <div class="label">손님 취향 카드 · ${esc(persona().n.en)}</div><div class="place-ko" style="font-size:30px">${esc(S.m.contact.name||"손님")} 님</div>
+      <dl class="kv">${koSummary().map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="trans">${t.staffNote}</div></div></div>`;
+  if(S.staff.startsWith("dest:")){const s=spotById(S.staff.slice(5));
+    return `<div class="staff" role="dialog" aria-modal="true">${close}<div class="big"><div class="label">기사님께 · ${t.taxi}</div>
+      <div class="phrase">${PHRASES[0].ko}</div><div class="place-ko">${esc(s.dest.ko)}</div><div class="addr">${esc(s.dest.addr)}</div>
+      <div class="phrase" style="font-size:19px">미터기로 가 주세요. 영수증 부탁드립니다.</div>
+      <div class="trans">${esc(L(PHRASES[0].t))} → ${esc(L(s.name))}<br>${t.staffNote}</div></div></div>`}
+  if(S.staff.startsWith("phr:")){const p=PHRASES.find(x=>x.id===S.staff.slice(4));
+    return `<div class="staff" role="dialog" aria-modal="true">${close}<div class="big"><div class="label">${t.staffLabel} · 도와주세요</div><div style="font-size:54px">${p.e}</div>
+      <div class="place-ko">${p.ko}</div><div class="trans">${esc(L(p.t))}<br>${t.staffNote}</div></div></div>`}
+  const s=spotById(S.spot), [k,i]=S.staff.split(":"), it=s[k][+i];
+  let place=it.ko, phrase="여기로 가고 싶어요. 도와주실 수 있나요?", trans=L(PHRASES[0].t);
+  if(k==="photo"){phrase="이곳에서 사진 찍기 좋은 곳이 어디인가요?";place=s.ko+" · "+it.ko;trans=L(PHRASES[10].t)}
+  return `<div class="staff" role="dialog" aria-modal="true">${close}<div class="big"><div class="label">${t.staffLabel} · 도와주세요</div><div class="place-ko">${esc(place)}</div><div class="phrase">${phrase}</div><div class="trans">${esc(trans)}<br>${t.staffNote}</div></div></div>`;
 }
 
 /* ---------- render & routing ---------- */
-function readHash(){const h=(location.hash||"").slice(1); if(SPOTS.some(s=>s.id===h)){S.spot=h;S.view="explore"} else {S.spot=null; if(["explore","match","library"].includes(h)) S.view=(h==="library"&&!SHOW_LIB)?"explore":h}}
+function readHash(){const h=(location.hash||"").slice(1); S.spot=null;
+  if(spotById(h)) S.spot=h; else if(VIEWS.includes(h)) S.view=h; else if(h==="library"&&SHOW_LIB) S.view="library"}
 function go(h){if(location.hash.slice(1)===h){readHash();render()}else location.hash=h; window.scrollTo(0,0)}
 function render(){
   if(!S.lang){app.innerHTML=langScreen();return}
   const focusId=document.activeElement?.id, sel=document.activeElement?.selectionStart;
-  const body=S.spot?detail(S.spot):S.view==="match"?match():S.view==="library"?library():explore();
+  const body=S.m.on?match():S.spot?detail(S.spot):S.view==="spots"?spots():S.view==="taxi"?taxiTour():S.view==="help"?help():S.view==="library"?library():day();
   app.innerHTML=body+tabbar()+sheet()+staff();
   document.documentElement.lang={en:"en",zh:"zh-CN",ja:"ja"}[S.lang];
+  const clip=document.getElementById("clip"); if(clip) clip.addEventListener("ended",()=>{S.sheet={type:"next",id:clip.dataset.spotclip};render()});
   if(focusId){const el=document.getElementById(focusId); if(el){el.focus(); try{if(sel!=null)el.setSelectionRange(sel,sel)}catch(e){}}}
 }
 
 /* ---------- events ---------- */
 function mAdvance(){const qs=visibleQs(); if(S.m.step<qs.length-1){S.m.step++;render();window.scrollTo(0,0)}}
 app.addEventListener("click",e=>{
-  const b=e.target.closest("[data-act],[data-lang],[data-spot],[data-seg],[data-go],[data-arrive],[data-staff],[data-view],[data-ab],[data-pick],[data-spice],[data-msg],[data-cat]"); if(!b) return;
+  const b=e.target.closest("[data-act],[data-lang],[data-spot],[data-seg],[data-go],[data-arrive],[data-staff],[data-view],[data-ab],[data-pick],[data-spice],[data-msg],[data-cat],[data-mv],[data-rm],[data-add],[data-next],[data-dest],[data-phrase],[data-pax]"); if(!b||b.disabled) return;
   const d=b.dataset, m=S.m;
   if(d.lang){S.lang=d.lang;store.set("pg_lang",d.lang);S.sheet=null;render();return}
-  if(d.view){S.spot=null;go(d.view);return}
-  if(d.spot){S.seg=0;go(d.spot);return}
+  if(d.view){m.on=false;S.sheet=null;go(d.view);return}
+  if(d.spot){S.seg=0;m.on=false;go(d.spot);return}
   if(d.seg){S.seg=+d.seg;render();return}
   if(d.go){S.sheet=null;S.seg=0;go(d.go);return}
   if(d.arrive){S.sheet=null;arrive(d.arrive);return}
+  if(d.next){S.sheet={type:"next",id:d.next};render();return}
   if(d.staff){S.staff=d.staff;render();return}
+  if(d.dest){S.staff="dest:"+d.dest;render();return}
+  if(d.phrase){S.sheet=null;S.staff="phr:"+d.phrase;render();return}
+  if(d.pax){S.pax=+d.pax;render();return}
   if(d.cat){S.libCat=d.cat;render();return}
+  if(d.mv){const [i,dir]=d.mv.split(":").map(Number),p=getPlan(),j=i+dir; if(j>=0&&j<p.length){[p[i],p[j]]=[p[j],p[i]];savePlan();render()} return}
+  if(d.rm){getPlan().splice(+d.rm,1);savePlan();render();return}
+  if(d.add){const [k,a,c]=d.add.split(":"), it=k==="spot"?{t:"spot",id:a}:k==="meal"?{t:"meal",s:a,i:+c,label:"meal"}:{t:"break",s:a}; getPlan().push(it); savePlan(); render(); return}
   if(d.ab){const q=visibleQs()[m.step]; m.A[q.id]=d.ab; render(); setTimeout(mAdvance,260); return}
   if(d.pick){const q=visibleQs()[m.step]; if(q.t==="one"){m.A[q.id]=d.pick;render();setTimeout(mAdvance,260)} else {const a=new Set(m.A[q.id]||[]); a.has(d.pick)?a.delete(d.pick):a.add(d.pick); m.A[q.id]=[...a]; render()} return}
   if(d.spice){m.A.spice=+d.spice;render();return}
   if(d.msg){const a=new Set(m.contact.msgs); a.has(d.msg)?a.delete(d.msg):a.add(d.msg); m.contact.msgs=[...a]; render(); return}
   switch(d.act){
-    case "back": S.spot=null; history.length>1?history.back():go("explore"); break;
+    case "back": if(S.view==="library"&&!S.spot){go("help");break} S.spot=null; go(S.view==="library"?"help":S.view); break;
     case "lang": S.sheet={type:"lang"};render();break;
+    case "translate": S.sheet={type:"translate"};render();break;
     case "geo": S.geo="pending";startGeo();break;
     case "demo": S.sheet={type:"demo"};render();break;
     case "close": S.sheet=null;render();break;
     case "staffclose": S.staff=null;render();break;
+    case "mopen": m.on=true;m.step=-1;render();window.scrollTo(0,0);break;
+    case "mclose": m.on=false;render();break;
     case "mstart": m.step=0;render();break;
     case "mback": if(m.step<=0){m.step=-1}else m.step--; render(); break;
     case "mnext": mAdvance(); break;
     case "mfinish": if(m.contact.ok){m.done=true;saveMatch();window.scrollTo(0,0)} break;
-    case "mreset": S.m={step:0,A:{},contact:{name:"",email:"",msgs:[],mid:"",ok:false},done:false,saved:null}; store.set("pg_match","null"); render(); break;
+    case "mtoday": m.on=false; S.spot=null; go("day"); break;
+    case "mredo": S.m={step:0,A:{},contact:S.m.contact,done:false,saved:null,on:true}; render(); window.scrollTo(0,0); break;
+    case "mreset": S.m={step:0,A:{},contact:{name:"",email:"",msgs:[],mid:"",ok:false},done:false,saved:null,on:true}; store.set("pg_match","null"); render(); break;
+    case "planreset": S.plan=recommend(); savePlan(); render(); break;
     case "driver": S.staff="driver"; render(); break;
     case "loadresp": loadResp(); break;
   }
 });
-app.addEventListener("input",e=>{const k=e.target.dataset?.c; if(!k) return; if(k==="ok"){S.m.contact.ok=e.target.checked;render()} else S.m.contact[k]=e.target.value});
+app.addEventListener("input",e=>{const k=e.target.dataset?.c; if(!k||k==="ok") return; S.m.contact[k]=e.target.value});
 app.addEventListener("change",e=>{if(e.target.dataset?.c==="ok"){S.m.contact.ok=e.target.checked;render()}});
 window.addEventListener("hashchange",()=>{S.staff=null;readHash();render()});
 readHash(); render();
