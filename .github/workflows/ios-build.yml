@@ -1,0 +1,30 @@
+name: iOS build check
+
+on:
+  push:
+    branches: [main]
+    paths: ["native/**", "index.html", "media/**", ".github/workflows/ios-build.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install and copy web app into the iOS project
+        working-directory: native
+        run: |
+          npm ci
+          npm run copy-web
+          npx cap sync ios
+      - name: Build for iOS Simulator (no signing)
+        working-directory: native/ios/App
+        run: |
+          xcodebuild -version
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -40
+          test ${PIPESTATUS[0]} -eq 0

@@ -1,0 +1,13 @@
+{
+  "appId": "com.jwoncompany.pocketguide",
+  "appName": "Pocket Guide",
+  "webDir": "www",
+  "backgroundColor": "#0F1A33",
+  "ios": {
+    "contentInset": "never",
+    "scheme": "Pocket Guide"
+  },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#C9A66B" }
+  }
+}

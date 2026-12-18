@@ -316,6 +316,7 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
    ========================================================= */
 const BRAND="PREMIUM KOREA", COMPANY="JWON COMPANY", RADIUS_M=200;
 const SHEET_ENDPOINT="";
+const PRIVACY_URL="https://jwon-web.github.io/pocket-guide/privacy.html";
 const VIATOR_URL="https://www.viator.com/tours/Seoul/Private-BTS-and-Seoul-Highlights-Day-Tour-with-Hotel-Pickup/d973-5702686P3";
 const DAY_START=9*60, DAY_END=19*60;
 const M=p=>"media/"+p;
@@ -336,7 +337,7 @@ const UI={
  en:{tabs:["My Day","Spots","Taxi Tour","Help"],translate:"Translate",
   dayT:"Your day in Seoul",dayNoMatch:"Play the 2-minute Travel Match and we'll build your day.",dayStart:"Build my day",dayRedo:"Redo Travel Match",
   dayReset:"Reset to recommended",dayAdd:"Add a place",dayFull:"Your day runs past 19:00. Remove a stop or shorten the plan.",dayEmpty:"No stops yet. Add a place below.",
-  lunch:"Lunch",dinner:"Dinner",meal:"Meal",breakT:"Café break",breakD:"Rest your feet at a café nearby",min:"min",up:"Move up",down:"Move down",remove:"Remove",open:"Open",
+  remindBtn:"Remind me 10 min before each stop",remindOn:"Reminders set ✓ (tap to update)",remindT:"Next stop in 10 min",remindNo:"Notifications are off. Turn them on in Settings › Pocket Guide.",lunch:"Lunch",dinner:"Dinner",meal:"Meal",breakT:"Café break",breakD:"Rest your feet at a café nearby",min:"min",up:"Move up",down:"Move down",remove:"Remove",open:"Open",
   photoPick:"Photo",byWalk:"walk",byTaxi:"taxi",bukchonHrs:"Bukchon visits are 10:00–17:00. Try moving it.",tueClosed:"Gyeongbokgung is closed on Tuesdays.",
   spots:"Guided spots",spotsSub:"Video · history · food · photo",more:"More of Seoul",moreSub:"Photos by PREMIUM KOREA",
   locOff:"Turn on location to get the guide video when you arrive and taxi fares from where you are.",locBtn:"Turn on",locOn:"Location on. We'll alert you within 200 m of a spot.",locNA:"Location isn't available here. Use the demo to see the arrival alert.",demo:"Demo",
@@ -367,7 +368,7 @@ const UI={
  zh:{tabs:["我的行程","景点","包车游","帮助"],translate:"翻译",
   dayT:"您的首尔一日",dayNoMatch:"玩2分钟旅行配对游戏，我们为您定制行程。",dayStart:"生成我的行程",dayRedo:"重新配对",
   dayReset:"恢复推荐行程",dayAdd:"添加地点",dayFull:"行程超过19:00。请删除一个地点。",dayEmpty:"还没有地点，请在下方添加。",
-  lunch:"午餐",dinner:"晚餐",meal:"用餐",breakT:"咖啡休息",breakD:"在附近咖啡馆歇歇脚",min:"分钟",up:"上移",down:"下移",remove:"删除",open:"查看",
+  remindBtn:"每站前10分钟提醒我",remindOn:"已设置提醒 ✓（点按更新）",remindT:"10分钟后前往下一站",remindNo:"通知已关闭。请在 设置 › Pocket Guide 中开启。",lunch:"午餐",dinner:"晚餐",meal:"用餐",breakT:"咖啡休息",breakD:"在附近咖啡馆歇歇脚",min:"分钟",up:"上移",down:"下移",remove:"删除",open:"查看",
   photoPick:"拍照",byWalk:"步行",byTaxi:"出租车",bukchonHrs:"北村参观时间为10:00–17:00，建议调整顺序。",tueClosed:"景福宫每周二闭馆。",
   spots:"讲解景点",spotsSub:"视频 · 历史 · 美食 · 拍照",more:"更多首尔",moreSub:"PREMIUM KOREA 拍摄",
   locOff:"开启定位后，到达时自动播放讲解视频，并按当前位置估算出租车费。",locBtn:"开启",locOn:"定位已开启。距离景点200米内将提醒您。",locNA:"此处无法使用定位。请用演示模式查看到达提醒。",demo:"演示",
@@ -398,7 +399,7 @@ const UI={
  ja:{tabs:["マイデイ","スポット","タクシーツアー","ヘルプ"],translate:"翻訳",
   dayT:"あなたのソウルの一日",dayNoMatch:"2分のトラベル診断で、あなたの一日をつくります。",dayStart:"一日をつくる",dayRedo:"診断をやり直す",
   dayReset:"おすすめに戻す",dayAdd:"場所を追加",dayFull:"19:00を過ぎています。場所を減らしてください。",dayEmpty:"まだ場所がありません。下から追加してください。",
-  lunch:"ランチ",dinner:"ディナー",meal:"食事",breakT:"カフェ休憩",breakD:"近くのカフェでひと休み",min:"分",up:"上へ",down:"下へ",remove:"削除",open:"見る",
+  remindBtn:"各スポットの10分前に通知",remindOn:"通知を設定しました ✓（タップで更新）",remindT:"10分後に次のスポットへ",remindNo:"通知がオフです。設定 › Pocket Guide でオンにしてください。",lunch:"ランチ",dinner:"ディナー",meal:"食事",breakT:"カフェ休憩",breakD:"近くのカフェでひと休み",min:"分",up:"上へ",down:"下へ",remove:"削除",open:"見る",
   photoPick:"写真",byWalk:"徒歩",byTaxi:"タクシー",bukchonHrs:"北村の見学は10:00–17:00です。順番を変えてみてください。",tueClosed:"景福宮は火曜日休館です。",
   spots:"ガイド付きスポット",spotsSub:"動画 · 歴史 · グルメ · 写真",more:"ソウルをもっと",moreSub:"PREMIUM KOREA 撮影",
   locOff:"位置情報をオンにすると、到着時にガイド動画を表示し、現在地からのタクシー料金がわかります。",locBtn:"オンにする",locOn:"位置情報オン。スポットの200m以内でお知らせします。",locNA:"ここでは位置情報を使えません。デモで到着通知をお試しください。",demo:"デモ",
@@ -568,6 +569,22 @@ const T=()=>UI[S.lang||"en"], L=o=>o[S.lang||"en"]??o.en;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const canEmbed=!/claude|anthropic/i.test(location.hostname);
 const SHOW_LIB=!canEmbed||/[?&]team\b/.test(location.search);
+/* Native (iOS app) extras: haptics on arrival, local reminders before each stop. Web ignores these. */
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const NP=n=>NATIVE&&window.Capacitor.Plugins?window.Capacitor.Plugins[n]:null;
+function buzz(){try{NP("Haptics")&&NP("Haptics").notification({type:"SUCCESS"})}catch(e){}}
+async function scheduleReminders(){
+  const LN=NP("LocalNotifications"), t=T(); if(!LN) return;
+  try{
+    const perm=await LN.requestPermissions(); if(perm.display!=="granted"){S.remind="denied";render();return}
+    const pend=await LN.getPending(); if(pend.notifications.length) await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+    const sch=schedule(getPlan()), now=new Date(), base=new Date(now); base.setHours(0,0,0,0);
+    if(sch.length&&now.getHours()*60+now.getMinutes()>sch[0].start-10) base.setDate(base.getDate()+1);
+    const list=sch.map((x,i)=>{const at=new Date(base.getTime()+(x.start-10)*60000);
+      return {id:i+1,title:t.remindT,body:hm(x.start)+" · "+itemTitle(x.it),schedule:{at}}});
+    await LN.schedule({notifications:list}); S.remind="on"; buzz(); render();
+  }catch(e){S.remind="err";render()}
+}
 
 let DB=null, USER=null;
 (async()=>{try{
@@ -584,12 +601,15 @@ function nightMult(){const h=new Date().getHours();return (h>=23||h<2)?1.4:(h>=2
 function fare(km,kind="std"){const f=FARE[kind];const extra=Math.max(0,km-f.baseKm)*1000/f.stepM*f.step;const base=(f.base+extra)*nightMult();
   const r=x=>Math.round(x/500)*500;return [r(base*1.05),r(base*1.3+500)]}
 const won=n=>"₩"+n.toLocaleString("en-US");
+function onPos(c){S.geo="on";S.pos={lat:c.latitude,lng:c.longitude};checkArrival();const a=document.activeElement;if(!a||a===document.body||a.tagName==="BUTTON")render()}
 function startGeo(){
+  const G=NP("Geolocation");
+  if(G){G.requestPermissions().then(()=>G.watchPosition({enableHighAccuracy:true,maximumAge:15000,timeout:20000},(p,err)=>{if(err||!p){S.geo="na";render();return}onPos(p.coords)})).catch(()=>{S.geo="na";render()});return}
   if(!("geolocation" in navigator)){S.geo="na";render();return}
   try{navigator.geolocation.watchPosition(p=>{S.geo="on";S.pos={lat:p.coords.latitude,lng:p.coords.longitude};checkArrival();const a=document.activeElement;if(!a||a===document.body||a.tagName==="BUTTON")render()},()=>{S.geo="na";render()},{enableHighAccuracy:true,maximumAge:15000,timeout:20000})}catch(e){S.geo="na";render()}
 }
 function checkArrival(){if(!S.pos||S.sheet)return;for(const s of SPOTS){if(!S.alerted.has(s.id)&&dist(S.pos,s)<=RADIUS_M){arrive(s.id);break}}}
-function arrive(id){S.alerted.add(id);S.sheet={type:"arrive",id};render()}
+function arrive(id){S.alerted.add(id);S.sheet={type:"arrive",id};buzz();render()}
 
 /* ---------- itinerary engine ---------- */
 function scoreFood(f){
@@ -634,7 +654,7 @@ function schedule(plan){
   return out;
 }
 const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
-function savePlan(){store.set("pg_plan",JSON.stringify(S.plan))}
+function savePlan(){store.set("pg_plan",JSON.stringify(S.plan));if(S.remind==="on")S.remind=""}
 function getPlan(){if(!S.plan){S.plan=recommend();savePlan()}return S.plan}
 function itemTitle(it){
   if(it.t==="spot") return L(spotById(it.id).name);
@@ -666,7 +686,7 @@ function langScreen(){
     <img class="logo" src="${M("pk-mark.png")}" alt="PREMIUM KOREA">
     <div><h1>PREMIUM KOREA</h1><p class="tag">Unforgettable days, crafted for you.</p></div>
     <div class="lang-list">${LANGS.map(l=>`<button class="lang-btn" data-lang="${l.id}"><span class="code">${l.code}</span>${l.label}</button>`).join("")}</div>
-    <div class="foot">Pocket Guide by ${BRAND} · © ${COMPANY}</div></div></main>`;
+    <div class="foot">Pocket Guide by ${BRAND} · © ${COMPANY} · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">Privacy</a></div></div></main>`;
 }
 function banner(){
   const t=T();
@@ -674,7 +694,7 @@ function banner(){
   if(S.geo==="na") return `<div class="banner"><span class="dot"></span><div class="txt">${t.locNA}</div><button data-act="demo">${t.demo}</button></div>`;
   return `<div class="banner"><span class="dot"></span><div class="txt">${t.locOff}</div><button data-act="geo">${t.locBtn}</button></div>`;
 }
-const foot=()=>`<div class="foot">Pocket Guide by ${BRAND} · © ${COMPANY}</div>`;
+const foot=()=>`<div class="foot">Pocket Guide by ${BRAND} · © ${COMPANY} · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">Privacy</a></div>`;
 const mapUrl=q=>"https://map.naver.com/p/search/"+encodeURIComponent(q);
 function fareTxt(km){const [a,b]=fare(km);return won(a)+"–"+won(b)}
 
@@ -708,6 +728,7 @@ function day(){
     ${banner()}
     ${plan.length?`<ol class="tl">${rows}</ol>`:`<p class="note">${t.dayEmpty}</p>`}
     <div class="section-h"><h2>＋ ${t.dayAdd}</h2></div>${addList()}
+    ${NATIVE?`<button class="btn gold block" style="margin-top:14px" data-act="remind">🔔 ${S.remind==="on"?t.remindOn:t.remindBtn}</button>${S.remind==="denied"?`<p class="note">${t.remindNo}</p>`:""}`:""}
     <div class="actions"><button class="btn" data-act="planreset">↺ ${t.dayReset}</button><button class="btn ghost" data-act="mredo">🎲 ${t.dayRedo}</button></div>
     ${foot()}</main>`;
 }
@@ -837,7 +858,7 @@ function match(){
     <div class="field"><label for="c-email">${t.c_email}</label><input id="c-email" type="email" autocomplete="email" inputmode="email" value="${esc(c.email)}" data-c="email" placeholder="name@example.com"></div>
     <div class="field"><label>${t.c_msg}</label><div class="chips">${MSGS.map(([id,l])=>`<button class="pick ${c.msgs.includes(id)?"sel":""}" data-msg="${id}" aria-pressed="${c.msgs.includes(id)}">${l}</button>`).join("")}</div></div>
     <div class="field"><label for="c-id">${t.c_id}</label><input id="c-id" type="text" value="${esc(c.mid)}" data-c="mid"></div>
-    <label class="consent"><input id="c-ok" type="checkbox" ${c.ok?"checked":""} data-c="ok"><span>${t.c_consent}</span></label>`}
+    <label class="consent"><input id="c-ok" type="checkbox" ${c.ok?"checked":""} data-c="ok"><span>${t.c_consent} <a href="${PRIVACY_URL}" target="_blank" rel="noopener">Privacy Policy</a></span></label>`}
   const canNext=q.t==="contact"?m.contact.ok:true;
   return header(false)+`<main class="wrap game"><div class="prog"><div class="bar"><i style="width:${Math.round(n/tot*100)}%"></i></div>${n}/${tot}</div>
     <div class="qno">${t.q} ${n}</div><h1 class="q">${esc(L(q.q))}</h1>${body}
@@ -1009,6 +1030,7 @@ app.addEventListener("click",e=>{
     case "mredo": S.m={step:0,A:{},contact:S.m.contact,done:false,saved:null,on:true}; render(); window.scrollTo(0,0); break;
     case "mreset": S.m={step:0,A:{},contact:{name:"",email:"",msgs:[],mid:"",ok:false},done:false,saved:null,on:true}; store.set("pg_match","null"); render(); break;
     case "planreset": S.plan=recommend(); savePlan(); render(); break;
+    case "remind": scheduleReminders(); break;
     case "driver": S.staff="driver"; render(); break;
     case "loadresp": loadResp(); break;
   }
