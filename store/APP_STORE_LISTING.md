@@ -20,6 +20,7 @@ App Store Connect에 앱을 등록할 때 아래 내용을 그대로 복사해 �
 | 저작권 | © 2026 JWON COMPANY |
 | 개인정보처리방침 URL | https://jwon-web.github.io/pocket-guide/privacy.html |
 | 지원 URL | https://jwon-web.github.io/pocket-guide/support.html |
+| 지원 이메일 (심사 연락처) | jwon@jwoncompany.com |
 | 마케팅 URL (선택) | https://jwon-web.github.io/pocket-guide/ |
 | 암호화 사용 여부 | 아니요 (Info.plist에 이미 설정) |
 
